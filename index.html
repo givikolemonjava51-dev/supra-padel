@@ -259,6 +259,10 @@ nav.links a:hover::after,nav.links a.cur::after{transform:scaleX(1);transform-or
 .hgal-nav button:hover{background:var(--ivory);color:var(--forest)}
 .gallery{display:flex;gap:clamp(14px,2vw,28px);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
 .gallery::-webkit-scrollbar{display:none}
+.gallery{cursor:grab;overscroll-behavior-x:contain}
+.gallery.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.gallery.drag .gimg{pointer-events:none}
+.hgal-nav button:disabled{opacity:.3;cursor:default;background:none;color:inherit}
 .gimg{flex:none;margin:0;width:clamp(260px,40vw,620px);scroll-snap-align:start;display:grid;gap:14px}
 .gimg:nth-child(even){margin-top:60px}
 .gimg .ph{aspect-ratio:4/3;border-radius:16px}
@@ -722,7 +726,7 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
       <div class="hgal-nav"><button type="button" id="g-prev" aria-label="Previous photo">←</button><button type="button" id="g-next" aria-label="Next photo">→</button></div>
     </div>
     <div class="gallery" id="gallery">
-      <figure class="gimg"><div class="ph"><i class="ph im-opool"></i></div><figcaption data-n="i" data-ka="გარე აუზი">Outdoor pool</figcaption></figure>
+      <figure class="gimg"><div class="ph"><i class="ph im-opool"></i></div><figcaption data-n="i" data-ka="ტბა გოლფის მოედანზე">Lake on the golf course</figcaption></figure>
       <figure class="gimg"><div class="ph"><i class="ph im-spa"></i></div><figcaption data-n="ii" data-ka="სპა">Spa</figcaption></figure>
       <figure class="gimg"><div class="ph"><i class="ph im-cellar"></i></div><figcaption data-n="iii" data-ka="რესტორანი მარანი">Restaurant Marani</figcaption></figure>
       <figure class="gimg"><div class="ph"><i class="ph im-resto"></i></div><figcaption data-n="iv" data-ka="რესტორანი">Restaurant</figcaption></figure>
@@ -1286,6 +1290,17 @@ function galStep(dir) { const it = gal.querySelector(".gimg"); gal.scrollBy({ le
 $("#g-prev").addEventListener("click", () => galStep(-1));
 $("#g-next").addEventListener("click", () => galStep(1));
 gal.tabIndex = 0; gal.setAttribute("aria-label", "Ambassadori Kachreti");
+/* mouse: drag the strip sideways; the arrows dim at either end */
+{
+  let down = false, sx = 0, sl = 0, moved = false;
+  gal.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = gal.scrollLeft; gal.classList.add("drag"); });
+  addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; gal.scrollLeft = sl - dx; });
+  addEventListener("pointerup", () => { if (!down) return; down = false; gal.classList.remove("drag"); });
+  gal.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  gal.addEventListener("dragstart", (e) => e.preventDefault());
+  const upd = () => { const max = gal.scrollWidth - gal.clientWidth - 2; $("#g-prev").disabled = gal.scrollLeft <= 2; $("#g-next").disabled = gal.scrollLeft >= max; };
+  gal.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); setTimeout(upd, 300);
+}
 gal.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); galStep(1); } if (e.key === "ArrowLeft") { e.preventDefault(); galStep(-1); } });
 
 /* ---------- manifesto word split ---------- */
@@ -1365,15 +1380,6 @@ if (G) {
   mm.add("(min-width: 861px)", () => courtTl("inset(8% 8% 8% 50% round 300px 300px 24px 24px)", "inset(0% 0% 0% 42% round 0px 0px 0px 0px)"));
   /* phones: the framed photo opens to full screen */
   mm.add("(max-width: 860px)", () => courtTl("inset(18% 12% 22% 12% round 200px 200px 20px 20px)", "inset(0% 0% 0% 0% round 0px 0px 0px 0px)"));
-  /* Explore chapter: horizontal gallery, pinned on wide screens */
-  mm.add("(min-width: 900px)", () => {
-    const hg = $("#hgal");
-    hg.classList.add("pinned");
-    const dist = () => Math.max(0, gal.scrollWidth - innerWidth);
-    const tw = G.to(gal, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: hg, start: "center center", end: () => "+=" + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true } });
-    $$(".gimg .ph > i", gal).forEach((i) => G.fromTo(i, { xPercent: -6 }, { xPercent: 6, ease: "none", scrollTrigger: { trigger: i.parentElement, containerAnimation: tw, start: "left right", end: "right left", scrub: true } }));
-    return () => hg.classList.remove("pinned");
-  });
 
 
   /* cursor-responsive tilt on retreat imagery */
