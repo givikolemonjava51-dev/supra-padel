@@ -109,7 +109,7 @@ tr.total td{font-weight:600;border-top:1px solid var(--gold)}
 
   <section class="card">
     <h2>ერთეულის ხარჯები</h2>
-    <p class="note">დარბაზი და პადელი შენი ციფრებია. დანარჩენი ჩემი შეფასებაა (თავიდან თბილისის ფასებით იყო დათვლილი). კახეთის ტურებისა და კაჭრეთის ტრანსფერის ფასები გადაამოწმე და შეცვალე რეალურით.</p>
+    <p class="note">დარბაზი და პადელი შენი ციფრებია. დანარჩენი ჩემი შეფასებაა. ტრანსფერი და კახეთის ტურები 2026 წლის დეკემბრის საბაზრო ფასებითაა, საშუალოზე ოდნავ მაღლა (Sprinter აეროპორტიდან კახეთამდე ≈ $350 ცალმხრივ; გიდი დღეში; ხარების დეგუსტაცია 7–35 €). მიკროავტობუსი მხოლოდ ტურის დღეებშია. რეალური ფასის გაგებისას შეცვალე.</p>
     <div class="tbl"><table id="units"></table></div>
   </section>
 
@@ -151,31 +151,31 @@ const DEFAULTS={
   units:{
     padel:{name:"პადელის ვარჯიში, 1 სთ",gel:400,per:"group"},
     gym:{name:"დარბაზი, 1 სთ (10 ადამიანზე)",gel:1500,per:"group"},
-    transport:{name:"მიკროავტობუსი მძღოლით, 1 დღე",gel:250,per:"group"},
-    airport:{name:"ტრანსფერი აეროპორტი ⇄ კაჭრეთი (ჩამოსვლა+წასვლა)",gel:300,per:"group"},
-    sighnaghi:{name:"სიღნაღი და ბოდბე, გიდი+ტრანსპორტი",gel:250,per:"group"},
-    dayTrip:{name:"ღვინის დღე (წინანდალი/თელავი), გიდი+ტრანსპორტი",gel:950,per:"group"},
-    dayTripPP:{name:"დღის ტური: დეგუსტაცია+სადილი",gel:120,per:"person"},
-    alaverdi:{name:"ალავერდი, გრემი, ნეკრესი, გიდი+ტრანსპორტი",gel:1050,per:"group"},
-    alaverdiPP:{name:"ალავერდი/გრემი: სადილი",gel:60,per:"person"},
+    transport:{name:"მიკროავტობუსი (Sprinter) მძღოლით, ტურის დღე",gel:650,per:"group"},
+    airport:{name:"ტრანსფერი აეროპორტი ⇄ კაჭრეთი, Sprinter (ჩამოსვლა+წასვლა)",gel:2000,per:"group"},
+    sighnaghi:{name:"სიღნაღი და ბოდბე, გიდი",gel:350,per:"group"},
+    dayTrip:{name:"ღვინის დღე (წინანდალი/თელავი), გიდი",gel:450,per:"group"},
+    dayTripPP:{name:"ღვინის დღე: 2 დეგუსტაცია + სადილი",gel:170,per:"person"},
+    alaverdi:{name:"ალავერდი, გრემი, ნეკრესი, გიდი",gel:450,per:"group"},
+    alaverdiPP:{name:"ალავერდი/გრემი: სადილი + შესასვლელი",gel:80,per:"person"},
     supraPP:{name:"სუფრა: საჭმელი+ღვინო",gel:120,per:"person"},
     welcomePP:{name:"მისასალმებელი ვახშამი",gel:100,per:"person"},
-    wineryPP:{name:"ვახშამი მარანში",gel:120,per:"person"},
-    spaPP:{name:"სპა სეანსი კურორტზე",gel:50,per:"person"},
+    wineryPP:{name:"ვახშამი მარანში",gel:150,per:"person"},
+    spaPP:{name:"სპა სეანსი კურორტზე (მასაჟი, 60 წთ)",gel:200,per:"person"},
     massagePP:{name:"სპორტული მასაჟი",gel:120,per:"person"},
     privatePP:{name:"ინდივიდუალური გაკვეთილი, 1 სთ",gel:150,per:"person"},
     welcomePack:{name:"მისასალმებელი პაკეტი (ფორმა, ბიდონი)",gel:60,per:"person"},
     photo:{name:"ფოტოგრაფი",gel:500,per:"group"}
   },
   extras:{
-    kakheti:{name:"კახეთის ღვინის დღე",gel:215},kvareli:{name:"ყვარელი: ღვინის გვირაბი",gel:165},sighnaghi:{name:"სიღნაღი საღამოს",gel:50},
-    tbilisi:{name:"თბილისის დღე",gel:30},supra:{name:"დამატებითი სუფრა",gel:180},cooking:{name:"ხინკლის მასტერკლასი",gel:80},
-    spa:{name:"კერძო სპა სეანსი",gel:75},massage:{name:"სპორტული მასაჟი",gel:120},private:{name:"ინდივიდუალური გაკვეთილი",gel:150}
+    kakheti:{name:"კახეთის ღვინის დღე",gel:215},kvareli:{name:"ყვარელი: ღვინის გვირაბი",gel:120},sighnaghi:{name:"სიღნაღი საღამოს",gel:60},
+    tbilisi:{name:"თბილისის დღე",gel:150},supra:{name:"დამატებითი სუფრა",gel:180},cooking:{name:"ხინკლის მასტერკლასი",gel:80},
+    spa:{name:"კერძო სპა სეანსი",gel:220},massage:{name:"სპორტული მასაჟი",gel:120},private:{name:"ინდივიდუალური გაკვეთილი",gel:150}
   },
   qty:{
-    weekend:{padel:12,gym:4,transport:5,airport:1,sighnaghi:1,dayTrip:0,dayTripPP:0,alaverdi:0,alaverdiPP:0,supraPP:2,welcomePP:0,wineryPP:0,spaPP:0,massagePP:0,privatePP:0,welcomePack:1,photo:1},
-    week:{padel:18,gym:6,transport:7,airport:1,sighnaghi:1,dayTrip:1,dayTripPP:1,alaverdi:0,alaverdiPP:0,supraPP:3,welcomePP:1,wineryPP:1,spaPP:1,massagePP:0,privatePP:0,welcomePack:1,photo:1},
-    block:{padel:24,gym:8,transport:10,airport:1,sighnaghi:1,dayTrip:1,dayTripPP:1,alaverdi:1,alaverdiPP:1,supraPP:3,welcomePP:1,wineryPP:1,spaPP:1,massagePP:2,privatePP:2,welcomePack:1,photo:1}
+    weekend:{padel:12,gym:4,transport:1,airport:1,sighnaghi:1,dayTrip:0,dayTripPP:0,alaverdi:0,alaverdiPP:0,supraPP:2,welcomePP:0,wineryPP:0,spaPP:0,massagePP:0,privatePP:0,welcomePack:1,photo:1},
+    week:{padel:18,gym:6,transport:2,airport:1,sighnaghi:1,dayTrip:1,dayTripPP:1,alaverdi:0,alaverdiPP:0,supraPP:3,welcomePP:1,wineryPP:1,spaPP:1,massagePP:0,privatePP:0,welcomePack:1,photo:1},
+    block:{padel:24,gym:8,transport:3,airport:1,sighnaghi:1,dayTrip:1,dayTripPP:1,alaverdi:1,alaverdiPP:1,supraPP:3,welcomePP:1,wineryPP:1,spaPP:1,massagePP:2,privatePP:2,welcomePack:1,photo:1}
   }
 };
 const PK={weekend:"5 დღე",week:"7 დღე",block:"10 დღე"};
@@ -292,9 +292,9 @@ function dirty(){$("save-status").textContent="შეუნახავი ც�
 $("save").addEventListener("click",async()=>{
   S.fx=num($("sc-fx").value,3);
   const payload=JSON.parse(JSON.stringify({fx:S.fx,cardFee:S.cardFee,margin:S.margin,extras:S.extras,sell:S.sell,nights:S.nights,hotel:S.hotel,units:S.units,qty:S.qty}));
-  try{localStorage.setItem("sp-admin-kachreti",JSON.stringify(payload))}catch(e){}
+  try{localStorage.setItem("sp-admin-kachreti-2",JSON.stringify(payload))}catch(e){}
   if(!db){$("save-status").textContent="შენახულია ამ ბრაუზერში (სერვერი მიუწვდომელია)";return}
-  try{await db.doc("admin/settings-kachreti").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
+  try{await db.doc("admin/settings-kachreti-2").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
   catch(e){$("save-status").textContent="ვერ შეინახა: "+(e&&e.code||"შეცდომა")+". სცადე თავიდან.";$("save-status").className="status neg"}
 });
 $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);$("sc-fx").value=S.fx.toFixed(2);buildTables();render();dirty()});
@@ -302,12 +302,12 @@ $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);$("sc-fx").value=S.fx
 function apply(saved){if(saved&&typeof saved==="object"){S=merge(clone(DEFAULTS),saved);for(const k in S.units)if(!DEFAULTS.units[k])delete S.units[k];for(const k in S.hotel.rooms)if(!DEFAULTS.hotel.rooms[k])delete S.hotel.rooms[k];if(S.margin==null)S.margin=40;$("sc-fx").value=(+S.fx).toFixed(2)}buildTables();render()}
 
 // initial render from defaults (or this browser's copy), then server copy
-try{const l=localStorage.getItem("sp-admin-kachreti");apply(l?JSON.parse(l):null)}catch(e){apply(null)}
+try{const l=localStorage.getItem("sp-admin-kachreti-2");apply(l?JSON.parse(l):null)}catch(e){apply(null)}
 (async()=>{
   const c=window.claude;db=c&&c.use?await c.use("db"):null;
   if(!db){$("status").textContent="ლოკალური რეჟიმი: ცვლილებები ინახება ამ ბრაუზერში";return}
   const t=setTimeout(()=>{$("status").textContent="სერვერი არ პასუხობს, ნაჩვენებია საწყისი მნიშვნელობები"},10000);
-  try{const snap=await db.doc("admin/settings-kachreti").get();clearTimeout(t);
+  try{const snap=await db.doc("admin/settings-kachreti-2").get();clearTimeout(t);
     if(snap.exists){apply(snap.data());$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
     $("status").className="status ok"}
   catch(e){clearTimeout(t);$("status").textContent="ვერ ჩაიტვირთა: "+(e&&e.code||"შეცდომა")}
