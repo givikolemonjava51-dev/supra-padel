@@ -1,0 +1,316 @@
+<title>Supra Padel Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one working sheet. Scenario + result on top, editable cost tables below. Same evergreen/champagne palette as the public site. */
+:root{
+  --ground:#0e1613;--panel:#141f1b;--panel-2:#1a2622;--ivory:#efe9dd;--mist:#a9b2ab;--rule:#2c3a35;--gold:#c8ad74;--good:#7fc79a;--bad:#e3876f;
+  --display:"Marcellus",Georgia,serif;--body:"Manrope","Noto Sans Georgian",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ivory);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:1.9rem}
+h2{font-size:1.3rem}
+p{margin:0}
+.eyebrow{font:400 .7rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--mist);font-size:.88rem}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:18px}
+.status{font:400 .75rem var(--mono);color:var(--mist)}
+.status.ok{color:var(--good)}
+.card{background:var(--panel);border:1px solid var(--rule);padding:22px;display:grid;gap:16px;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:start}
+.card{align-content:start}
+.row3 label.f{align-content:start}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+label.f{display:grid;gap:6px;font:400 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+input,select{font:500 .95rem var(--body);background:var(--panel-2);color:var(--ivory);border:1px solid var(--rule);padding:9px 10px;width:100%;border-radius:0}
+input:focus,select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+input[type=number]{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:560px){.row3{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule)}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--panel);padding:16px;display:grid;gap:4px;min-width:0}
+.kpi span{font:400 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.kpi b{font:400 1.7rem var(--display);font-variant-numeric:tabular-nums}
+.kpi small{font:400 .78rem var(--mono);color:var(--mist)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font:400 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mist);font-weight:400}
+td input{width:96px;padding:6px 8px}
+tr.total td{font-weight:600;border-top:1px solid var(--gold)}
+.bar{height:8px;background:var(--panel-2);position:relative;min-width:80px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);opacity:.75}
+.btn{font:500 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:10px 18px;border:1px solid var(--gold);background:transparent;color:var(--ivory);cursor:pointer}
+.btn:hover{background:var(--gold);color:var(--ground)}
+.btn.solid{background:var(--gold);color:var(--ground)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.mix{grid-template-columns:1fr 1fr}}
+.note{border-left:1px solid var(--gold);padding-left:14px;color:var(--mist);font-size:.86rem}
+</style>
+
+<div class="wrap">
+  <header>
+    <div><p class="eyebrow">Supra Padel · ადმინი</p><h1>მოგების კალკულატორი</h1></div>
+    <p class="status" id="status">პარამეტრები იტვირთება…</p>
+  </header>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>სცენარი</h2>
+      <div class="row3">
+        <label class="f" for="sc-pkg">პაკეტი<select id="sc-pkg"><option value="weekend">5 დღე</option><option value="week" selected>7 დღე</option><option value="block">10 დღე</option></select></label>
+        <label class="f" for="sc-n">მოთამაშე (მაქს. 10)<input id="sc-n" type="number" min="1" max="10" value="10"></label>
+        <label class="f" for="sc-fx">კურსი: 1 € = ₾<input id="sc-fx" type="number" step="0.01" min="1" value="3.00"></label>
+      </div>
+      <p class="muted">ნომრების განაწილება (ადამიანები ნომრის ტიპის მიხედვით). დარჩენილი მოთამაშეები ავტომატურად Deluxe Twin-ში გადადიან.</p>
+      <div class="mix" id="mix"></div>
+      <p class="muted" id="mix-note"></p>
+    </section>
+
+    <section class="card">
+      <h2>შედეგი ამ ჯგუფზე</h2>
+      <div class="kpis">
+        <div class="kpi"><span>შემოსავალი</span><b id="k-rev">€0</b><small id="k-rev-g">₾0</small></div>
+        <div class="kpi"><span>ხარჯი</span><b id="k-cost">€0</b><small id="k-cost-g">₾0</small></div>
+        <div class="kpi"><span>მოგება</span><b id="k-prof">€0</b><small id="k-prof-g">₾0</small></div>
+        <div class="kpi"><span>მარჟა</span><b id="k-marg">0%</b><small id="k-pp">€0 / მოთამაშე</small></div>
+      </div>
+      <p class="muted" id="k-be"></p>
+      <div class="tbl"><table id="breakdown"><thead><tr><th>ხარჯის მუხლი</th><th>რაოდენობა</th><th>₾</th><th>€</th><th>წილი</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>მოგება ყველა პაკეტზე და ჯგუფის ზომაზე</h2>
+    <p class="muted">ყველა მოთამაშე Deluxe Twin-ში, მიმდინარე ხარჯებით. ზედა ციფრი მოგებაა ევროში, ქვედა — მარჟა.</p>
+    <div class="tbl"><table id="matrix"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>გაყიდვის ფასები (ერთ ადამიანზე)</h2>
+    <p class="note">ეს ფასები საიტზეც ასეა. „რეკომენდებული“ სვეტი გიჩვენებს პროგრამის ფასს, რომელიც 10 მოთამაშეზე სასურველ მარჟას იძლევა. თუ ფასებს შეცვლი, მომწერე და საიტზეც განვაახლებ.</p>
+    <div class="tbl"><table id="sell"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>დამატებითი მომსახურებები (ადამიანზე)</h2>
+    <p class="note">ფასი = თვითღირებულება ÷ (1 − მარჟა − საკომისიო). ჯგუფური ხარჯი (გიდი, ტრანსპორტი) 10 ადამიანზეა გაყოფილი.</p>
+    <div class="tbl"><table id="extras"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>ერთეულის ხარჯები</h2>
+    <p class="note">დარბაზი და პადელი შენი ციფრებია. დანარჩენი ჩემი შეფასებაა (თავიდან თბილისის ფასებით იყო დათვლილი). კახეთის ტურებისა და კაჭრეთის ტრანსფერის ფასები გადაამოწმე და შეცვალე რეალურით.</p>
+    <div class="tbl"><table id="units"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>რა შედის თითო პაკეტში (რაოდენობები)</h2>
+    <div class="tbl"><table id="qty"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>სასტუმრო: Ambassadori Kachreti Golf Resort</h2>
+    <p class="note">ნომრის ფასები ევროშია, ღამეში ნომერზე, საუზმით. აღებულია Ambassadori-ს ჯავშნის სისტემიდან (საჯარო ტარიფი, 2027 წლის მაისი/სექტემბერი, უფრო მაღალი). საუზმე ფასშია, ამიტომ საუზმის ცალკე ხარჯი 0-ია. ჯგუფური კონტრაქტის შემდეგ ჩაწერე რეალური.</p>
+    <div class="tbl"><table id="hotel"></table></div>
+  </section>
+
+  <div class="actions">
+    <button class="btn solid" type="button" id="save">ცვლილებების შენახვა</button>
+    <button class="btn" type="button" id="reset">საწყისი მნიშვნელობები</button>
+    <span class="status" id="save-status"></span>
+  </div>
+</div>
+
+<script>
+(function(){
+const DEFAULTS={
+  fx:3.0,
+  cardFee:3,
+  margin:40,
+  sell:{weekend:940,week:1640,block:2410},
+  nights:{weekend:4,week:6,block:9},
+  hotel:{breakfastCostGEL:0,rooms:{
+    std2:{name:"Deluxe Twin (2)",cost:142,occ:2},
+    std1:{name:"Deluxe Twin, solo",cost:133,occ:1},
+    dlx2:{name:"Premier King (2)",cost:165,occ:2},
+    dlx1:{name:"Premier King, solo",cost:154,occ:1},
+    fam3:{name:"Family Suite (3)",cost:345,occ:3},
+    own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}
+  }},
+  /* unit: GEL. per: group = per camp/event for whole group, person = per player */
+  units:{
+    padel:{name:"პადელის ვარჯიში, 1 სთ",gel:400,per:"group"},
+    gym:{name:"დარბაზი, 1 სთ (10 ადამიანზე)",gel:1500,per:"group"},
+    transport:{name:"მიკროავტობუსი მძღოლით, 1 დღე",gel:250,per:"group"},
+    airport:{name:"ტრანსფერი აეროპორტი ⇄ კაჭრეთი (ჩამოსვლა+წასვლა)",gel:300,per:"group"},
+    sighnaghi:{name:"სიღნაღი და ბოდბე, გიდი+ტრანსპორტი",gel:250,per:"group"},
+    dayTrip:{name:"ღვინის დღე (წინანდალი/თელავი), გიდი+ტრანსპორტი",gel:950,per:"group"},
+    dayTripPP:{name:"დღის ტური: დეგუსტაცია+სადილი",gel:120,per:"person"},
+    alaverdi:{name:"ალავერდი, გრემი, ნეკრესი, გიდი+ტრანსპორტი",gel:1050,per:"group"},
+    alaverdiPP:{name:"ალავერდი/გრემი: სადილი",gel:60,per:"person"},
+    supraPP:{name:"სუფრა: საჭმელი+ღვინო",gel:120,per:"person"},
+    welcomePP:{name:"მისასალმებელი ვახშამი",gel:100,per:"person"},
+    wineryPP:{name:"ვახშამი მარანში",gel:120,per:"person"},
+    spaPP:{name:"სპა სეანსი კურორტზე",gel:50,per:"person"},
+    massagePP:{name:"სპორტული მასაჟი",gel:120,per:"person"},
+    privatePP:{name:"ინდივიდუალური გაკვეთილი, 1 სთ",gel:150,per:"person"},
+    welcomePack:{name:"მისასალმებელი პაკეტი (ფორმა, ბიდონი)",gel:60,per:"person"},
+    photo:{name:"ფოტოგრაფი",gel:500,per:"group"}
+  },
+  extras:{
+    kakheti:{name:"კახეთის ღვინის დღე",gel:215},kvareli:{name:"ყვარელი: ღვინის გვირაბი",gel:165},sighnaghi:{name:"სიღნაღი საღამოს",gel:50},
+    tbilisi:{name:"თბილისის დღე",gel:30},supra:{name:"დამატებითი სუფრა",gel:180},cooking:{name:"ხინკლის მასტერკლასი",gel:80},
+    spa:{name:"კერძო სპა სეანსი",gel:75},massage:{name:"სპორტული მასაჟი",gel:120},private:{name:"ინდივიდუალური გაკვეთილი",gel:150}
+  },
+  qty:{
+    weekend:{padel:12,gym:4,transport:5,airport:1,sighnaghi:1,dayTrip:0,dayTripPP:0,alaverdi:0,alaverdiPP:0,supraPP:2,welcomePP:0,wineryPP:0,spaPP:0,massagePP:0,privatePP:0,welcomePack:1,photo:1},
+    week:{padel:18,gym:6,transport:7,airport:1,sighnaghi:1,dayTrip:1,dayTripPP:1,alaverdi:0,alaverdiPP:0,supraPP:3,welcomePP:1,wineryPP:1,spaPP:1,massagePP:0,privatePP:0,welcomePack:1,photo:1},
+    block:{padel:24,gym:8,transport:10,airport:1,sighnaghi:1,dayTrip:1,dayTripPP:1,alaverdi:1,alaverdiPP:1,supraPP:3,welcomePP:1,wineryPP:1,spaPP:1,massagePP:2,privatePP:2,welcomePack:1,photo:1}
+  }
+};
+const PK={weekend:"5 დღე",week:"7 დღე",block:"10 დღე"};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=clone(DEFAULTS);
+let db=null;
+const $=id=>document.getElementById(id);
+const eur=n=>(n<0?"−":"")+"€"+Math.round(Math.abs(n)).toLocaleString("en-US");
+const gel=n=>(n<0?"−":"")+"₾"+Math.round(Math.abs(n)).toLocaleString("en-US");
+const num=(v,d=0)=>{const x=parseFloat(v);return isFinite(x)?x:d};
+
+function merge(base,over){for(const k in over){if(over[k]&&typeof over[k]==="object"&&!Array.isArray(over[k])&&base[k]&&typeof base[k]==="object")merge(base[k],over[k]);else base[k]=over[k]}return base}
+
+/* per-person nightly sell and cost for a room type */
+const div=()=>Math.max(0.05,1-S.margin/100-S.cardFee/100);
+function roomSellPP(k){const r=S.hotel.rooms[k];if(!r.cost)return 0;return Math.round((r.cost/r.occ+S.hotel.breakfastCostGEL/S.fx)/div())}
+function programCostPP(p,n=10){let g=0;for(const k in S.units){const u=S.units[k],q=(S.qty[p]||{})[k]||0;g+=u.per==="person"?u.gel*q:u.gel*q/n}return g/S.fx}
+function recProgram(p){return Math.round(programCostPP(p)/div()/5)*5}
+function roomCostPP(k){const r=S.hotel.rooms[k];if(!r.cost)return 0;return r.cost/r.occ+S.hotel.breakfastCostGEL/S.fx}
+
+function compute(pkg,n,mix){
+  const nights=S.nights[pkg];
+  let rev=0,hotelCost=0;
+  for(const k in mix){const c=mix[k];if(!c)continue;rev+=c*(S.sell[pkg]+roomSellPP(k)*nights);hotelCost+=c*roomCostPP(k)*nights}
+  const lines=[];
+  for(const key in S.units){
+    const u=S.units[key],q=S.qty[pkg][key]||0;if(!q)continue;
+    const g=u.per==="person"?u.gel*q*n:u.gel*q;
+    lines.push({name:u.name,qty:u.per==="person"?`${q} × ${n} ადამ.`:`${q}`,gel:g,eur:g/S.fx});
+  }
+  lines.push({name:"სასტუმრო + საუზმე (თვითღირებულება)",qty:`${nights} ღამე`,gel:hotelCost*S.fx,eur:hotelCost});
+  const fee=rev*S.cardFee/100;
+  lines.push({name:`ბარათით გადახდის საკომისიო (${S.cardFee}%)`,qty:"",gel:fee*S.fx,eur:fee});
+  const cost=lines.reduce((a,l)=>a+l.eur,0);
+  return {rev,cost,profit:rev-cost,lines};
+}
+
+function scenarioMix(){
+  const n=Math.max(1,Math.min(10,Math.round(num($("sc-n").value,10))));
+  const mix={};let used=0;
+  for(const k in S.hotel.rooms){if(k==="std2")continue;const el=$("mx-"+k);const v=Math.max(0,Math.round(num(el&&el.value,0)));mix[k]=v;used+=v}
+  mix.std2=Math.max(0,n-used);
+  return {n,mix,over:used>n};
+}
+
+function render(){
+  S.fx=num($("sc-fx").value,S.fx)||3;
+  const pkg=$("sc-pkg").value;const {n,mix,over}=scenarioMix();
+  $("mix-note").textContent=over?"ნომრებში მეტი ადამიანია, ვიდრე მოთამაშე. შეამცირე რომელიმე.":`Deluxe Twin-ში: ${mix.std2} ადამიანი.`;
+  $("mix-note").className=over?"muted neg":"muted";
+  const r=compute(pkg,n,mix);
+  $("k-rev").textContent=eur(r.rev);$("k-rev-g").textContent=gel(r.rev*S.fx);
+  $("k-cost").textContent=eur(r.cost);$("k-cost-g").textContent=gel(r.cost*S.fx);
+  $("k-prof").textContent=eur(r.profit);$("k-prof-g").textContent=gel(r.profit*S.fx);
+  $("k-prof").className=r.profit>=0?"pos":"neg";
+  const m=r.rev?r.profit/r.rev*100:0;$("k-marg").textContent=m.toFixed(1)+"%";$("k-pp").textContent=eur(r.profit/n)+" / მოთამაშე";
+  let be=null;for(let i=1;i<=10;i++){const x=compute(pkg,i,{std2:i});if(x.profit>=0){be=i;break}}
+  $("k-be").textContent=be?`ამ პაკეტზე მოგება იწყება ${be} მოთამაშიდან (ყველა Deluxe Twin-ში).`:"10 მოთამაშეზეც კი ზარალია მიმდინარე ფასებით.";
+  const tb=$("breakdown").tBodies[0];tb.innerHTML="";
+  const max=Math.max(...r.lines.map(l=>l.eur),1);
+  r.lines.sort((a,b)=>b.eur-a.eur).forEach(l=>{const tr=document.createElement("tr");
+    tr.innerHTML=`<td></td><td></td><td>${gel(l.gel)}</td><td>${eur(l.eur)}</td><td><div class="bar"><i style="width:${(l.eur/max*100).toFixed(1)}%"></i></div></td>`;
+    tr.cells[0].textContent=l.name;tr.cells[1].textContent=l.qty;tb.appendChild(tr)});
+  const tr=document.createElement("tr");tr.className="total";tr.innerHTML=`<td>ჯამი</td><td></td><td>${gel(r.cost*S.fx)}</td><td>${eur(r.cost)}</td><td></td>`;tb.appendChild(tr);
+  // matrix
+  const sizes=[4,6,8,10];
+  let h="<thead><tr><th>პაკეტი</th>"+sizes.map(s=>`<th>${s} მოთამაშე</th>`).join("")+"</tr></thead><tbody>";
+  for(const p in PK){h+=`<tr><td>${PK[p]}</td>`+sizes.map(s=>{const x=compute(p,s,{std2:s});const mm=x.rev?x.profit/x.rev*100:0;return `<td><span class="${x.profit>=0?"pos":"neg"}">${eur(x.profit)}</span><br><small class="muted">${mm.toFixed(0)}%</small></td>`}).join("")+"</tr>"}
+  $("matrix").innerHTML=h+"</tbody>";
+  // sell table read-only derived columns
+  for(const p in PK){const a=$("sp-"+p);if(a){$("spt-"+p).textContent=eur(S.sell[p]+roomSellPP("std2")*S.nights[p]);$("rec-"+p).textContent=eur(recProgram(p))}}
+  renderExtras();
+  for(const k in S.hotel.rooms){const c=$("hs-"+k);if(c)c.textContent=eur(roomSellPP(k))}
+}
+
+function buildTables(){
+  delete $("extras").dataset.built;
+  // mix inputs
+  $("mix").innerHTML="";
+  for(const k in S.hotel.rooms){if(k==="std2")continue;const r=S.hotel.rooms[k];
+    const l=document.createElement("label");l.className="f";l.htmlFor="mx-"+k;l.textContent=r.name;
+    const i=document.createElement("input");i.type="number";i.min="0";i.max="10";i.value="0";i.id="mx-"+k;i.addEventListener("input",render);l.appendChild(i);$("mix").appendChild(l)}
+  // sell
+  let h="<thead><tr><th>პაკეტი</th><th>ღამე</th><th>პროგრამა, € (სასტუმროს გარეშე)</th><th>რეკომენდებული პროგრამა (10 მოთ., მარჟით)</th><th>საიტზე „დან“ (Deluxe Twin)</th></tr></thead><tbody>";
+  for(const p in PK)h+=`<tr><td>${PK[p]}</td><td><input type="number" min="1" data-path="nights.${p}" value="${S.nights[p]}"></td><td><input id="sp-${p}" type="number" min="0" step="10" data-path="sell.${p}" value="${S.sell[p]}"></td><td id="rec-${p}"></td><td id="spt-${p}"></td></tr>`;
+  h+=`<tr><td>სასურველი მარჟა, % (ყველა მომსახურებაზე)</td><td></td><td><input type="number" min="0" max="90" step="1" data-path="margin" value="${S.margin}"></td><td></td><td></td></tr>`;
+  h+=`<tr><td>ბარათის საკომისიო, %</td><td></td><td><input type="number" min="0" step="0.1" data-path="cardFee" value="${S.cardFee}"></td><td></td><td></td></tr>`;
+  $("sell").innerHTML=h+"</tbody>";
+  // units
+  h="<thead><tr><th>მუხლი</th><th>ერთეული</th><th>ფასი, ₾</th></tr></thead><tbody>";
+  for(const k in S.units){const u=S.units[k];h+=`<tr><td>${u.name}</td><td>${u.per==="person"?"ადამიანზე":"ჯგუფზე"}</td><td><input type="number" min="0" step="10" data-path="units.${k}.gel" value="${u.gel}"></td></tr>`}
+  $("units").innerHTML=h+"</tbody>";
+  // qty
+  h="<thead><tr><th>მუხლი</th>"+Object.values(PK).map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>";
+  for(const k in S.units){h+=`<tr><td>${S.units[k].name}</td>`+Object.keys(PK).map(p=>`<td><input type="number" min="0" data-path="qty.${p}.${k}" value="${S.qty[p][k]||0}"></td>`).join("")+"</tr>"}
+  $("qty").innerHTML=h+"</tbody>";
+  // hotel
+  h="<thead><tr><th>ნომერი</th><th>ადამიანი ნომერში</th><th>ფასი ღამე, € (ნომერზე)</th><th>გაყიდვა ღამე, € (ადამიანზე, საუზმით, მარჟით)</th></tr></thead><tbody>";
+  for(const k in S.hotel.rooms){if(k==="own")continue;const r=S.hotel.rooms[k];h+=`<tr><td>${r.name}</td><td>${r.occ}</td><td><input type="number" min="0" step="5" data-path="hotel.rooms.${k}.cost" value="${r.cost}"></td><td id="hs-${k}"></td></tr>`}
+  h+=`<tr><td>საუზმე: თვითღირებულება, ₾ ადამიანზე</td><td></td><td><input type="number" min="0" data-path="hotel.breakfastCostGEL" value="${S.hotel.breakfastCostGEL}"></td><td></td></tr>`;
+  $("hotel").innerHTML=h+"</tbody>";
+  document.querySelectorAll("[data-path]").forEach(i=>i.addEventListener("input",()=>{setPath(i.dataset.path,num(i.value,0));dirty();render()}));
+}
+function renderExtras(){
+  const el=$("extras");if(!el.dataset.built){let h="<thead><tr><th>მომსახურება</th><th>თვითღირებულება, ₾</th><th>თვითღირებულება, €</th><th>გაყიდვის ფასი, €</th><th>მოგება, €</th></tr></thead><tbody>";
+    for(const k in S.extras){h+=`<tr><td>${S.extras[k].name}</td><td><input type="number" min="0" step="5" data-path="extras.${k}.gel" value="${S.extras[k].gel}"></td><td id="xc-${k}"></td><td id="xp-${k}"></td><td id="xg-${k}"></td></tr>`}
+    el.innerHTML=h+"</tbody>";el.dataset.built="1";el.querySelectorAll("[data-path]").forEach(i=>i.addEventListener("input",()=>{setPath(i.dataset.path,num(i.value,0));dirty();render()}))}
+  for(const k in S.extras){const c=S.extras[k].gel/S.fx,pr=Math.round(c/div());$("xc-"+k).textContent=eur(c);$("xp-"+k).textContent=eur(pr);$("xg-"+k).textContent=eur(pr-c-pr*S.cardFee/100)}
+}
+function setPath(p,v){const ks=p.split(".");let o=S;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=v}
+function dirty(){$("save-status").textContent="შეუნახავი ცვლილებებია";$("save-status").className="status"}
+
+["sc-pkg","sc-n","sc-fx"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="sc-fx")dirty();render()}));
+$("save").addEventListener("click",async()=>{
+  S.fx=num($("sc-fx").value,3);
+  const payload=JSON.parse(JSON.stringify({fx:S.fx,cardFee:S.cardFee,margin:S.margin,extras:S.extras,sell:S.sell,nights:S.nights,hotel:S.hotel,units:S.units,qty:S.qty}));
+  try{localStorage.setItem("sp-admin-kachreti",JSON.stringify(payload))}catch(e){}
+  if(!db){$("save-status").textContent="შენახულია ამ ბრაუზერში (სერვერი მიუწვდომელია)";return}
+  try{await db.doc("admin/settings-kachreti").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
+  catch(e){$("save-status").textContent="ვერ შეინახა: "+(e&&e.code||"შეცდომა")+". სცადე თავიდან.";$("save-status").className="status neg"}
+});
+$("reset").addEventListener("click",()=>{S=clone(DEFAULTS);$("sc-fx").value=S.fx.toFixed(2);buildTables();render();dirty()});
+
+function apply(saved){if(saved&&typeof saved==="object"){S=merge(clone(DEFAULTS),saved);for(const k in S.units)if(!DEFAULTS.units[k])delete S.units[k];for(const k in S.hotel.rooms)if(!DEFAULTS.hotel.rooms[k])delete S.hotel.rooms[k];if(S.margin==null)S.margin=40;$("sc-fx").value=(+S.fx).toFixed(2)}buildTables();render()}
+
+// initial render from defaults (or this browser's copy), then server copy
+try{const l=localStorage.getItem("sp-admin-kachreti");apply(l?JSON.parse(l):null)}catch(e){apply(null)}
+(async()=>{
+  const c=window.claude;db=c&&c.use?await c.use("db"):null;
+  if(!db){$("status").textContent="ლოკალური რეჟიმი: ცვლილებები ინახება ამ ბრაუზერში";return}
+  const t=setTimeout(()=>{$("status").textContent="სერვერი არ პასუხობს, ნაჩვენებია საწყისი მნიშვნელობები"},10000);
+  try{const snap=await db.doc("admin/settings-kachreti").get();clearTimeout(t);
+    if(snap.exists){apply(snap.data());$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
+    $("status").className="status ok"}
+  catch(e){clearTimeout(t);$("status").textContent="ვერ ჩაიტვირთა: "+(e&&e.code||"შეცდომა")}
+})();
+})();
+</script>
