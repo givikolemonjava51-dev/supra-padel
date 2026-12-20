@@ -1060,9 +1060,9 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
   document.querySelectorAll("[data-photo]").forEach(el=>{const u=PHOTOS[el.dataset.photo];if(u){el.style.setProperty("--img",`url("${u}")`);el.classList.add("has-img")}});
 
   const PKGS={weekend:{price:1045,nights:4},week:{price:1875,nights:6},block:{price:2635,nights:9}};
-  /* Room cost per night (EUR), Ambassadori Kachreti public rate with buffet breakfast, read from the hotel booking engine 2026-12-20 for Sep 2027 (highest of May/Sep 2027), minus an assumed 20% group discount (Giviko 2026-12-20). Breakfast is already in the rate. */
+  /* Room cost per night (EUR), Ambassadori Kachreti public rate with buffet breakfast, read from the hotel booking engine 2026-12-20 for Sep 2027 (highest of May/Sep 2027), minus an assumed 30% group discount (Giviko 2026-12-20). Breakfast is already in the rate. */
   const HOTEL={divisor:0.57,breakfast:0}; /* price = cost / (1 - 40% margin - 3% card fee) */
-  const ROOMS={own:{cost:0,occ:1},std2:{cost:113.6,occ:2},std1:{cost:106.4,occ:1},dlx2:{cost:132,occ:2},dlx1:{cost:123.2,occ:1},fam3:{cost:276,occ:3}};
+  const ROOMS={own:{cost:0,occ:1},std2:{cost:99.4,occ:2},std1:{cost:93.1,occ:1},dlx2:{cost:115.5,occ:2},dlx1:{cost:107.8,occ:1},fam3:{cost:241.5,occ:3}};
   const nightPP=k=>{const r=ROOMS[k];if(!r.cost)return 0;return Math.round((r.cost/r.occ+HOTEL.breakfast)/HOTEL.divisor)};
   const STAYS=Object.fromEntries(Object.keys(ROOMS).map(k=>[k,nightPP(k)]));
   let lang="en";
