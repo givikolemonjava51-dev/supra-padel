@@ -163,7 +163,7 @@ const DEFAULTS={
   fx:3.0,
   cardFee:3,
   margin:40,
-  sell:{weekend:1010,week:1825,block:2565},
+  sell:{weekend:1045,week:1875,block:2635},
   nights:{weekend:4,week:6,block:9},
   hotel:{breakfastCostGEL:0,rooms:{
     std2:{name:"Deluxe Twin (2)",cost:113.6,occ:2},
@@ -175,7 +175,7 @@ const DEFAULTS={
   }},
   /* unit: GEL. per: group = per camp/event for whole group, person = per player */
   units:{
-    padel:{name:"პადელის ვარჯიში, 1 სთ",gel:400,per:"group"},
+    padel:{name:"მწვრთნელი, 1 საათი (4 მოთამაშეზე 1 მწვრთნელი; 2 კორტი, მესამე ჯგუფი მერე)",gel:150,per:"coach"},
     gym:{name:"დარბაზი, 1 სთ (10 ადამიანზე)",gel:1500,per:"group"},
     transport:{name:"მიკროავტობუსი (Sprinter) მძღოლით, ტურის დღე",gel:650,per:"group"},
     airport:{name:"ტრანსფერი აეროპორტი ⇄ კაჭრეთი, Sprinter (ჩამოსვლა+წასვლა)",gel:2000,per:"group"},
@@ -218,7 +218,10 @@ function merge(base,over){for(const k in over){if(over[k]&&typeof over[k]==="obj
 /* per-person nightly sell and cost for a room type */
 const div=()=>Math.max(0.05,1-S.margin/100-S.cardFee/100);
 function roomSellPP(k){const r=S.hotel.rooms[k];if(!r.cost)return 0;return Math.round((r.cost/r.occ+S.hotel.breakfastCostGEL/S.fx)/div())}
-function programCostPP(p,n=10){let g=0;for(const k in S.units){const u=S.units[k],q=(S.qty[p]||{})[k]||0;g+=u.per==="person"?u.gel*q:u.gel*q/n}return g/S.fx}
+/* coach-hours per training hour: one coach per 4 players (2 courts at once, a third group right after) */
+const coachHrs=n=>Math.max(1,Math.ceil(n/4));
+const unitGroupGel=(u,q,n)=>u.per==="person"?u.gel*q*n:u.per==="coach"?u.gel*q*coachHrs(n):u.gel*q;
+function programCostPP(p,n=10){let g=0;for(const k in S.units){const u=S.units[k],q=(S.qty[p]||{})[k]||0;g+=unitGroupGel(u,q,n)/n}return g/S.fx}
 function recProgram(p){return Math.round(programCostPP(p)/div()/5)*5}
 function roomCostPP(k){const r=S.hotel.rooms[k];if(!r.cost)return 0;return r.cost/r.occ+S.hotel.breakfastCostGEL/S.fx}
 
@@ -229,8 +232,8 @@ function compute(pkg,n,mix){
   const lines=[];
   for(const key in S.units){
     const u=S.units[key],q=S.qty[pkg][key]||0;if(!q)continue;
-    const g=u.per==="person"?u.gel*q*n:u.gel*q;
-    lines.push({name:u.name,qty:u.per==="person"?`${q} × ${n} ადამ.`:`${q}`,gel:g,eur:g/S.fx});
+    const g=unitGroupGel(u,q,n);
+    lines.push({name:u.name,qty:u.per==="person"?`${q} × ${n} ადამ.`:u.per==="coach"?`${q} სთ × ${coachHrs(n)} მწვრთ.-სთ`:`${q}`,gel:g,eur:g/S.fx});
   }
   lines.push({name:"სასტუმრო + საუზმე (თვითღირებულება)",qty:`${nights} ღამე`,gel:hotelCost*S.fx,eur:hotelCost});
   const fee=rev*S.cardFee/100;
@@ -287,9 +290,9 @@ function renderSummary(){
     const hotelCost=roomCostPP("std2")*nights,fee=price*S.cardFee/100;
     let rows="",total=hotelCost+fee,seen={};
     rows+=`<dt>სასტუმრო, ${nights} ღამე (საუზმით)</dt><dd>${eur(hotelCost)}</dd><dd class="g">${gel(hotelCost*S.fx)}</dd>`;
-    for(const [label,keys] of GROUPS){let g=0;for(const k of keys){const u=S.units[k];if(!u)continue;seen[k]=1;const q=(S.qty[p]||{})[k]||0;g+=u.per==="person"?u.gel*q:u.gel*q/n}
+    for(const [label,keys] of GROUPS){let g=0;for(const k of keys){const u=S.units[k];if(!u)continue;seen[k]=1;const q=(S.qty[p]||{})[k]||0;g+=unitGroupGel(u,q,n)/n}
       if(g){total+=g/S.fx;rows+=`<dt>${label}</dt><dd>${eur(g/S.fx)}</dd><dd class="g">${gel(g)}</dd>`}}
-    let o=0;for(const k in S.units){if(seen[k])continue;const u=S.units[k],q=(S.qty[p]||{})[k]||0;o+=u.per==="person"?u.gel*q:u.gel*q/n}
+    let o=0;for(const k in S.units){if(seen[k])continue;const u=S.units[k],q=(S.qty[p]||{})[k]||0;o+=unitGroupGel(u,q,n)/n}
     if(o){total+=o/S.fx;rows+=`<dt>სხვა</dt><dd>${eur(o/S.fx)}</dd><dd class="g">${gel(o)}</dd>`}
     rows+=`<dt>ბარათის საკომისიო (${S.cardFee}%)</dt><dd>${eur(fee)}</dd><dd class="g">${gel(fee*S.fx)}</dd>`;
     rows+=`<dt class="t">ხარჯი სულ</dt><dd class="t">${eur(total)}</dd><dd class="g t">${gel(total*S.fx)}</dd>`;
@@ -324,7 +327,7 @@ function buildTables(){
   $("sell").innerHTML=h+"</tbody>";
   // units
   h="<thead><tr><th>მუხლი</th><th>ერთეული</th><th>ფასი, ₾</th></tr></thead><tbody>";
-  for(const k in S.units){const u=S.units[k];h+=`<tr><td>${u.name}</td><td>${u.per==="person"?"ადამიანზე":"ჯგუფზე"}</td><td><input type="number" min="0" step="10" data-path="units.${k}.gel" value="${u.gel}"></td></tr>`}
+  for(const k in S.units){const u=S.units[k];h+=`<tr><td>${u.name}</td><td>${u.per==="person"?"ადამიანზე":u.per==="coach"?"მწვრთნელზე":"ჯგუფზე"}</td><td><input type="number" min="0" step="10" data-path="units.${k}.gel" value="${u.gel}"></td></tr>`}
   $("units").innerHTML=h+"</tbody>";
   // qty
   h="<thead><tr><th>მუხლი</th>"+Object.values(PK).map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>";
@@ -350,9 +353,9 @@ function dirty(){$("save-status").textContent="შეუნახავი ც�
 $("save").addEventListener("click",async()=>{
   S.fx=num($("sc-fx").value,3);
   const payload=JSON.parse(JSON.stringify({fx:S.fx,cardFee:S.cardFee,margin:S.margin,extras:S.extras,sell:S.sell,nights:S.nights,hotel:S.hotel,units:S.units,qty:S.qty}));
-  try{localStorage.setItem("sp-admin-kachreti-4",JSON.stringify(payload))}catch(e){}
+  try{localStorage.setItem("sp-admin-kachreti-6",JSON.stringify(payload))}catch(e){}
   if(!db){$("save-status").textContent="შენახულია ამ ბრაუზერში (სერვერი მიუწვდომელია)";return}
-  try{await db.doc("admin/settings-kachreti-4").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
+  try{await db.doc("admin/settings-kachreti-6").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
   catch(e){$("save-status").textContent="ვერ შეინახა: "+(e&&e.code||"შეცდომა")+". სცადე თავიდან.";$("save-status").className="status neg"}
 });
 $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);$("sc-fx").value=S.fx.toFixed(2);buildTables();render();dirty()});
@@ -360,12 +363,12 @@ $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);$("sc-fx").value=S.fx
 function apply(saved){if(saved&&typeof saved==="object"){S=merge(clone(DEFAULTS),saved);for(const k in S.units)if(!DEFAULTS.units[k])delete S.units[k];for(const k in S.hotel.rooms)if(!DEFAULTS.hotel.rooms[k])delete S.hotel.rooms[k];if(S.margin==null)S.margin=40;$("sc-fx").value=(+S.fx).toFixed(2)}buildTables();render()}
 
 // initial render from defaults (or this browser's copy), then server copy
-try{const l=localStorage.getItem("sp-admin-kachreti-4");apply(l?JSON.parse(l):null)}catch(e){apply(null)}
+try{const l=localStorage.getItem("sp-admin-kachreti-6");apply(l?JSON.parse(l):null)}catch(e){apply(null)}
 (async()=>{
   const c=window.claude;db=c&&c.use?await c.use("db"):null;
   if(!db){$("status").textContent="ლოკალური რეჟიმი: ცვლილებები ინახება ამ ბრაუზერში";return}
   const t=setTimeout(()=>{$("status").textContent="სერვერი არ პასუხობს, ნაჩვენებია საწყისი მნიშვნელობები"},10000);
-  try{const snap=await db.doc("admin/settings-kachreti-4").get();clearTimeout(t);
+  try{const snap=await db.doc("admin/settings-kachreti-6").get();clearTimeout(t);
     if(snap.exists){apply(snap.data());$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
     $("status").className="status ok"}
   catch(e){clearTimeout(t);$("status").textContent="ვერ ჩაიტვირთა: "+(e&&e.code||"შეცდომა")}
