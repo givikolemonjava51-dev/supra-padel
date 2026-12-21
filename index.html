@@ -595,6 +595,21 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
 .logo .lk span{display:block!important}.logo .lk span+span{padding-left:.32em}
 .logo .lk small{display:block;font:500 .5rem var(--sans);letter-spacing:.3em;margin-top:.7em;opacity:.85}
 .loader .mark,.wordmark{font-family:'DM Serif Display',var(--serif)}
+
+.hero-card{display:none!important}
+.hero-top{justify-items:start;gap:22px}
+.hero-logo{display:inline-grid;justify-items:center;color:var(--ivory)}
+.hero-logo .row{display:flex;align-items:center;gap:.22em;font-size:clamp(3.2rem,7vw,6.4rem)}
+.hero-logo .sun{width:1.5em;height:1.5em;flex:none}
+.hero-logo .lk{display:flex;flex-direction:column;font:italic 400 .92em/.86 'DM Serif Display',var(--serif)}
+.hero-logo .lk span+span{padding-left:.32em}
+.hero-logo small{font:500 clamp(.72rem,1vw,.92rem) var(--sans);letter-spacing:.32em;padding-left:.32em;margin-top:.7em}
+.hero h1.sun-h,:lang(ka) .hero h1.sun-h{font:italic 300 clamp(1.9rem,3.4vw,3rem)/1.15 var(--serif);letter-spacing:0;margin-top:14px}
+.hero h1.sun-h .ln{padding-left:0}
+:lang(ka) .hero h1.sun-h{font-style:normal}
+.hero-tag{font:400 clamp(1rem,1.3vw,1.2rem)/1.5 var(--sans);max-width:48ch;opacity:.92;margin:0}
+.hero-top .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.hero-foot{display:none}
 </style>
 <style id="imgs">html:not(.js) .im-resort,.im-resort.vis{background-image:url(/img/resort.webp)}
 html:not(.js) .im-resort2,.im-resort2.vis{background-image:url(/img/resort2.webp)}
@@ -672,19 +687,15 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
   <canvas id="hero3d" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="hero-top">
-      <p class="eyebrow" data-ka="პადელი · ფიზიკური მომზადება · კახეთი და თბილისი · 10 ადგილი ჯგუფში">Padel · Performance · Kakheti &amp; Tbilisi · 10 places per group</p>
-      <h1 id="hero-h"><span class="ln"><span data-ka="ითამაშე.">Play.</span></span><span class="ln"><em><span data-ka="აღიდგინე ძალა.">Recover.</span></em></span><span class="ln"><span data-ka="იგრძენი კავშირი.">Reconnect.</span></span></h1>
-    </div>
-    <div class="hero-foot">
-      <div>
-        <p class="hero-sub" data-ka-html="პადელის ქემფი, <em>სადაც ყველა დეტალი</em> გათვალისწინებულია">The padel retreat <em>where every detail</em> is taken care of</p>
-        <p class="lead" data-ka="ელიტური ქოუჩინგი, ფიზიკური მომზადება და დასვენება ორ ლოკაციაზე: გოლფ-კურორტი კაჭრეთში, კახეთში, ან ხუთვარსკვლავიანი სასტუმრო თბილისში. ტურები, ქართული სუფრა და ტრანსფერები — ერთ პაკეტში.">Elite coaching, conditioning and your stay, in two places: a golf resort in Kachreti, Kakheti, or a five-star hotel in Tbilisi. Tours, Georgian supra dinners and private transfers, arranged as one.</p>
-      </div>
+      <div class="hero-logo" role="img" aria-label="SUN · SET Padel Retreat"><span class="row"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="sslg3"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#sslg3)" fill="#d07a55"><rect width="100" height="56"/><rect y="61" width="100" height="7"/><rect y="75" width="100" height="7"/><rect y="91" width="100" height="5"/></g></svg><span class="lk"><span>SUN</span><span>SET</span></span></span><small>PADEL RETREAT</small></div>
+      <h1 id="hero-h" class="sun-h"><span class="ln"><span data-ka="ითამაშე მზის ჩასვლამდე.">Play until the sun sets.</span></span></h1>
+      <p class="hero-tag" data-ka="პადელის ქემფი, სადაც ყველა დეტალი გათვალისწინებულია.">The padel retreat where every detail is taken care of.</p>
       <div class="hero-cta">
         <a class="btn solid mag" href="#camps"><span data-ka="პაკეტები">View the camps</span><span class="arr" aria-hidden="true">→</span></a>
         <a class="btn mag" href="#camps" data-ka="დაჯავშნა">Book now</a>
       </div>
     </div>
+    <div class="hero-foot"></div>
     <div class="trio">
       <div><b data-ka="ლოკაციები">Locations</b><span data-ka="კაჭრეთი · თბილისი">Kachreti · Tbilisi</span></div>
       <div><b data-ka="კორტები">Courts</b><span data-ka="კაჭრეთი · კრწანისი">Kachreti · Krtsanisi</span></div>
