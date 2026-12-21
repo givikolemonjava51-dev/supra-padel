@@ -210,16 +210,15 @@ nav.links a:hover::after,nav.links a.cur::after{transform:scaleX(1);transform-or
 #venues{padding-bottom:0}
 .v-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
 .v-intro h2{margin-top:22px}
-.court-stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
-.court-img{position:absolute;inset:0;clip-path:inset(0 0 0 42%)}
-.court-img .ph{position:absolute;inset:0 0 0 42%;background-position:50% 50%}
-.court-img::after{content:"";position:absolute;inset:0 0 0 42%;background:linear-gradient(90deg,rgba(20,27,18,.45) 0%,rgba(20,27,18,0) 40%)}
-.court-txt{position:absolute;left:var(--gut);width:min(36%,460px);top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:26px}
+.court-stage{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(24px,4vw,56px) var(--gut) clamp(40px,6vw,90px);max-width:1440px;margin:0 auto}
+.court-img{position:relative;order:2;aspect-ratio:5/4;border-radius:24px;overflow:hidden}
+.court-img .ph{position:absolute;inset:0;background-position:50% 45%}
+.court-txt{position:relative;display:grid;gap:26px}
 .court-txt .ball{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1ecb0,#d9d564 45%,#a8a63e);box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
 .court-txt small{display:block;font:500 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sand);margin-bottom:14px}
-.court-txt h3{font-size:clamp(2.6rem,6.4vw,6rem)}
+.court-txt h3{font-size:clamp(2.4rem,5vw,4.8rem)}
 .court-txt p{color:rgba(245,240,230,.8);font-size:1.05rem;max-width:44ch}
-@media (max-width:860px){.v-intro{grid-template-columns:1fr}.court-stage{height:88svh}.court-img,.court-img .ph,.court-img::after{inset:0;clip-path:none}.court-img::after{background:linear-gradient(0deg,rgba(20,27,18,.9) 0%,rgba(20,27,18,.1) 60%)}.court-txt{top:auto;bottom:28px;transform:none;width:auto;right:var(--gut);gap:14px}.court-txt .ball{display:none}}
+@media (max-width:860px){.v-intro{grid-template-columns:1fr}.court-stage{grid-template-columns:1fr;gap:24px}.court-img{order:0;aspect-ratio:4/5}.court-txt{gap:14px}.court-txt .ball{display:none}}
 
 .strip{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);padding-block:clamp(60px,8vw,120px) 0;align-items:end}
 .strip .ph{border-radius:18px}
@@ -827,16 +826,6 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
       <figure class="gimg"><div class="ph"><i class="ph im-lounge"></i></div><figcaption data-n="v" data-ka="ლაუნჯი">Lounge</figcaption></figure>
       <figure class="gimg"><div class="ph"><i class="ph im-tennis"></i></div><figcaption data-n="vi" data-ka="ჩოგბურთის კორტები">Tennis courts</figcaption></figure>
     </div>
-  </div>
-  <div class="wrap dest">
-    <div>
-      <p class="eyebrow" style="color:var(--sand)" data-ka="კერძო ტურები">Private tours</p>
-      <h2 data-loc-only="kac" data-ka="სიღნაღი, წინანდალი, ალავერდი და გრემი.">Sighnaghi, Tsinandali, Alaverdi and Gremi.</h2><h2 data-loc-only="tbs" hidden data-ka="ძველი თბილისი, აბანოთუბანი, მცხეთა ან ყაზბეგი.">Old Tbilisi, Abanotubani, Mtskheta or Kazbegi.</h2>
-      <p class="lead" data-ka="აირჩიე ადგილი და ნახე, რომელ ქემფში შედის.">Pick a place to see which camp takes you there.</p>
-      <div class="loc-sw" role="group" aria-label="Where" data-ka-aria="სად"><button type="button" data-loc-btn="kac" aria-pressed="true"><span data-ka="კაჭრეთი, კახეთი">Kachreti, Kakheti</span></button><button type="button" data-loc-btn="tbs" aria-pressed="false"><span data-ka="თბილისი">Tbilisi</span></button></div>
-      <ul class="dest-list" id="dest-list" role="tablist" aria-label="Destinations"></ul>
-    </div>
-    <div class="dest-card" id="dest-card" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -1465,7 +1454,7 @@ const DEST_K = [
 ];
 let DEST = DEST_K;
 const DL = { inc: ["Included in", "შედის პაკეტებში"], day: ["day", "დღე"], camps: ["camps", "ქემფი"], camp: ["camp", "ქემფი"] };
-const dList = $("#dest-list"), dCard = $("#dest-card");
+const dList = $("#dest-list") || document.createElement("ul"), dCard = $("#dest-card") || document.createElement("div"); /* tour list removed from the page (Giviko 2026-12-21) */
 let dSel = 0;
 function renderDestList() {
   dList.innerHTML = DEST.map((d, i) => {
@@ -1597,18 +1586,9 @@ if (G) {
   buildManifesto();
 
   const mm = G.matchMedia();
-  /* Play chapter: the court opens from a framed card to full screen */
-  const courtTl = (from, to) => {
-    const tl = G.timeline({ scrollTrigger: { trigger: "#court-stage", start: "top top", end: "+=80%", pin: true, scrub: 0.8, anticipatePin: 1 } });
-    tl.fromTo("#court-img", { clipPath: from }, { clipPath: to, ease: "none", duration: 1 }, 0)
-      .fromTo("#court-img .ph", { scale: 1.25 }, { scale: 1, ease: "none", duration: 1 }, 0)
-      .fromTo("#court-txt > *", { y: 40, opacity: 0.25 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.4, ease: "power2.out" }, 0.05);
-  };
-  /* wide screens: an arch opens into the right-hand panel, text settles on the left */
-  mm.add("(min-width: 861px)", () => courtTl("inset(8% 8% 8% 50% round 300px 300px 24px 24px)", "inset(0% 0% 0% 42% round 0px 0px 0px 0px)"));
-  /* phones: the framed photo opens to full screen */
-  mm.add("(max-width: 860px)", () => courtTl("inset(18% 12% 22% 12% round 200px 200px 20px 20px)", "inset(0% 0% 0% 0% round 0px 0px 0px 0px)"));
-
+  /* Play chapter: a steady photo card beside the text; it only fades in (Giviko disliked the growing arch) */
+  G.fromTo("#court-img", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#court-stage", start: "top 80%", once: true } });
+  G.fromTo("#court-txt > *", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: "#court-stage", start: "top 75%", once: true } });
 
   /* cursor-responsive tilt on retreat imagery */
   if (FINE) {
