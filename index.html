@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Supra Padel Camps</title>
-<meta name="claude:search" content="Website for Supra Padel, all-inclusive padel retreats at Ambassadori Kachreti Golf Resort in Kakheti, Georgia, combining coaching, strength and recovery, a resort stay, tours and Georgian supra dinners. Visitors scroll a cinematic story, compare five, seven and ten day camps, pick a room, choose dates and send a reservation request. Dark olive and ivory luxury travel look with large serif type, parallax photography and a floating 3D padel racket and ball. Bilingual in English and Georgian.">
+<meta name="claude:search" content="Website for Supra Padel, all-inclusive padel retreats in Georgia, in Kachreti (Kakheti) or Tbilisi, combining coaching, strength and recovery, a resort or city hotel, tours and Georgian supra dinners. Visitors scroll a cinematic story, compare five, seven and ten day camps, pick a room, choose dates and send a reservation request. Dark olive and ivory luxury travel look with large serif type, parallax photography and a floating 3D padel racket and ball. Bilingual in English and Georgian.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="All-inclusive padel retreats at Ambassadori Kachreti Golf Resort in Kakheti or in Tbilisi: padel coaching, gym, pools and spa, tours and Georgian supra dinners. Max 10 players per group.">
+<meta name="description" content="All-inclusive padel retreats in Kachreti (Kakheti) and Tbilisi: padel coaching, gym, pools and spa, tours and Georgian supra dinners. Max 10 players per group.">
 <meta name="theme-color" content="#1c2519">
 <link rel="preload" as="image" href="/img/resort.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -568,6 +568,24 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
 .tb-tours li::before{content:counter(t,lower-roman);font:italic 400 1.1rem var(--serif);color:var(--terra);display:block;margin-bottom:6px}
 .tb-tours b{display:block;font:400 1.35rem var(--serif);margin-bottom:6px}
 .tb-tours span{color:rgba(29,34,25,.7);font-size:.92rem}
+.bases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:clamp(28px,4vw,48px)}
+.base{border-radius:24px;overflow:hidden;background:var(--ivory);display:flex;flex-direction:column}
+.base .ph{position:relative;aspect-ratio:16/10}
+.base-tag{position:absolute;left:16px;bottom:16px;font:500 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;background:rgba(245,240,230,.92);color:var(--forest);padding:7px 12px;border-radius:999px}
+.base .b{padding:26px 28px 30px;display:flex;flex-direction:column;gap:16px;flex:1}
+.base h3{font-size:clamp(2.2rem,3.6vw,3.2rem);margin:0}
+.base p{color:rgba(29,34,25,.75);margin:0}
+.base dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:.95rem}
+.base dt{font:500 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--terra);padding-top:4px}
+.base dd{margin:0}
+.base-from{margin-top:auto!important;border-top:1px solid rgba(29,34,25,.15);padding-top:14px}
+.base-from b{font:400 1.8rem var(--serif);color:var(--terra)}
+.base-cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+/* hero: Kachreti and Tbilisi take turns */
+.hero-alt{position:absolute;inset:0;background-size:cover;background-position:50% 50%;opacity:0;animation:heroAlt 14s ease-in-out 3s infinite}
+@keyframes heroAlt{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-alt{animation:none}}
+@media (max-width:900px){.bases{grid-template-columns:1fr}}
 @media (max-width:900px){.tb-grid{grid-template-columns:1fr}.tb-tours ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.tb-tours ol{grid-template-columns:1fr}.loc-sw{display:flex;width:100%;box-sizing:border-box}.loc-sw button{flex:1;justify-content:center;padding:0 10px}}
 </style>
@@ -598,6 +616,7 @@ html:not(.js) .im-krts,.im-krts.vis{background-image:url(/img/krts.webp)}
 html:not(.js) .im-ambt,.im-ambt.vis{background-image:url(/img/ambt.webp)}
 html:not(.js) .im-ambpool,.im-ambpool.vis{background-image:url(/img/ambpool.webp)}
 html:not(.js) .im-ambgym,.im-ambgym.vis{background-image:url(/img/ambgym.webp)}
+html:not(.js) .im-tbsview,.im-tbsview.vis{background-image:url(/img/tbsview.webp)}
 html:not(.js) .im-ta,.im-ta.vis{background-image:url(/img/ta.webp)}
 html:not(.js) .im-te,.im-te.vis{background-image:url(/img/te.webp)}
 html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
@@ -611,7 +630,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
     <a class="logo" href="#top" aria-label="Supra Padel, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor"/><path d="M3.2 7.5c4.6 2.3 6.6 7.9 4.2 14.6M22.8 18.5c-4.6-2.3-6.6-7.9-4.2-14.6" fill="none" stroke="#d07a55"/></svg><span>Supra Padel</span></a>
     <nav class="links" aria-label="Main">
       <a href="#discover" data-ka="აღმოაჩინე">Discover</a>
-      <a href="#venues" data-ka="ლოკაციები">Venues</a>
+      <a href="#bases" data-ka="ლოკაციები">Locations</a>
       <a href="#explore" data-ka="მოგზაურობა">Explore</a>
       <a href="#camps" data-ka="პაკეტები">Camps</a>
       <a href="#stay" data-ka="ნომრები">Stay</a>
@@ -628,7 +647,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile">
   <a href="#discover" data-ka="აღმოაჩინე">Discover</a>
-  <a href="#venues" data-ka="ლოკაციები">Venues</a>
+  <a href="#bases" data-ka="ლოკაციები">Locations</a>
   <a href="#explore" data-ka="მოგზაურობა">Explore</a>
   <a href="#camps" data-ka="პაკეტები">Camps</a>
   <a href="#stay" data-ka="ნომრები">Stay</a>
@@ -640,19 +659,19 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
 <main id="top">
 <!-- HERO -->
 <section class="hero" id="hero" aria-labelledby="hero-h">
-  <div class="hero-bg ph im-resort" data-depth="0.35"></div>
+  <div class="hero-bg ph im-resort" data-depth="0.35"><i class="hero-alt ph im-tbsview"></i></div>
   <div class="hero-shade"></div>
   <div class="hero-card ph im-golden" data-depth="0.7" aria-hidden="true"></div>
   <canvas id="hero3d" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="hero-top">
-      <p class="eyebrow" data-ka="პადელი · ფიზიკური მომზადება · კახეთი · 10 ადგილი ჯგუფში">Padel · Performance · Kakheti · 10 places per group</p>
+      <p class="eyebrow" data-ka="პადელი · ფიზიკური მომზადება · კახეთი და თბილისი · 10 ადგილი ჯგუფში">Padel · Performance · Kakheti &amp; Tbilisi · 10 places per group</p>
       <h1 id="hero-h"><span class="ln"><span data-ka="ითამაშე.">Play.</span></span><span class="ln"><em><span data-ka="აღიდგინე ძალა.">Recover.</span></em></span><span class="ln"><span data-ka="იგრძენი კავშირი.">Reconnect.</span></span></h1>
     </div>
     <div class="hero-foot">
       <div>
         <p class="hero-sub" data-ka-html="პადელის ქემფი, <em>სადაც ყველა დეტალი</em> გათვალისწინებულია">The padel retreat <em>where every detail</em> is taken care of</p>
-        <p class="lead" data-ka="ელიტური ქოუჩინგი, ფიზიკური მომზადება და დასვენება ერთ კურორტზე — Ambassadori Kachreti Golf Resort, კახეთი, თბილისიდან 40 წუთში. ტურები, ქართული სუფრა და ტრანსფერები — ერთ პაკეტში.">Elite coaching, conditioning and your stay in one resort: Ambassadori Kachreti Golf Resort in Kakheti, 40 minutes from Tbilisi. Tours, Georgian supra dinners and private transfers, arranged as one.</p>
+        <p class="lead" data-ka="ელიტური ქოუჩინგი, ფიზიკური მომზადება და დასვენება ორ ლოკაციაზე: გოლფ-კურორტი კაჭრეთში, კახეთში, ან ხუთვარსკვლავიანი სასტუმრო თბილისში. ტურები, ქართული სუფრა და ტრანსფერები — ერთ პაკეტში.">Elite coaching, conditioning and your stay, in two places: a golf resort in Kachreti, Kakheti, or a five-star hotel in Tbilisi. Tours, Georgian supra dinners and private transfers, arranged as one.</p>
       </div>
       <div class="hero-cta">
         <a class="btn solid mag" href="#camps"><span data-ka="პაკეტები">View the camps</span><span class="arr" aria-hidden="true">→</span></a>
@@ -660,9 +679,9 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
       </div>
     </div>
     <div class="trio">
-      <div><b data-ka="კურორტი">Resort</b><span>Ambassadori Kachreti</span></div>
-      <div><b data-ka="რეგიონი">Region</b><span data-ka="კახეთი, საქართველო">Kakheti, Georgia</span></div>
-      <div><b data-ka="თბილისიდან">From Tbilisi</b><span data-ka="40 წუთი">40 minutes</span></div>
+      <div><b data-ka="ლოკაციები">Locations</b><span data-ka="კაჭრეთი · თბილისი">Kachreti · Tbilisi</span></div>
+      <div><b data-ka="კორტები">Courts</b><span data-ka="კაჭრეთი · კრწანისი">Kachreti · Krtsanisi</span></div>
+      <div><b data-ka="სასტუმროები">Hotels</b><span>Ambassadori · The Biltmore</span></div>
       <a class="cue" href="#discover"><i></i><span data-ka="გადაახვიე">Scroll</span></a>
     </div>
   </div>
@@ -673,7 +692,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
   <div class="wrap">
     <p class="chap" data-reveal><b>I</b><span data-ka="აღმოაჩინე გამოცდილება">Discover the experience</span></p>
     <div class="disc-top">
-    <p class="manifesto" id="manifesto" data-ka="პადელი კახეთის გულში. ძალა და აღდგენა, თამაშზე მორგებული. სუფრა მზის ჩასვლის შემდეგ. ათი მოთამაშე, ერთი სუფრა და ყველა დეტალი გათვალისწინებული.">Padel in the heart of Kakheti. Strength and recovery built around the game. Supra after sunset. Ten players, one table, and every detail taken care of.</p>
+    <p class="manifesto" id="manifesto" data-ka="პადელი კახეთსა და თბილისში. ძალა და აღდგენა, თამაშზე მორგებული. სუფრა მზის ჩასვლის შემდეგ. ათი მოთამაშე, ერთი სუფრა და ყველა დეტალი გათვალისწინებული.">Padel in Kakheti and Tbilisi. Strength and recovery built around the game. Supra after sunset. Ten players, one table, and every detail taken care of.</p>
       <figure class="disc-art" aria-hidden="true">
         <div class="ph im-golden a" data-depth="0.8"></div>
         <div class="ph im-handshake b" data-depth="1.25"></div>
@@ -690,9 +709,45 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
     <div class="reasons" data-stagger>
       <div class="reason"><span class="n">I</span><h3 data-ka="ნამდვილი ქოუჩინგი">Real coaching</h3><p data-ka="სტრუქტურირებული პროგრამა და არა მხოლოდ კორტის ქირა.">A structured program, not just court hire.</p></div>
       <div class="reason"><span class="n">II</span><h3 data-ka="სხეულიც ვარჯიშობს">Body and racket</h3><p data-ka="ფიზიკური მომზადება პადელის მოძრაობებზეა აგებული.">Conditioning designed around padel movement.</p></div>
-      <div class="reason"><span class="n">III</span><h3 data-ka="ყველაფერი ერთ ადგილას">All in one resort</h3><p data-ka="კორტები, დარბაზი, აუზები, სპა და შენი ნომერი — ერთ კურორტზე, ყოველდღიური გადაადგილების გარეშე.">Courts, gym, pools, spa and your room in one resort, with no daily commute.</p></div>
+      <div class="reason"><span class="n">III</span><h3 data-ka="ორი ლოკაცია">Two locations</h3><p data-ka="კურორტი კახეთში, სადაც ყველაფერი ერთ ადგილასაა, ან ხუთვარსკვლავიანი სასტუმრო თბილისში. პროგრამა ორივეგან ერთია.">A resort in Kakheti with everything in one place, or a five-star hotel in Tbilisi. The program is the same in both.</p></div>
       <div class="reason"><span class="n">IV</span><h3 data-ka="ქართული სტუმართმოყვარეობა">Georgian hospitality</h3><p data-ka="სუფრა, ღვინო და ადგილობრივი გიდები.">Supra, wine and local guides who know the country.</p></div>
       <div class="reason"><span class="n">V</span><h3 data-ka="კერძო ჯგუფები">Private groups</h3><p data-ka="ინდივიდუალური თარიღები მეგობრებისთვის და კომპანიებისთვის.">Custom dates for friends and company teams.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BASES -->
+<section class="sheet sand grain" id="bases">
+  <div class="wrap">
+    <div class="camps-head">
+      <div>
+        <p class="eyebrow" data-ka="ორი ლოკაცია">Two locations</p>
+        <h2 data-reveal style="margin-top:18px" data-ka="აირჩიე, სად ითამაშებ">Choose where you play</h2>
+      </div>
+      <p class="lead" data-ka="ერთი პროგრამა, ორი ბაზა: გოლფ-კურორტი კახეთში ან ხუთვარსკვლავიანი სასტუმრო თბილისში. ქოუჩინგი, დარბაზი, სუფრა და ტრანსფერები ორივეგან შედის.">One program, two bases: a golf resort in Kakheti or a five-star hotel in Tbilisi. Coaching, gym, supra dinners and transfers are included in both.</p>
+    </div>
+    <div class="bases" data-stagger>
+      <article class="base">
+        <div class="ph im-resort3" role="img" aria-label="Ambassadori Kachreti Golf Resort"><span class="base-tag" data-ka="კახეთი · თბილისიდან 40 წუთი">Kakheti · 40 min from Tbilisi</span></div>
+        <div class="b">
+          <h3 data-ka="კაჭრეთი">Kachreti</h3>
+          <p data-ka="გოლფ-კურორტი, სადაც ყველაფერი ერთ ადგილასაა: კორტები, დარბაზი, აუზები და სპა, გარშემო კი ღვინის მხარე.">A golf resort with everything in one place: courts, gym, pools and spa, with wine country all around.</p>
+          <dl><dt data-ka="კორტები">Courts</dt><dd data-ka="კურორტზე">On the resort</dd><dt data-ka="სასტუმრო">Hotel</dt><dd>Ambassadori Kachreti Golf Resort</dd><dt data-ka="დარბაზი">Gym</dt><dd data-ka="კურორტის დარბაზი და სპა">Resort gym and spa</dd><dt data-ka="ტურები">Tours</dt><dd data-ka="სიღნაღი, წინანდალი, ალავერდი">Sighnaghi, Tsinandali, Alaverdi</dd></dl>
+          <p class="base-from"><span data-ka="7-დღიანი ქემფი, დან">7-day camp from</span> <b data-from-base="kac">€0</b></p>
+          <div class="base-cta"><a class="btn solid" href="#camps" data-loc-btn="kac" data-ka="კაჭრეთის ქემფები">Kachreti camps</a><a class="link" href="#venues"><span data-ka="კაჭრეთის შესახებ">About Kachreti</span> <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="base">
+        <div class="ph im-ambt" role="img" aria-label="Hotel Ambassadori Tbilisi"><span class="base-tag" data-ka="დედაქალაქი">The capital</span></div>
+        <div class="b">
+          <h3 data-ka="თბილისი">Tbilisi</h3>
+          <p data-ka="ხუთვარსკვლავიანი სასტუმრო ქალაქის ცენტრში, ქოუჩინგი Padelbade Krtsanisi-ზე და ძველი თბილისი ფეხით.">A five-star hotel in the city centre, coaching at Padelbade Krtsanisi and the old town on foot.</p>
+          <dl><dt data-ka="კორტები">Courts</dt><dd>Padelbade Krtsanisi</dd><dt data-ka="სასტუმრო">Hotel</dt><dd data-ka="Hotel Ambassadori Tbilisi ან The Biltmore">Hotel Ambassadori Tbilisi or The Biltmore</dd><dt data-ka="დარბაზი">Gym</dt><dd data-ka="სასტუმროს დარბაზი">The hotel gym</dd><dt data-ka="ტურები">Tours</dt><dd data-ka="ძველი თბილისი, მცხეთა, ყაზბეგი">Old Tbilisi, Mtskheta, Kazbegi</dd></dl>
+          <p class="base-from"><span data-ka="7-დღიანი ქემფი, დან">7-day camp from</span> <b data-from-base="amb">€0</b></p>
+          <div class="base-cta"><a class="btn solid" href="#camps" data-loc-btn="tbs" data-ka="თბილისის ქემფები">Tbilisi camps</a><a class="link" href="#tbilisi"><span data-ka="თბილისის შესახებ">About Tbilisi</span> <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -703,7 +758,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
     <div class="v-intro">
       <div>
         <p class="chap" data-reveal><b>II</b><span data-ka="ითამაშე">Play padel</span></p>
-        <p class="eyebrow" style="margin-top:34px" data-ka="ერთი კურორტი">One resort</p>
+        <p class="eyebrow" style="margin-top:34px" data-ka="კაჭრეთი · ერთი კურორტი">Kachreti · one resort</p>
         <h2 data-reveal data-ka="სადაც ითამაშებ, ივარჯიშებ და დაისვენებ">Where you play, train and rest</h2>
       </div>
       <p class="lead" data-reveal data-ka="თითო ჯგუფში მაქსიმუმ 10 მოთამაშეა, ასე რომ ქოუჩს კორტზე 4-ზე მეტი მოთამაშე არ ჰყავს.">Every group is capped at 10 players, so each coach works with four players per court at most.</p>
@@ -752,7 +807,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
     <div class="stay-hero" style="margin-top:48px">
       <div class="ph im-resort2" data-depth="0.9" role="img" aria-label="Ambassadori Kachreti Golf Resort"></div>
       <div>
-        <small data-ka="სასტუმრო">The stay</small>
+        <small data-ka="კაჭრეთი · სასტუმრო">Kachreti · the stay</small>
         <h3 data-reveal>Ambassadori Kachreti Golf Resort</h3>
         <p data-reveal data-ka="გოლფ-კურორტი კაჭრეთში, კახეთში, თბილისიდან 40 წუთში. 45-მეტრიანი გარე აუზი, დახურული აუზი, სპა, საუნა და დარბაზი, ასევე ჩოგბურთის კორტები, გოლფი და ცხენოსნობა.">A golf resort in Kachreti, Kakheti, 40 minutes from Tbilisi. A 45-metre outdoor pool, an indoor pool, spa, sauna and gym, plus tennis courts, golf and horse riding.</p>
         <p style="margin-top:28px"><a class="link" href="#stay"><span data-ka="აირჩიე ნომერი">Select your stay</span> <span aria-hidden="true">→</span></a></p>
@@ -785,7 +840,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Padel in Kakheti</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span><span>Padel in Kakheti</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span></div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Kakheti · Tbilisi</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span><span>Padel in Kakheti</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span></div></div>
 
 
 <!-- TBILISI -->
@@ -793,10 +848,10 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
   <div class="wrap">
     <div class="camps-head">
       <div>
-        <p class="eyebrow" data-ka="მეორე ლოკაცია">A second base</p>
-        <h2 data-reveal style="margin-top:18px" data-ka="ან დარჩი თბილისში">Or stay in Tbilisi</h2>
+        <p class="eyebrow" data-ka="თბილისი">Tbilisi</p>
+        <h2 data-reveal style="margin-top:18px" data-ka="პადელი ქალაქში">Padel in the city</h2>
       </div>
-      <p class="lead" data-ka="იგივე ქემფები და ქოუჩინგი, ქალაქში. ვარჯიში Padelbade Krtsanisi-ზე, ცხოვრება Hotel Ambassadori Tbilisi-ში ან The Biltmore-ში, დარბაზი სასტუმროში, თავისუფალ დღეებში კი ძველი თბილისი, მცხეთა და ყაზბეგი.">The same camps and coaching, in the city. Train at Padelbade Krtsanisi, stay at Hotel Ambassadori Tbilisi or The Biltmore, use the hotel gym, and spend the free time in Old Tbilisi, Mtskheta and Kazbegi.</p>
+      <p class="lead" data-ka="ვარჯიში Padelbade Krtsanisi-ზე, ცხოვრება Hotel Ambassadori Tbilisi-ში ან The Biltmore-ში, დარბაზი სასტუმროში, თავისუფალ დღეებში კი ძველი თბილისი, მცხეთა და ყაზბეგი.">Train at Padelbade Krtsanisi, stay at Hotel Ambassadori Tbilisi or The Biltmore, use the hotel gym, and spend the free time in Old Tbilisi, Mtskheta and Kazbegi.</p>
     </div>
     <div class="tb-grid" data-stagger>
       <article class="tb-card"><div class="ph im-krts" role="img" aria-label="Padelbade Krtsanisi"></div><div class="b"><small data-ka="კორტები">The courts</small><h3>Padelbade Krtsanisi</h3><p data-ka="პადელის კლუბი კრწანისში, სადაც ყოველდღიური ქოუჩინგი, ტაქტიკური სესიები და ქემფის ტურნირი ტარდება. სასტუმროდან კერძო ტრანსპორტით.">The padel club in Krtsanisi where daily coaching, tactical sessions and the camp tournament take place. Private transport from the hotel every training day.</p></div></article>
@@ -934,10 +989,10 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
     <ul class="incl" data-stagger>
       <li><b data-ka="პადელის ქოუჩინგი">Padel coaching</b><span data-ka="სერტიფიცირებული ქოუჩები, მაქს. 4 მოთამაშე კორტზე, დონის მიხედვით.">Certified coaches, four players per court at most, grouped by level.</span></li>
       <li><b data-ka="ფიზიკური მომზადება">Performance training</b><span data-ka="სიჩქარე, მობილობა და ტრავმების პრევენცია პადელისთვის.">Speed, mobility and injury prevention specific to padel.</span></li>
-      <li><b data-ka="კურორტი">Resort stay</b><span data-ka="Ambassadori Kachreti, საუზმით, აუზებით და სპა-თი. ნომრის ტიპს თავად ირჩევ.">Ambassadori Kachreti with breakfast, pools and spa. You choose the room type.</span></li>
+      <li><b data-ka="სასტუმრო">Hotel stay</b><span data-ka="Ambassadori Kachreti, Hotel Ambassadori Tbilisi ან The Biltmore, საუზმით. ნომრის ტიპს თავად ირჩევ.">Ambassadori Kachreti, Hotel Ambassadori Tbilisi or The Biltmore, with breakfast. You choose the room type.</span></li>
       <li><b data-ka="ქართული სუფრა">Supra dinners</b><span data-ka="ადგილობრივი ღვინო და ქართული სამზარეულო.">Local wine and regional Georgian cooking.</span></li>
-      <li><b data-ka="კერძო ტურები">Private tours</b><span data-ka="სიღნაღი, წინანდალი, ალავერდი და გრემი.">Sighnaghi, Tsinandali, Alaverdi and Gremi.</span></li>
-      <li><b data-ka="კერძო ტრანსფერები">Private transfers</b><span data-ka="აეროპორტი და ტურები — მძღოლით. კორტი და დარბაზი კურორტზეა.">Airport and tours, all chauffeured. Courts and gym are on the resort.</span></li>
+      <li><b data-ka="კერძო ტურები">Private tours</b><span data-ka="კაჭრეთიდან: სიღნაღი, წინანდალი, ალავერდი. თბილისიდან: ძველი ქალაქი, მცხეთა, ყაზბეგი.">From Kachreti: Sighnaghi, Tsinandali, Alaverdi. From Tbilisi: the old town, Mtskheta, Kazbegi.</span></li>
+      <li><b data-ka="კერძო ტრანსფერები">Private transfers</b><span data-ka="აეროპორტი, ტურები და თბილისში ყოველდღიური გზა კორტამდე — მძღოლით.">Airport, tours and, in Tbilisi, the daily ride to the courts. All chauffeured.</span></li>
       <li><b data-ka="აღდგენა ყოველდღე">Daily recovery</b><span data-ka="აუზი სასტუმროში და დილის მობილობა/იოგა.">Hotel pool access and a morning mobility or yoga class.</span></li>
       <li><b data-ka="მისასალმებელი პაკეტი">Welcome pack</b><span data-ka="ქემფის ფორმა, ბიდონი და ქართული ტკბილეული ნომერში.">Camp kit, a bottle and Georgian treats waiting in your room.</span></li>
       <li><b data-ka="პროფესიონალური ფოტოები">Pro photography</b><span data-ka="ფოტოგრაფი ტურნირზე და სუფრაზე. ფოტოები წასვლამდე.">A photographer at the tournament and the supra. Photos before you fly home.</span></li>
@@ -1177,9 +1232,9 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
     </div>
     <div class="foot-row">
       <span class="logo" style="font-size:1.2rem"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor"/><path d="M3.2 7.5c4.6 2.3 6.6 7.9 4.2 14.6M22.8 18.5c-4.6-2.3-6.6-7.9-4.2-14.6" fill="none" stroke="#d07a55"/></svg>Supra Padel</span>
-      <span data-ka="პადელის ქემფები · კაჭრეთი, კახეთი">Padel camps · Kachreti, Kakheti</span>
+      <span data-ka="პადელის ქემფები · კახეთი და თბილისი">Padel camps · Kakheti and Tbilisi</span>
       <span>Instagram · Facebook · WhatsApp</span>
-      <span style="flex-basis:100%;font-size:.75rem;opacity:.7">Photos: Ambassadori Kachreti Golf Resort</span>
+      <span style="flex-basis:100%;font-size:.75rem;opacity:.7">Photos: Ambassadori Kachreti Golf Resort · Hotel Ambassadori Tbilisi · Padelbade</span>
     </div>
   </div>
   <p class="wordmark" aria-hidden="true">Supra Padel</p>
@@ -1207,7 +1262,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
   document.querySelectorAll('input[name="stay"]').forEach(r=>r.addEventListener("change",()=>{st=r.value;calc()}));
   function calc(){
     const p=PKGS[pkgSel.value];
-    const order=["weekend","week","block"];document.querySelectorAll("[data-from]").forEach((el,ix)=>{const q=PKGS[order[ix]];el.textContent=fmt(q.price+STAYS[BASE[GRP()]]*q.nights)});
+    const order=["weekend","week","block"];document.querySelectorAll("[data-from]").forEach((el,ix)=>{const q=PKGS[order[ix]];el.textContent=fmt(q.price+STAYS[BASE[GRP()]]*q.nights)});document.querySelectorAll("[data-from-base]").forEach(el=>{el.textContent=fmt(PKGS.week.price+STAYS[BASE[el.dataset.fromBase]]*PKGS.week.nights)});
     document.querySelectorAll("[data-stay-price]").forEach(el=>{el.textContent=fmt(p.price+STAYS[el.dataset.stayPrice]*p.nights)});
     const r=document.querySelector('[data-stays="'+GRP()+'"] input[name="stay"][value="'+st+'"]')||document.getElementById("st-"+st); if(r&&!r.checked)r.checked=true;
   }
@@ -1393,7 +1448,7 @@ const secIO = new IntersectionObserver((ents) => {
     navLinks.forEach((a) => a.classList.toggle("cur", a.getAttribute("href") === "#" + id));
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["discover", "venues", "explore", "camps", "stay", "dates", "faq"].forEach((id) => { const el = document.getElementById(id); if (el) secIO.observe(el); });
+["discover", "bases", "venues", "explore", "tbilisi", "camps", "stay", "dates", "faq"].forEach((id) => { const el = document.getElementById(id); if (el) secIO.observe(el); });
 
 /* ---------- destinations explorer ---------- */
 const CAMP = { weekend: ["Five-Day Camp", "5-დღიანი ქემფი"], week: ["Seven-Day Camp", "7-დღიანი ქემფი"], block: ["Ten-Day Performance Camp", "10-დღიანი პერფორმანს ქემფი"] };
