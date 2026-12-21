@@ -5,7 +5,7 @@
 <title>Supra Padel Camps</title>
 <meta name="claude:search" content="Website for Supra Padel, all-inclusive padel retreats at Ambassadori Kachreti Golf Resort in Kakheti, Georgia, combining coaching, strength and recovery, a resort stay, tours and Georgian supra dinners. Visitors scroll a cinematic story, compare five, seven and ten day camps, pick a room, choose dates and send a reservation request. Dark olive and ivory luxury travel look with large serif type, parallax photography and a floating 3D padel racket and ball. Bilingual in English and Georgian.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="All-inclusive padel retreats at Ambassadori Kachreti Golf Resort, Kakheti: padel coaching, gym, pools and spa in one resort, tours and Georgian supra dinners. Max 10 players per group.">
+<meta name="description" content="All-inclusive padel retreats at Ambassadori Kachreti Golf Resort in Kakheti or in Tbilisi: padel coaching, gym, pools and spa, tours and Georgian supra dinners. Max 10 players per group.">
 <meta name="theme-color" content="#1c2519">
 <link rel="preload" as="image" href="/img/resort.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -538,6 +538,38 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
   .marquee-track{animation:none}
   .manifesto .w{opacity:1}
 }
+
+/* Kachreti / Tbilisi */
+[data-loc-only][hidden],[data-stays][hidden],.week[hidden]{display:none!important}
+.loc-sw{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;border:1px solid rgba(245,240,230,.3);margin:0 0 18px}
+.loc-sw button{all:unset;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;font:500 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:inherit;transition:background .3s,color .3s}
+:lang(ka) .loc-sw button{letter-spacing:.04em}
+.loc-sw button[aria-pressed="true"]{background:var(--ivory);color:var(--forest)}
+.loc-sw button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.loc-sw.light{border-color:rgba(29,34,25,.25)}
+.loc-sw.light button[aria-pressed="true"]{background:var(--forest);color:var(--ivory)}
+.loc-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
+.hotel-sw button{text-transform:none;letter-spacing:.02em;font-size:.86rem}
+.tb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+.tb-card{border-radius:20px;overflow:hidden;background:var(--ivory);display:flex;flex-direction:column}
+.tb-card .ph{aspect-ratio:4/3}
+.tb-card .b{padding:22px 24px 28px}
+.tb-card small{font:500 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+.tb-card h3{font-size:clamp(1.5rem,2.2vw,2rem);margin:8px 0 12px}
+.tb-card p{color:rgba(29,34,25,.75);font-size:.98rem}
+.tb-mono{position:relative;background:radial-gradient(120% 90% at 20% 10%,#4a5a3c 0%,var(--forest) 70%);display:flex;align-items:center;justify-content:center}
+.tb-mono2{background:radial-gradient(120% 90% at 80% 10%,#6b4a32 0%,var(--forest) 70%)}
+.tb-mono::before{content:"";position:absolute;inset:14px;border:1px solid rgba(226,213,189,.35);border-radius:12px}
+.tb-mono span{font:italic 400 clamp(1.8rem,3vw,2.6rem) var(--serif);color:var(--sand)}
+.stay .tb-mono::before{content:"The Biltmore";display:flex;align-items:center;justify-content:center;font:italic 400 1.7rem var(--serif);color:var(--sand)}
+.tb-tours{margin-top:clamp(36px,5vw,64px)}
+.tb-tours ol{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:t}
+.tb-tours li{counter-increment:t;border-top:1px solid rgba(29,34,25,.25);padding-top:16px}
+.tb-tours li::before{content:counter(t,lower-roman);font:italic 400 1.1rem var(--serif);color:var(--terra);display:block;margin-bottom:6px}
+.tb-tours b{display:block;font:400 1.35rem var(--serif);margin-bottom:6px}
+.tb-tours span{color:rgba(29,34,25,.7);font-size:.92rem}
+@media (max-width:900px){.tb-grid{grid-template-columns:1fr}.tb-tours ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tb-tours ol{grid-template-columns:1fr}.loc-sw{display:flex;width:100%;box-sizing:border-box}.loc-sw button{flex:1;justify-content:center;padding:0 10px}}
 </style>
 <style id="imgs">html:not(.js) .im-resort,.im-resort.vis{background-image:url(/img/resort.webp)}
 html:not(.js) .im-resort2,.im-resort2.vis{background-image:url(/img/resort2.webp)}
@@ -561,7 +593,14 @@ html:not(.js) .im-group,.im-group.vis{background-image:url(/img/group.webp)}
 html:not(.js) .im-player,.im-player.vis{background-image:url(/img/player.webp)}
 html:not(.js) .im-rally,.im-rally.vis{background-image:url(/img/rally.webp)}
 html:not(.js) .im-handshake,.im-handshake.vis{background-image:url(/img/handshake.webp)}
-html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.webp)}</style>
+html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.webp)}
+html:not(.js) .im-krts,.im-krts.vis{background-image:url(/img/krts.webp)}
+html:not(.js) .im-ambt,.im-ambt.vis{background-image:url(/img/ambt.webp)}
+html:not(.js) .im-ambpool,.im-ambpool.vis{background-image:url(/img/ambpool.webp)}
+html:not(.js) .im-ambgym,.im-ambgym.vis{background-image:url(/img/ambgym.webp)}
+html:not(.js) .im-ta,.im-ta.vis{background-image:url(/img/ta.webp)}
+html:not(.js) .im-te,.im-te.vis{background-image:url(/img/te.webp)}
+html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="lw"><p class="mark">Supra Padel</p><div class="bar"><i id="ldbar"></i></div></div></div>
@@ -737,8 +776,9 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
   <div class="wrap dest">
     <div>
       <p class="eyebrow" style="color:var(--sand)" data-ka="კერძო ტურები">Private tours</p>
-      <h2 data-reveal data-ka="სიღნაღი, წინანდალი, ალავერდი და გრემი.">Sighnaghi, Tsinandali, Alaverdi and Gremi.</h2>
+      <h2 data-loc-only="kac" data-ka="სიღნაღი, წინანდალი, ალავერდი და გრემი.">Sighnaghi, Tsinandali, Alaverdi and Gremi.</h2><h2 data-loc-only="tbs" hidden data-ka="ძველი თბილისი, აბანოთუბანი, მცხეთა ან ყაზბეგი.">Old Tbilisi, Abanotubani, Mtskheta or Kazbegi.</h2>
       <p class="lead" data-ka="აირჩიე ადგილი და ნახე, რომელ ქემფში შედის.">Pick a place to see which camp takes you there.</p>
+      <div class="loc-sw" role="group" aria-label="Where" data-ka-aria="სად"><button type="button" data-loc-btn="kac" aria-pressed="true"><span data-ka="კაჭრეთი, კახეთი">Kachreti, Kakheti</span></button><button type="button" data-loc-btn="tbs" aria-pressed="false"><span data-ka="თბილისი">Tbilisi</span></button></div>
       <ul class="dest-list" id="dest-list" role="tablist" aria-label="Destinations"></ul>
     </div>
     <div class="dest-card" id="dest-card" role="tabpanel" aria-live="polite"></div>
@@ -746,6 +786,35 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Padel in Kakheti</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span><span>Padel in Kakheti</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span></div></div>
+
+
+<!-- TBILISI -->
+<section class="sheet sand grain" id="tbilisi">
+  <div class="wrap">
+    <div class="camps-head">
+      <div>
+        <p class="eyebrow" data-ka="მეორე ლოკაცია">A second base</p>
+        <h2 data-reveal style="margin-top:18px" data-ka="ან დარჩი თბილისში">Or stay in Tbilisi</h2>
+      </div>
+      <p class="lead" data-ka="იგივე ქემფები და ქოუჩინგი, ქალაქში. ვარჯიში Padelbade Krtsanisi-ზე, ცხოვრება Hotel Ambassadori Tbilisi-ში ან The Biltmore-ში, დარბაზი სასტუმროში, თავისუფალ დღეებში კი ძველი თბილისი, მცხეთა და ყაზბეგი.">The same camps and coaching, in the city. Train at Padelbade Krtsanisi, stay at Hotel Ambassadori Tbilisi or The Biltmore, use the hotel gym, and spend the free time in Old Tbilisi, Mtskheta and Kazbegi.</p>
+    </div>
+    <div class="tb-grid" data-stagger>
+      <article class="tb-card"><div class="ph im-krts" role="img" aria-label="Padelbade Krtsanisi"></div><div class="b"><small data-ka="კორტები">The courts</small><h3>Padelbade Krtsanisi</h3><p data-ka="პადელის კლუბი კრწანისში, სადაც ყოველდღიური ქოუჩინგი, ტაქტიკური სესიები და ქემფის ტურნირი ტარდება. სასტუმროდან კერძო ტრანსპორტით.">The padel club in Krtsanisi where daily coaching, tactical sessions and the camp tournament take place. Private transport from the hotel every training day.</p></div></article>
+      <article class="tb-card"><div class="ph im-ambt" role="img" aria-label="Hotel Ambassadori Tbilisi"></div><div class="b"><small data-ka="სასტუმრო · დარბაზი">Hotel · gym</small><h3>Hotel Ambassadori Tbilisi</h3><p data-ka="ხუთვარსკვლავიანი სასტუმრო ძველ თბილისში, მტკვრის ნაპირზე. დახურული აუზი, ორი საუნა, სპა და ფიტნეს-ცენტრი, სადაც დარბაზის ვარჯიშები ტარდება.">A five-star hotel in Old Tbilisi on the Mtkvari river. Indoor pool, two saunas, spa and the fitness centre where the gym sessions take place.</p></div></article>
+      <article class="tb-card"><div class="ph tb-mono" role="img" aria-label="The Biltmore Hotel Tbilisi"><span>The Biltmore</span></div><div class="b"><small data-ka="სასტუმრო · დარბაზი">Hotel · gym</small><h3>The Biltmore Hotel Tbilisi</h3><p data-ka="ხუთვარსკვლავიანი სასტუმრო-ცათამბჯენი რუსთაველის გამზირზე. დახურული აუზი, სპა და დარბაზი, 42 მ² ნომრები.">A five-star tower on Rustaveli Avenue. Indoor pool, spa and gym, with 42 m² rooms.</p></div></article>
+    </div>
+    <div class="tb-tours">
+      <p class="eyebrow" data-ka="თბილისის ტურები">Tbilisi tours</p>
+      <ol>
+        <li><b data-ka="ძველი თბილისი">Old Tbilisi</b><span data-ka="კერძო ტური გიდით · ყველა ქემფში">Private tour with a guide · every camp</span></li>
+        <li><b data-ka="აბანოთუბანი">Abanotubani</b><span data-ka="გოგირდის აბანოს კერძო სეანსი · 7 და 10 დღე">Private sulfur bath session · 7 and 10 days</span></li>
+        <li><b data-ka="მცხეთა და კახეთი">Mtskheta &amp; Kakheti</b><span data-ka="ღვინის დღე, ვახშმით მარანში · 7 და 10 დღე">Wine day, with dinner at a winery · 7 and 10 days</span></li>
+        <li><b data-ka="ყაზბეგი">Kazbegi</b><span data-ka="გერგეტის სამება და სამხედრო გზა · 10 დღე">Gergeti Trinity and the Military Road · 10 days</span></li>
+      </ol>
+    </div>
+    <p style="margin-top:clamp(28px,4vw,48px)"><a class="btn solid" href="#camps" data-loc-btn="tbs" data-ka="თბილისის ფასები">See Tbilisi prices</a></p>
+  </div>
+</section>
 
 <!-- V. CONNECT -->
 <section class="sheet ivory grain" id="connect" style="margin-top:0;border-radius:0">
@@ -786,8 +855,9 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
         <p class="eyebrow" style="margin-top:34px;color:var(--sand)" data-ka="ყოვლისმომცველი პაკეტები">All-inclusive camps</p>
         <h2 data-reveal data-ka="აირჩიე შენი ქემფი">Choose your camp</h2>
       </div>
-      <p class="lead" data-reveal style="color:rgba(245,240,230,.78)" data-ka="ფასი ერთ ადამიანზეა, Deluxe Twin ნომერში ორზე. თითო ჯგუფში მაქსიმუმ 10 მოთამაშეა, ასე რომ ქოუჩს კორტზე 4-ზე მეტი მოთამაშე არ ჰყავს. შედის სასტუმრო საუზმით, კერძო ტრანსფერები, კორტები, ქოუჩები და დარბაზი.">Prices per person, sharing a Deluxe Twin room. Every group is capped at 10 players, so each coach works with four players per court at most. Hotel with breakfast, private transfers, courts, coaches and gym access are included.</p>
+      <p class="lead" data-reveal style="color:rgba(245,240,230,.78)" data-ka="ფასი ერთ ადამიანზეა, ორადგილიან ნომერში ორზე. თითო ჯგუფში მაქსიმუმ 10 მოთამაშეა, ასე რომ ქოუჩს კორტზე 4-ზე მეტი მოთამაშე არ ჰყავს. შედის სასტუმრო საუზმით, კერძო ტრანსფერები, კორტები, ქოუჩები და დარბაზი.">Prices per person, sharing a twin room. Every group is capped at 10 players, so each coach works with four players per court at most. Hotel with breakfast, private transfers, courts, coaches and gym access are included.</p>
     </div>
+    <div class="loc-sw" role="group" aria-label="Where" data-ka-aria="სად"><button type="button" data-loc-btn="kac" aria-pressed="true"><span data-ka="კაჭრეთი, კახეთი">Kachreti, Kakheti</span></button><button type="button" data-loc-btn="tbs" aria-pressed="false"><span data-ka="თბილისი">Tbilisi</span></button></div>
     <div class="pkg-tabs" role="tablist" aria-label="Camp length" data-ka-aria="ქემფის ხანგრძლივობა">
       <button type="button" role="tab" data-camp="weekend" aria-selected="false"><b>5</b><span data-ka="დღე · 4 ღამე">days · 4 nights</span></button>
       <button type="button" role="tab" data-camp="week" aria-selected="true"><b>7</b><span data-ka="დღე · 6 ღამე">days · 6 nights</span></button>
@@ -805,7 +875,7 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
           <ul>
             <li data-ka="12 სთ ჯგუფური ქოუჩინგი">12 h group coaching</li>
             <li data-ka="4 სესია დარბაზში">4 gym sessions</li>
-            <li data-ka="სიღნაღისა და ბოდბის ტური">Sighnaghi and Bodbe tour</li>
+            <li data-loc-only="kac" data-ka="სიღნაღისა და ბოდბის ტური">Sighnaghi and Bodbe tour</li><li data-loc-only="tbs" hidden data-ka="ძველი თბილისის კერძო ტური">Private Old Tbilisi tour</li>
             <li data-ka="2 ქართული სუფრა">2 supra dinners</li>
           </ul>
           <p class="next" data-next="weekend"></p>
@@ -824,9 +894,9 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
           <ul>
             <li data-ka="18 სთ ქოუჩინგი">18 h coaching</li>
             <li data-ka="6 ფიზ. მომზადების და მობილობის სესია">6 strength and mobility sessions</li>
-            <li data-ka="წინანდლისა და თელავის ღვინის დღე">Tsinandali and Telavi wine day</li>
+            <li data-loc-only="kac" data-ka="წინანდლისა და თელავის ღვინის დღე">Tsinandali and Telavi wine day</li><li data-loc-only="tbs" hidden data-ka="მცხეთა და კახეთის ღვინის დღე">Mtskheta and a Kakheti wine day</li>
             <li data-ka="3 სუფრა + ქემფის ტურნირი">3 supra dinners + camp tournament</li>
-            <li data-ka="1 სპა სეანსი კურორტზე">1 resort spa session</li>
+            <li data-loc-only="kac" data-ka="1 სპა სეანსი კურორტზე">1 resort spa session</li><li data-loc-only="tbs" hidden data-ka="1 გოგირდის აბანოს სეანსი">1 sulfur bath session</li>
           </ul>
           <p class="next" data-next="week"></p>
           <div class="acts"><a class="btn solid mag" href="#stay" data-pkg="week" data-ka="დაჯავშნა">Book now</a></div>
@@ -843,7 +913,7 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
           <ul>
             <li data-ka="24 სთ ქოუჩინგი, 2 ინდივიდუალური გაკვეთილი">24 h coaching incl. 2 private lessons</li>
             <li data-ka="ფიზიკური ტესტირება და პერსონალური გეგმა">Fitness testing and a personal plan</li>
-            <li data-ka="ალავერდი, გრემი და ნეკრესი">Alaverdi, Gremi and Nekresi day</li>
+            <li data-loc-only="kac" data-ka="ალავერდი, გრემი და ნეკრესი">Alaverdi, Gremi and Nekresi day</li><li data-loc-only="tbs" hidden data-ka="ყაზბეგის ტური">Kazbegi mountain day</li>
             <li data-ka="2 სპორტული მასაჟი">2 sports massages</li>
           </ul>
           <p class="next" data-next="block"></p>
@@ -881,6 +951,7 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
       <div>
         <p class="eyebrow" style="color:var(--sand)" data-ka="დღიდან დღემდე">Day by day</p>
         <h2 data-reveal style="margin:18px 0 18px" data-ka="როგორ გადის კვირა">How the week unfolds</h2>
+        <div style="margin-top:22px"><div class="loc-sw" role="group" aria-label="Where" data-ka-aria="სად"><button type="button" data-loc-btn="kac" aria-pressed="true"><span data-ka="კაჭრეთი, კახეთი">Kachreti, Kakheti</span></button><button type="button" data-loc-btn="tbs" aria-pressed="false"><span data-ka="თბილისი">Tbilisi</span></button></div></div>
         <p class="lead" data-ka="სავარაუდო განრიგი. დროებს ჯგუფის დონესა და ამინდს ვუსადაგებთ.">A sample schedule, tuned to your group's level and the weather.</p>
       </div>
       <div class="plan-tabs" role="group" aria-label="Camp"><button type="button" data-plan="weekend" aria-pressed="false" data-ka="5 დღე">5 days</button><button type="button" data-plan="week" aria-pressed="true" data-ka="7 დღე">7 days</button><button type="button" data-plan="block" aria-pressed="false" data-ka="10 დღე">10 days</button></div>
@@ -913,6 +984,34 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
       <div class="day"><p class="d" data-ka-html="დღე 9<small>ტურნირი</small>">Day 9<small>TOURNAMENT</small></p><p class="slot"><em>Court · 4 h</em><span data-ka="ქემფის ტურნირი">Camp tournament</span></p><p class="slot"><em>Gym · 45 min</em><span data-ka="აქტივაცია და სტრეჩინგი">Activation and stretching</span></p><p class="slot"><em>Evening</em><span data-ka="დაჯილდოება და გამოსამშვიდობებელი სუფრა III">Awards and farewell Supra III</span></p></div>
       <div class="day"><p class="d" data-ka-html="დღე 10<small>წასვლა</small>">Day 10<small>DEPARTURE</small></p><p class="slot"><em>Court · 1.5 h</em><span data-ka="თავისუფალი თამაში">Open play</span></p><p class="slot"><em>Gym · 30 min</em><span data-ka="მობილობა ფრენამდე">Mobility before the flight</span></p><p class="slot"><em>Day</em><span data-ka="საუზმე და კერძო ტრანსფერი">Breakfast and private transfer</span></p></div>
     </div>
+    <div class="week" data-loc="tbs" hidden data-week="weekend">
+      <div class="day"><p class="d" data-ka-html="დღე 1<small>ჩამოსვლა</small>">Day 1<small>ARRIVAL</small></p><p class="slot"><em>Day</em><span data-ka="კერძო ტრანსფერი, ჩაბარება სასტუმროში">Private transfer, hotel check-in</span></p><p class="slot"><em>Court · 3 h</em><span data-ka="დონის შეფასება და პირველი ვარჯიში Krtsanisi-ზე">Level assessment and first drills at Krtsanisi</span></p><p class="slot"><em>Evening</em><span data-ka="მისასალმებელი სუფრა I">Welcome supra I</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 2<small>საფუძვლები</small>">Day 2<small>FOUNDATIONS</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="ფორჰენდი, ბექჰენდი, კედლიდან თამაში">Forehand, backhand, playing off the glass</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="მოძრაობა და ფეხის მუშაობა">Movement and footwork</span></p><p class="slot"><em>Evening</em><span data-ka="ძველი თბილისის კერძო ტური">Private Old Tbilisi tour</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 3<small>ბადესთან</small>">Day 3<small>AT THE NET</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="ვოლეი, ბანდეხა, ვიბორა">Volleys, bandeja, víbora</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="სიძლიერე და ტრავმის პრევენცია">Strength and injury prevention</span></p><p class="slot"><em>Evening</em><span data-ka="თავისუფალი საღამო">Evening at leisure</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 4<small>ტაქტიკა და მატჩები</small>">Day 4<small>TACTICS & MATCHES</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="პოზიციონირება, ლობი, შემდეგ მინი ტურნირი">Positioning, lobs, then a mini tournament</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="სიჩქარე, აგილითი და სტრეჩინგი">Speed, agility and stretching</span></p><p class="slot"><em>Evening</em><span data-ka="გამოსამშვიდობებელი სუფრა II">Farewell supra II</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 5<small>წასვლა</small>">Day 5<small>DEPARTURE</small></p><p class="slot"><em>Morning</em><span data-ka="საუზმე სასტუმროში">Breakfast at the hotel</span></p><p class="slot"><em>Day</em><span data-ka="კერძო ტრანსფერი აეროპორტში">Private transfer to the airport</span></p><p class="slot"></p></div>
+    </div>
+    <div class="week" data-loc="tbs" hidden data-week="week">
+      <div class="day"><p class="d" data-ka-html="დღე 1<small>ჩამოსვლა</small>">Day 1<small>ARRIVAL</small></p><p class="slot"><em>Day</em><span data-ka="კერძო ტრანსფერი, ჩაბარება სასტუმროში">Private transfer, hotel check-in</span></p><p class="slot"><em>Court</em><span data-ka="დონის შეფასება Krtsanisi-ზე">Level assessment at Krtsanisi</span></p><p class="slot"><em>Evening</em><span data-ka="მისასალმებელი ვახშამი">Welcome dinner</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 2<small>საფუძვლები</small>">Day 2<small>FOUNDATIONS</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="ფორჰენდი, ბექჰენდი, კედლიდან თამაში">Forehand, backhand, playing off the glass</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="მოძრაობა და ფეხის მუშაობა">Movement and footwork</span></p><p class="slot"><em>Evening</em><span data-ka="ძველი თბილისის ტური">Old Tbilisi tour</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 3<small>ბადესთან</small>">Day 3<small>AT THE NET</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="ვოლეი, ბანდეხა, ვიბორა">Volleys, bandeja, víbora</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="სიძლიერე და პრევენცია">Strength and prevention</span></p><p class="slot"><em>Evening</em><span data-ka="სუფრა I">Supra I</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 4<small>დასვენება</small>">Day 4<small>REST DAY</small></p><p class="slot"><em>Day</em><span data-ka="მცხეთა და კახეთის ღვინის ტური">Mtskheta and Kakheti wine tour</span></p><p class="slot"><em>Recovery</em><span data-ka="გოგირდის აბანო">Sulfur baths</span></p><p class="slot"><em>Evening</em><span data-ka="ვახშამი მარანში">Dinner at a winery</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 5<small>ტაქტიკა</small>">Day 5<small>TACTICS</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="პოზიციონირება, ლობი, წყვილში თამაში">Positioning, lobs, pair play</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="სიჩქარე და აგილითი">Speed and agility</span></p><p class="slot"><em>Evening</em><span data-ka="თავისუფალი საღამო">Evening at leisure</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 6<small>ტურნირი</small>">Day 6<small>TOURNAMENT</small></p><p class="slot"><em>Court · 4 h</em><span data-ka="ქემფის ტურნირი">Camp tournament</span></p><p class="slot"><em>Recovery</em><span data-ka="აუზი და სტრეჩინგი">Pool and stretching</span></p><p class="slot"><em>Evening</em><span data-ka="დაჯილდოება და გამოსამშვიდობებელი სუფრა III">Awards and farewell Supra III</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 7<small>წასვლა</small>">Day 7<small>DEPARTURE</small></p><p class="slot"><em>Court · 1.5 h</em><span data-ka="თავისუფალი თამაში">Open play</span></p><p class="slot"><em>Day</em><span data-ka="საუზმე და კერძო ტრანსფერი">Breakfast and private transfer</span></p><p class="slot"></p></div>
+    </div>
+    <div class="week" data-loc="tbs" hidden data-week="block">
+      <div class="day"><p class="d" data-ka-html="დღე 1<small>ჩამოსვლა</small>">Day 1<small>ARRIVAL</small></p><p class="slot"><em>Day</em><span data-ka="კერძო ტრანსფერი, ჩაბარება სასტუმროში">Private transfer, hotel check-in</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="ფიზიკური ტესტირება პერსონალური გეგმისთვის">Fitness testing for your personal plan</span></p><p class="slot"><em>Evening</em><span data-ka="მისასალმებელი ვახშამი">Welcome dinner</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 2<small>საფუძვლები</small>">Day 2<small>FOUNDATIONS</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="დონის შეფასება, ფორჰენდი, ბექჰენდი, კედელი">Level assessment, forehand, backhand, the glass</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="მოძრაობა და ფეხის მუშაობა">Movement and footwork</span></p><p class="slot"><em>Evening</em><span data-ka="ძველი თბილისის კერძო ტური">Private Old Tbilisi tour</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 3<small>ბადესთან</small>">Day 3<small>AT THE NET</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="ვოლეი, ბანდეხა, ვიბორა">Volleys, bandeja, víbora</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="სიძლიერე და ტრავმის პრევენცია">Strength and injury prevention</span></p><p class="slot"><em>Evening</em><span data-ka="სუფრა I">Supra I</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 4<small>დასვენება</small>">Day 4<small>REST DAY</small></p><p class="slot"><em>Day</em><span data-ka="მცხეთა და კახეთის ღვინის ტური">Mtskheta and Kakheti wine tour</span></p><p class="slot"><em>Recovery</em><span data-ka="გოგირდის აბანო">Sulfur baths</span></p><p class="slot"><em>Evening</em><span data-ka="ვახშამი მარანში">Dinner at a winery</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 5<small>ტაქტიკა</small>">Day 5<small>TACTICS</small></p><p class="slot"><em>Court · 3 h</em><span data-ka="პოზიციონირება, ლობი, წყვილში თამაში">Positioning, lobs, pair play</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="სიჩქარე და აგილითი">Speed and agility</span></p><p class="slot"><em>Recovery</em><span data-ka="სპორტული მასაჟი I">Sports massage I</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 6<small>ინდივიდუალური</small>">Day 6<small>PRIVATE FOCUS</small></p><p class="slot"><em>Court · 4 h</em><span data-ka="ჯგუფური ვარჯიში და ინდივიდუალური გაკვეთილი I">Group session and private lesson I</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="ძალა და კორი">Power and core</span></p><p class="slot"><em>Evening</em><span data-ka="სუფრა II">Supra II</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 7<small>მთები</small>">Day 7<small>MOUNTAINS</small></p><p class="slot"><em>Day</em><span data-ka="ყაზბეგი: გერგეტის სამება და სამხედრო გზა">Kazbegi: Gergeti Trinity and the Military Road</span></p><p class="slot"><em>Evening</em><span data-ka="თავისუფალი საღამო">Evening at leisure</span></p><p class="slot"></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 8<small>შეტევა</small>">Day 8<small>ATTACK</small></p><p class="slot"><em>Court · 4 h</em><span data-ka="სმეში, პორ ტრესი, ინდივიდუალური გაკვეთილი II">Smash, por tres, private lesson II</span></p><p class="slot"><em>Gym · 1 h</em><span data-ka="განმეორებითი ტესტი და გეგმა სახლისთვის">Re-test and plan for home</span></p><p class="slot"><em>Recovery</em><span data-ka="სპორტული მასაჟი II">Sports massage II</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 9<small>ტურნირი</small>">Day 9<small>TOURNAMENT</small></p><p class="slot"><em>Court · 4 h</em><span data-ka="ქემფის ტურნირი">Camp tournament</span></p><p class="slot"><em>Gym · 45 min</em><span data-ka="აქტივაცია და სტრეჩინგი">Activation and stretching</span></p><p class="slot"><em>Evening</em><span data-ka="დაჯილდოება და გამოსამშვიდობებელი სუფრა III">Awards and farewell Supra III</span></p></div>
+      <div class="day"><p class="d" data-ka-html="დღე 10<small>წასვლა</small>">Day 10<small>DEPARTURE</small></p><p class="slot"><em>Court · 1.5 h</em><span data-ka="თავისუფალი თამაში">Open play</span></p><p class="slot"><em>Gym · 30 min</em><span data-ka="მობილობა ფრენამდე">Mobility before the flight</span></p><p class="slot"><em>Day</em><span data-ka="საუზმე და კერძო ტრანსფერი">Breakfast and private transfer</span></p></div>
+    </div>
   </div>
 </section>
 
@@ -923,10 +1022,11 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
         <p class="eyebrow" data-ka="აირჩიე ნომერი">Select your stay</p>
         <h2 data-reveal style="margin-top:18px" data-ka="სად დარჩები">Where you'll sleep</h2>
       </div>
-      <p class="lead" data-ka="ჯგუფი ცხოვრობს Ambassadori Kachreti Golf Resort-ში, კახეთში. ფასი ერთ ადამიანზეა და მოიცავს მთელ პროგრამას და საუზმეს.">The group stays at Ambassadori Kachreti Golf Resort in Kakheti. Prices are per person and include the full camp program and breakfast.</p>
+      <p class="lead" data-loc-only="kac" data-ka="ჯგუფი ცხოვრობს Ambassadori Kachreti Golf Resort-ში, კახეთში. ფასი ერთ ადამიანზეა და მოიცავს მთელ პროგრამას და საუზმეს.">The group stays at Ambassadori Kachreti Golf Resort in Kakheti. Prices are per person and include the full camp program and breakfast.</p><p class="lead" data-loc-only="tbs" hidden data-ka="ჯგუფი ცხოვრობს თბილისში: Hotel Ambassadori Tbilisi ან The Biltmore, თქვენი არჩევანით. ფასი ერთ ადამიანზეა და მოიცავს მთელ პროგრამას და საუზმეს.">The group stays in Tbilisi, at Hotel Ambassadori Tbilisi or The Biltmore, your choice. Prices are per person and include the full program and breakfast.</p>
     </div>
+    <div class="loc-row"><div class="loc-sw light" role="group" aria-label="Where" data-ka-aria="სად"><button type="button" data-loc-btn="kac" aria-pressed="true"><span data-ka="კაჭრეთი, კახეთი">Kachreti, Kakheti</span></button><button type="button" data-loc-btn="tbs" aria-pressed="false"><span data-ka="თბილისი">Tbilisi</span></button></div><div class="loc-sw light hotel-sw" data-loc-only="tbs" hidden role="group" aria-label="Hotel" data-ka-aria="სასტუმრო"><button type="button" data-hotel-btn="amb" aria-pressed="true">Hotel Ambassadori Tbilisi</button><button type="button" data-hotel-btn="blt" aria-pressed="false">The Biltmore</button></div></div>
     <div class="stay-pick"><label for="b-pkg"><span data-ka="ფასები პაკეტისთვის:">Prices for:</span><select id="b-pkg" class="field" style="width:auto"><option value="weekend">Five-Day Camp</option><option value="week" selected>Seven-Day Camp</option><option value="block">Ten-Day Performance Camp</option></select></label><span data-ka="ფასი ერთ ადამიანზეა მთელ ქემფზე.">Per person for the whole camp.</span></div>
-    <div class="stays" role="radiogroup" aria-label="Room type" data-stagger>
+    <div class="stays" data-stays="kac" role="radiogroup" aria-label="Room type" data-stagger>
       <div class="stay">
         <div class="ph im-court" data-cap="Ambassadori Kachreti"></div>
         <div class="body"><p class="occ" data-ka="პროგრამა სასტუმროს გარეშე">Program only</p><h3 data-ka="საკუთარი საცხოვრებელი">Own accommodation</h3><p data-ka="ყველაფერი შედის, გარდა სასტუმროსი. ტრანსფერები თბილისის აეროპორტიდან.">Everything except the hotel. Transfers from Tbilisi airport.</p>
@@ -943,6 +1043,38 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
         <div class="ph im-fam" data-cap="Family Suite"></div>
         <div class="body"><p class="occ" data-ka="Family Suite · 70 მ² · 3 ადამიანი">Family Suite · 70 m² · 3 guests</p><h3 data-ka="Family Suite">Family Suite</h3><p data-ka="ორი დაკავშირებული ოთახი, ორი სააბაზანო და აივნები. ოჯახისთვის ან სამი მეგობრისთვის.">Two connected rooms with two bathrooms and balconies. For a family or three friends.</p>
         <div class="opts"><label class="opt" for="st-fam3"><input type="radio" name="stay" id="st-fam3" value="fam3"><span><span data-ka="სამზე">Shared by three</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="fam3">€0</b></label></div></div></div>
+    </div>
+    <div class="stays" data-stays="amb" hidden role="radiogroup" aria-label="Room type">
+      <div class="stay">
+        <div class="ph im-krts" data-cap="Padelbade Krtsanisi"></div>
+        <div class="body"><p class="occ" data-ka="პროგრამა სასტუმროს გარეშე">Program only</p><h3 data-ka="საკუთარი საცხოვრებელი">Own accommodation</h3><p data-ka="ყველაფერი შედის, გარდა სასტუმროსი. ტრანსფერები თბილისის ცენტრიდან.">Everything except the hotel. Transfers from central Tbilisi.</p>
+        <div class="opts"><label class="opt" for="st-own-amb"><input type="radio" name="stay" id="st-own-amb" value="own"><span><span data-ka="სასტუმროს გარეშე">No hotel</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="own">€0</b></label></div></div></div>
+      <div class="stay">
+        <div class="ph im-ta" data-cap="Premier Twin"></div>
+        <div class="body"><p class="occ" data-ka="Premier Twin / King · 23 მ²">Premier Twin / King · 23 m²</p><h3 data-ka="Premier ნომერი">Premier Room</h3><p data-ka="ცალ-ცალკე ან დიდი საწოლი, მარმარილოს სააბაზანო, ბევრს აქვს აივანი ძველი ქალაქის ხედით.">Twin beds or a king bed, a marble bathroom, many with a balcony over the old town.</p>
+        <div class="opts"><label class="opt" for="st-ta2"><input type="radio" name="stay" id="st-ta2" value="ta2"><span><span data-ka="ორზე, ცალ-ცალკე საწოლები">Shared, twin beds</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="ta2">€0</b></label><label class="opt" for="st-ta1"><input type="radio" name="stay" id="st-ta1" value="ta1"><span><span data-ka="მხოლოდ ჩემთვის">Room to myself</span><small data-ka="ერთზე">single occupancy</small></span><b data-stay-price="ta1">€0</b></label></div></div></div>
+      <div class="stay">
+        <div class="ph im-te" data-cap="Executive King"></div>
+        <div class="body"><p class="occ" data-ka="Executive King · 35 მ²">Executive King · 35 m²</p><h3 data-ka="Executive ნომერი">Executive Room</h3><p data-ka="უფრო დიდი ნომერი დიდი საწოლით და მისაღები კუთხით. პარტნიორთან ერთად, ან მარტო.">A larger room with a king bed and a sitting area. Share with your partner, or keep it to yourself.</p>
+        <div class="opts"><label class="opt" for="st-te2"><input type="radio" name="stay" id="st-te2" value="te2"><span><span data-ka="ორზე, წყვილი">Shared, couple</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="te2">€0</b></label><label class="opt" for="st-te1"><input type="radio" name="stay" id="st-te1" value="te1"><span><span data-ka="მხოლოდ ჩემთვის">Room to myself</span><small data-ka="ერთზე">single occupancy</small></span><b data-stay-price="te1">€0</b></label></div></div></div>
+      <div class="stay">
+        <div class="ph im-tt" data-cap="Executive Triple"></div>
+        <div class="body"><p class="occ" data-ka="Executive Triple · 45 მ² · 3 ადამიანი">Executive Triple · 45 m² · 3 guests</p><h3 data-ka="Executive Triple">Executive Triple</h3><p data-ka="სამი საწოლი ერთ დიდ ოთახში. საუკეთესო ფასი სამი მეგობრისთვის.">Three beds in one large room. Best value for three friends.</p>
+        <div class="opts"><label class="opt" for="st-tt3"><input type="radio" name="stay" id="st-tt3" value="tt3"><span><span data-ka="სამზე">Shared by three</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="tt3">€0</b></label></div></div></div>
+    </div>
+    <div class="stays" data-stays="blt" hidden role="radiogroup" aria-label="Room type">
+      <div class="stay">
+        <div class="ph im-krts" data-cap="Padelbade Krtsanisi"></div>
+        <div class="body"><p class="occ" data-ka="პროგრამა სასტუმროს გარეშე">Program only</p><h3 data-ka="საკუთარი საცხოვრებელი">Own accommodation</h3><p data-ka="ყველაფერი შედის, გარდა სასტუმროსი. ტრანსფერები თბილისის ცენტრიდან.">Everything except the hotel. Transfers from central Tbilisi.</p>
+        <div class="opts"><label class="opt" for="st-own-blt"><input type="radio" name="stay" id="st-own-blt" value="own"><span><span data-ka="სასტუმროს გარეშე">No hotel</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="own">€0</b></label></div></div></div>
+      <div class="stay">
+        <div class="ph tb-mono" data-cap="Deluxe Room"></div>
+        <div class="body"><p class="occ" data-ka="Deluxe King / Twin · 42 მ²">Deluxe King / Twin · 42 m²</p><h3 data-ka="Deluxe ნომერი">Deluxe Room</h3><p data-ka="დიდი ან ცალ-ცალკე საწოლები, 42 მ² ნომერი რუსთაველის გამზირის თავზე.">A king bed or twin beds in a 42 m² room high above Rustaveli Avenue.</p>
+        <div class="opts"><label class="opt" for="st-tb2"><input type="radio" name="stay" id="st-tb2" value="tb2"><span><span data-ka="ორზე, ცალ-ცალკე საწოლები">Shared, twin beds</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="tb2">€0</b></label><label class="opt" for="st-tb1"><input type="radio" name="stay" id="st-tb1" value="tb1"><span><span data-ka="მხოლოდ ჩემთვის">Room to myself</span><small data-ka="ერთზე">single occupancy</small></span><b data-stay-price="tb1">€0</b></label></div></div></div>
+      <div class="stay">
+        <div class="ph tb-mono tb-mono2" data-cap="Club Room"></div>
+        <div class="body"><p class="occ" data-ka="Club King / Twin · 42 მ²">Club King / Twin · 42 m²</p><h3 data-ka="Club ნომერი">Club Room</h3><p data-ka="იგივე ზომა კლუბის სართულებზე, კლუბის ლაუნჯით.">The same size on the club floors, with access to the club lounge.</p>
+        <div class="opts"><label class="opt" for="st-tc2"><input type="radio" name="stay" id="st-tc2" value="tc2"><span><span data-ka="ორზე, წყვილი">Shared, couple</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="tc2">€0</b></label><label class="opt" for="st-tc1"><input type="radio" name="stay" id="st-tc1" value="tc1"><span><span data-ka="მხოლოდ ჩემთვის">Room to myself</span><small data-ka="ერთზე">single occupancy</small></span><b data-stay-price="tc1">€0</b></label></div></div></div>
     </div>
     <div class="stay-next"><a class="btn solid mag" href="#dates" id="to-book" data-ka="გაგრძელება: თარიღის არჩევა">Continue: choose dates</a></div>
   </div>
@@ -989,7 +1121,8 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
         <label for="f-dates"><span data-ka="თარიღები">Preferred dates</span><input id="f-dates" class="field" placeholder="12–19 April"></label>
         <label for="f-pkg"><span data-ka="პაკეტი">Camp</span>
           <select id="f-pkg" class="field"><option value="weekend">Five-Day Camp</option><option value="week" selected>Seven-Day Camp</option><option value="block">Ten-Day Performance Camp</option><option value="custom">Private / company group</option></select></label>
-        <label for="f-room"><span data-ka="ნომერი">Room</span><select id="f-room" class="field"><option value="own">Own accommodation</option><option value="std2" selected>Deluxe Twin, shared (twin beds)</option><option value="std1">Deluxe Twin, solo</option><option value="dlx2">Premier King, shared</option><option value="dlx1">Premier King, solo</option><option value="fam3">Family Suite, shared by three</option></select></label>
+        <label for="f-loc"><span data-ka="ლოკაცია და სასტუმრო">Location and hotel</span><select id="f-loc" class="field"><option value="kac">Kachreti · Ambassadori Kachreti</option><option value="amb">Tbilisi · Hotel Ambassadori</option><option value="blt">Tbilisi · The Biltmore</option></select></label>
+        <label for="f-room"><span data-ka="ნომერი">Room</span><select id="f-room" class="field"><option value="own">Own accommodation</option><option value="std2" selected>Deluxe Twin, shared (twin beds)</option><option value="std1">Deluxe Twin, solo</option><option value="dlx2">Premier King, shared</option><option value="dlx1">Premier King, solo</option><option value="fam3">Family Suite, shared by three</option><option value="ta2" data-grp="amb">Premier Twin, shared (twin beds)</option><option value="ta1" data-grp="amb">Premier, solo</option><option value="te2" data-grp="amb">Executive King, shared</option><option value="te1" data-grp="amb">Executive King, solo</option><option value="tt3" data-grp="amb">Executive Triple, shared by three</option><option value="tb2" data-grp="blt">Deluxe Twin, shared</option><option value="tb1" data-grp="blt">Deluxe, solo</option><option value="tc2" data-grp="blt">Club Room, shared</option><option value="tc1" data-grp="blt">Club Room, solo</option></select></label>
         <label for="f-size"><span data-ka="ადამიანების რაოდენობა (მაქს. 10)">Players (max 10)</span><input id="f-size" class="field" type="number" min="1" max="10" value="2"></label>
         <label for="f-msg" class="full"><span data-ka="შეტყობინება">Message</span><textarea id="f-msg" class="field" placeholder="Your level, wishes, dietary needs…"></textarea></label>
         <div class="full"><button class="btn solid" type="submit" data-ka="მოთხოვნის გაგზავნა">Send request</button></div>
@@ -1062,7 +1195,9 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
   const PKGS={weekend:{price:1045,nights:4},week:{price:1875,nights:6},block:{price:2635,nights:9}};
   /* Room cost per night (EUR), Ambassadori Kachreti public rate with buffet breakfast, read from the hotel booking engine 2026-12-20 for Sep 2027 (highest of May/Sep 2027), minus an assumed 30% group discount (Giviko 2026-12-20). Breakfast is already in the rate. */
   const HOTEL={divisor:0.57,breakfast:0}; /* price = cost / (1 - 40% margin - 3% card fee) */
-  const ROOMS={own:{cost:0,occ:1},std2:{cost:99.4,occ:2},std1:{cost:93.1,occ:1},dlx2:{cost:115.5,occ:2},dlx1:{cost:107.8,occ:1},fam3:{cost:241.5,occ:3}};
+  const ROOMS={own:{cost:0,occ:1},std2:{cost:99.4,occ:2},std1:{cost:93.1,occ:1},dlx2:{cost:115.5,occ:2},dlx1:{cost:107.8,occ:1},fam3:{cost:241.5,occ:3},ta2:{cost:174.2,occ:2},ta1:{cost:157.9,occ:1},te2:{cost:188.6,occ:2},te1:{cost:172.3,occ:1},tt3:{cost:224.1,occ:3},tb2:{cost:193.2,occ:2},tb1:{cost:173.6,occ:1},tc2:{cost:210,occ:2},tc1:{cost:190.4,occ:1}};
+  /* Tbilisi rooms: Hotel Ambassadori Tbilisi public rate (booking engine, Sep 2027, incl. breakfast) and The Biltmore (estimate from Kayak/Expedia, Sep, + breakfast), both minus 30% (Giviko 2026-12-21) */
+  let LOC="kac",HOT="amb";const GRP=()=>LOC==="kac"?"kac":HOT,BASE={kac:"std2",amb:"ta2",blt:"tb2"};
   const nightPP=k=>{const r=ROOMS[k];if(!r.cost)return 0;return Math.round((r.cost/r.occ+HOTEL.breakfast)/HOTEL.divisor)};
   const STAYS=Object.fromEntries(Object.keys(ROOMS).map(k=>[k,nightPP(k)]));
   let lang="en";
@@ -1072,13 +1207,13 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
   document.querySelectorAll('input[name="stay"]').forEach(r=>r.addEventListener("change",()=>{st=r.value;calc()}));
   function calc(){
     const p=PKGS[pkgSel.value];
-    const order=["weekend","week","block"];document.querySelectorAll("[data-from]").forEach((el,ix)=>{const q=PKGS[order[ix]];el.textContent=fmt(q.price+STAYS.std2*q.nights)});
+    const order=["weekend","week","block"];document.querySelectorAll("[data-from]").forEach((el,ix)=>{const q=PKGS[order[ix]];el.textContent=fmt(q.price+STAYS[BASE[GRP()]]*q.nights)});
     document.querySelectorAll("[data-stay-price]").forEach(el=>{el.textContent=fmt(p.price+STAYS[el.dataset.stayPrice]*p.nights)});
-    const r=document.getElementById("st-"+st); if(r&&!r.checked)r.checked=true;
+    const r=document.querySelector('[data-stays="'+GRP()+'"] input[name="stay"][value="'+st+'"]')||document.getElementById("st-"+st); if(r&&!r.checked)r.checked=true;
   }
   pkgSel.addEventListener("change",calc);calc();
   document.querySelectorAll("[data-pkg]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("f-pkg").value=b.dataset.pkg;pkgSel.value=b.dataset.pkg;if(b.dataset.date)document.getElementById("f-dates").value=b.dataset.date;calc()}));
-  function showPlan(k){document.querySelectorAll("[data-week]").forEach(w=>w.hidden=w.dataset.week!==k);document.querySelectorAll("[data-plan]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plan===k))}
+  function showPlan(k){document.querySelectorAll("[data-week]").forEach(w=>w.hidden=w.dataset.week!==k||(w.dataset.loc||"kac")!==LOC);document.querySelectorAll("[data-plan]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plan===k))}
   document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{showPlan(b.dataset.plan);pkgSel.value=b.dataset.plan;calc()}));
   pkgSel.addEventListener("change",()=>showPlan(pkgSel.value));
   document.querySelectorAll("[data-pkg]").forEach(b=>b.addEventListener("click",()=>showPlan(b.dataset.pkg)));
@@ -1124,18 +1259,30 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
       intro:["For players who want real progress: fitness testing, a personal plan, private lessons, sports massage and a day among the monasteries of Kakheti.","მოთამაშეებისთვის, ვისაც რეალური პროგრესი უნდა: ფიზიკური ტესტირება, პერსონალური გეგმა, ინდივიდუალური გაკვეთილები, სპორტული მასაჟი და დღე კახეთის მონასტრებში."],
       inc:[["9 nights at Ambassadori Kachreti Golf Resort, breakfast included","9 ღამე Ambassadori Kachreti Golf Resort-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Courts, gym, pools and spa on the resort, no daily commute","კორტები, დარბაზი, აუზები და სპა კურორტზე, ყოველდღიური გადაადგილების გარეშე"],["24 h coaching on the resort's padel courts, including 2 private lessons","24 სთ ქოუჩინგი კურორტის პადელის კორტებზე, 2 ინდივიდუალური გაკვეთილის ჩათვლით"],["8 gym sessions in the resort gym, with fitness testing and a personal plan","8 ვარჯიში კურორტის დარბაზში, ფიზიკური ტესტირებით და პერსონალური გეგმით"],["2 sports massages with a physiotherapist","2 სპორტული მასაჟი ფიზიოთერაპევტთან"],["Sighnaghi and Bodbe Monastery tour with a guide","სიღნაღისა და ბოდბის მონასტრის ტური გიდით"],["Tsinandali and Telavi wine day, with dinner at a winery","წინანდლისა და თელავის ღვინის დღე, ვახშმით მარანში"],["Alaverdi, Gremi and Nekresi day","ალავერდის, გრემისა და ნეკრესის დღე"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private spa session at the resort","კერძო სპა სეანსი კურორტზე"],["Camp tournament with awards","ქემფის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]}
   };
+  const TPD={
+    weekend:{dur:["5 days · 4 nights · 4 training days","5 დღე · 4 ღამე · 4 სავარჯიშო დღე"],title:["The Five-Day Camp","5-დღიანი ქემფი"],
+      intro:["A short, focused camp: four days on court, four in the gym, and two long Georgian dinners. Ideal for a long weekend.","მოკლე და ინტენსიური ქემფი: ოთხი დღე კორტზე, ოთხი დარბაზში და ორი ქართული სუფრა. იდეალურია გრძელი შაბათ-კვირისთვის."],
+      inc:[["4 nights at {H}, breakfast included","4 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["12 h group coaching at Padelbade Krtsanisi, max 4 players per coach","12 სთ ჯგუფური ქოუჩინგი Padelbade Krtsanisi-ზე, მაქს. 4 მოთამაშე ქოუჩზე"],["4 gym sessions in the hotel gym","4 ვარჯიში სასტუმროს დარბაზში"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["2 Georgian supra dinners","2 ქართული სუფრა"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
+    week:{dur:["7 days · 6 nights · 5 training days","7 დღე · 6 ღამე · 5 სავარჯიშო დღე"],title:["The Seven-Day Camp","7-დღიანი ქემფი"],
+      intro:["Our signature week: five training days, a rest day in wine country, sulfur baths and a camp tournament to finish.","ჩვენი მთავარი კვირა: ხუთი სავარჯიშო დღე, დასვენების დღე ღვინის მხარეში, გოგირდის აბანო და ბოლოს ქემფის ტურნირი."],
+      inc:[["6 nights at {H}, breakfast included","6 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["18 h coaching at Padelbade Krtsanisi, max 4 players per coach","18 სთ ქოუჩინგი Padelbade Krtsanisi-ზე, მაქს. 4 მოთამაშე ქოუჩზე"],["6 strength and mobility sessions in the hotel gym","6 ძალისა და მობილობის ვარჯიში სასტუმროს დარბაზში"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["Mtskheta and Kakheti wine day, with dinner at a winery","მცხეთისა და კახეთის ღვინის დღე, ვახშმით მარანში"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private sulfur bath session in Abanotubani","გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"],["Camp tournament with awards","ქემფის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
+    block:{dur:["10 days · 9 nights · 8 training days","10 დღე · 9 ღამე · 8 სავარჯიშო დღე"],title:["The Ten-Day Performance Camp","10-დღიანი პერფორმანს ქემფი"],
+      intro:["For players who want real progress: fitness testing, a personal plan, private lessons, sports massage and the mountains of Kazbegi.","მოთამაშეებისთვის, ვისაც რეალური პროგრესი უნდა: ფიზიკური ტესტირება, პერსონალური გეგმა, ინდივიდუალური გაკვეთილები, სპორტული მასაჟი და ყაზბეგის მთები."],
+      inc:[["9 nights at {H}, breakfast included","9 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["24 h coaching at Padelbade Krtsanisi, including 2 private lessons","24 სთ ქოუჩინგი Padelbade Krtsanisi-ზე, 2 ინდივიდუალური გაკვეთილის ჩათვლით"],["8 gym sessions in the hotel gym, with fitness testing and a personal plan","8 ვარჯიში სასტუმროს დარბაზში, ფიზიკური ტესტირებით და პერსონალური გეგმით"],["2 sports massages with a physiotherapist","2 სპორტული მასაჟი ფიზიოთერაპევტთან"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["Mtskheta and Kakheti wine day, with dinner at a winery","მცხეთისა და კახეთის ღვინის დღე, ვახშმით მარანში"],["Kazbegi mountain day: Gergeti Trinity and the Military Road","ყაზბეგის დღე: გერგეტის სამება და სამხედრო გზა"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private sulfur bath session in Abanotubani","გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"],["Camp tournament with awards","ქემფის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]}
+  };
+  const TPM_ROOMS={amb:[["ta2","Premier Twin, shared (twin beds)","Premier Twin, ორზე (ცალ-ცალკე საწოლები)"],["ta1","Premier, room to myself","Premier, მხოლოდ ჩემთვის"],["te2","Executive King, shared","Executive King, ორზე"],["te1","Executive King, room to myself","Executive King, მხოლოდ ჩემთვის"],["tt3","Executive Triple, shared by three","Executive Triple, სამზე"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]],blt:[["tb2","Deluxe Twin, shared","Deluxe Twin, ორზე"],["tb1","Deluxe, room to myself","Deluxe, მხოლოდ ჩემთვის"],["tc2","Club Room, shared","Club Room, ორზე"],["tc1","Club Room, room to myself","Club Room, მხოლოდ ჩემთვის"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]]};
   const PM_EXC=[["Flights","ფრენები"],["Travel insurance","სამოგზაურო დაზღვევა"],["Lunches, drinks and meals outside the program","სადილები, სასმელი და პროგრამის გარეთ კვება"]];
   const PM_ROOMS=[["std2","Deluxe Twin, shared (twin beds)","Deluxe Twin, ორზე (ცალ-ცალკე საწოლები)"],["std1","Deluxe Twin, room to myself","Deluxe Twin, მხოლოდ ჩემთვის"],["dlx2","Premier King, shared","Premier King, ორზე"],["dlx1","Premier King, room to myself","Premier King, მხოლოდ ჩემთვის"],["fam3","Family Suite, shared by three","Family Suite, სამზე"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]];
   const PM_T={inc:["What's included","რა შედის"],exc:["Not included","რა არ შედის"],pr:["Price per person","ფასი ერთ ადამიანზე"],day:["Day by day","დღიდან დღემდე"],note:["Max 10 players per group. Payment is arranged after we confirm your dates.","მაქს. 10 მოთამაშე ჯგუფში. გადახდა თარიღების დადასტურების შემდეგ ხდება."],close:["Close","დახურვა"],go:["Book now: choose your room","დაჯავშნა: აირჩიე ნომერი"],per:["for the whole camp","მთელ ქემფზე"]};
   const pm=document.getElementById("pm");let pmKey=null;
   function renderPM(){
-    if(!pmKey)return;const d=PD[pmKey],i=lang==="ka"?1:0,q=PKGS[pmKey],$=id=>document.getElementById(id);
+    if(!pmKey)return;const d=LOC==="tbs"?tpd(pmKey):PD[pmKey],i=lang==="ka"?1:0,q=PKGS[pmKey],$=id=>document.getElementById(id);
     $("pm-dur").textContent=d.dur[i];$("pm-title").textContent=d.title[i];$("pm-intro").textContent=d.intro[i];
     ["inc","exc","pr","day"].forEach(k=>$("pm-h-"+k).textContent=PM_T[k][i]);
     $("pm-inc").innerHTML="";d.inc.forEach(t=>{const li=document.createElement("li");li.textContent=t[i];$("pm-inc").appendChild(li)});
     $("pm-exc").innerHTML="";PM_EXC.forEach(t=>{const li=document.createElement("li");li.textContent=t[i];$("pm-exc").appendChild(li)});
-    $("pm-prices").innerHTML="";PM_ROOMS.forEach(r=>{const row=document.createElement("div"),s=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("b");s.textContent=r[1+i];sm.textContent=PM_T.per[i];s.appendChild(sm);b.textContent=fmt(q.price+STAYS[r[0]]*q.nights);row.append(s,b);$("pm-prices").appendChild(row)});
-    const src=document.querySelector('[data-week="'+pmKey+'"]');$("pm-days").innerHTML="";if(src){const c=src.cloneNode(true);c.hidden=false;c.removeAttribute("data-week");$("pm-days").appendChild(c)}
+    $("pm-prices").innerHTML="";(LOC==="tbs"?TPM_ROOMS[HOT]:PM_ROOMS).forEach(r=>{const row=document.createElement("div"),s=document.createElement("span"),sm=document.createElement("small"),b=document.createElement("b");s.textContent=r[1+i];sm.textContent=PM_T.per[i];s.appendChild(sm);b.textContent=fmt(q.price+STAYS[r[0]]*q.nights);row.append(s,b);$("pm-prices").appendChild(row)});
+    const src=document.querySelector('[data-week="'+pmKey+'"]'+(LOC==="tbs"?'[data-loc="tbs"]':':not([data-loc])'));$("pm-days").innerHTML="";if(src){const c=src.cloneNode(true);c.hidden=false;c.removeAttribute("data-week");$("pm-days").appendChild(c)}
     $("pm-note").textContent=PM_T.note[i];$("pm-close").textContent=PM_T.close[i];$("pm-go").textContent=PM_T.go[i];
     $("pm-x").setAttribute("aria-label",PM_T.close[i]);
   }
@@ -1151,12 +1298,31 @@ html:not(.js) .im-highfive,.im-highfive.vis{background-image:url(/img/highfive.w
     a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openPM(k)},true);
     card.addEventListener("click",e=>{if(e.target.closest("a")&&!e.target.closest("a[data-pkg]"))return;openPM(k)});
   });
+
+  /* Kachreti / Tbilisi */
+  const HN={amb:"Hotel Ambassadori Tbilisi",blt:"The Biltmore Hotel Tbilisi"},fLoc=document.getElementById("f-loc");
+  function tpd(k){const H=HN[HOT],m=a=>a.map(s=>s.replace("{H}",H));const d=TPD[k];return {dur:PD[k].dur,title:PD[k].title,intro:d.intro,inc:d.inc.map(m)}}
+  function setLoc(l,h){
+    if(l)LOC=l;if(h)HOT=h;const g=GRP();
+    document.querySelectorAll("[data-loc-btn]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.locBtn===LOC));
+    document.querySelectorAll("[data-hotel-btn]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hotelBtn===HOT));
+    document.querySelectorAll("[data-loc-only]").forEach(el=>el.hidden=el.dataset.locOnly!==LOC);
+    document.querySelectorAll("[data-stays]").forEach(el=>el.hidden=el.dataset.stays!==g);
+    [...fRoom.options].forEach(o=>{const og=o.dataset.grp||(o.value==="own"?"":"kac");o.hidden=o.disabled=!!og&&og!==g});
+    if(st!=="own"&&!document.querySelector('[data-stays="'+g+'"] input[value="'+st+'"]'))st=BASE[g];
+    fRoom.value=st;if(fLoc)fLoc.value=g;
+    showPlan(pkgSel.value);calc();renderPM();
+    document.dispatchEvent(new CustomEvent("sp:loc",{detail:{loc:LOC,hotel:HOT}}));
+  }
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-loc-btn],[data-hotel-btn]");if(b)setLoc(b.dataset.locBtn,b.dataset.hotelBtn)});
+  if(fLoc)fLoc.addEventListener("change",()=>{const v=fLoc.value;setLoc(v==="kac"?"kac":"tbs",v==="kac"?null:v)});
+  setLoc("kac","amb");
   document.getElementById("lang-en").addEventListener("click",()=>setLang("en"));
   document.getElementById("lang-ka").addEventListener("click",()=>setLang("ka"));
   try{if(localStorage.getItem("sp-lang")==="ka")setLang("ka")}catch(e){}
 })();
 </script>
-<script>window.ROOMGAL={"std": ["/img/r-std12.webp", "/img/r-std13.webp", "/img/r-std14.webp", "/img/r-std15.webp", "/img/r-std20.webp", "/img/r-std01.webp", "/img/r-std10.webp", "/img/r-std00.webp", "/img/r-std09.webp"], "dlx": ["/img/r-dlx00.webp", "/img/r-dlx01.webp", "/img/r-dlx02.webp", "/img/r-dlx03.webp", "/img/r-dlx04.webp", "/img/r-dlx05.webp", "/img/r-dlx06.webp", "/img/r-dlx08.webp", "/img/r-dlx09.webp"], "fam": ["/img/r-fam00.webp", "/img/r-fam01.webp", "/img/r-fam02.webp", "/img/r-fam03.webp", "/img/r-fam04.webp", "/img/r-fam05.webp", "/img/r-fam06.webp", "/img/r-fam07.webp"]}</script>
+<script>window.ROOMGAL={"std": ["/img/r-std12.webp", "/img/r-std13.webp", "/img/r-std14.webp", "/img/r-std15.webp", "/img/r-std20.webp", "/img/r-std01.webp", "/img/r-std10.webp", "/img/r-std00.webp", "/img/r-std09.webp"], "dlx": ["/img/r-dlx00.webp", "/img/r-dlx01.webp", "/img/r-dlx02.webp", "/img/r-dlx03.webp", "/img/r-dlx04.webp", "/img/r-dlx05.webp", "/img/r-dlx06.webp", "/img/r-dlx08.webp", "/img/r-dlx09.webp"], "fam": ["/img/r-fam00.webp", "/img/r-fam01.webp", "/img/r-fam02.webp", "/img/r-fam03.webp", "/img/r-fam04.webp", "/img/r-fam05.webp", "/img/r-fam06.webp", "/img/r-fam07.webp"], "ta": ["/img/r-pt00.webp", "/img/r-pt01.webp", "/img/r-pt02.webp", "/img/r-pt03.webp", "/img/r-pt04.webp", "/img/r-pt07.webp", "/img/r-pt08.webp"], "te": ["/img/r-ek00.webp", "/img/r-ek01.webp", "/img/r-ek02.webp", "/img/r-ek03.webp", "/img/r-ek05.webp"], "tt": ["/img/r-et01.webp", "/img/r-et02.webp", "/img/r-et00.webp", "/img/r-et03.webp", "/img/r-et04.webp"]}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -1231,11 +1397,18 @@ const secIO = new IntersectionObserver((ents) => {
 
 /* ---------- destinations explorer ---------- */
 const CAMP = { weekend: ["Five-Day Camp", "5-დღიანი ქემფი"], week: ["Seven-Day Camp", "7-დღიანი ქემფი"], block: ["Ten-Day Performance Camp", "10-დღიანი პერფორმანს ქემფი"] };
-const DEST = [
+const DEST_T = [
+  { n: "i", name: ["Old Tbilisi", "ძველი თბილისი"], what: ["Private Old Tbilisi tour with a guide", "ძველი თბილისის კერძო ტური გიდით"], camps: [["weekend", 2], ["week", 2], ["block", 2]] },
+  { n: "ii", name: ["Abanotubani", "აბანოთუბანი"], what: ["Private sulfur bath session in Abanotubani", "გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"], camps: [["week", 4], ["block", 4]] },
+  { n: "iii", name: ["Mtskheta & Kakheti", "მცხეთა და კახეთი"], what: ["Mtskheta and Kakheti wine day, with dinner at a winery", "მცხეთისა და კახეთის ღვინის დღე, ვახშმით მარანში"], camps: [["week", 4], ["block", 4]] },
+  { n: "iv", name: ["Kazbegi", "ყაზბეგი"], what: ["Kazbegi mountain day: Gergeti Trinity and the Military Road", "ყაზბეგის დღე: გერგეტის სამება და სამხედრო გზა"], camps: [["block", 7]] },
+];
+const DEST_K = [
   { n: "i", name: ["Sighnaghi & Bodbe", "სიღნაღი და ბოდბე"], what: ["Sighnaghi and Bodbe Monastery tour with a guide", "სიღნაღისა და ბოდბის მონასტრის ტური გიდით"], camps: [["weekend", 2], ["week", 2], ["block", 2]] },
   { n: "ii", name: ["Tsinandali & Telavi", "წინანდალი და თელავი"], what: ["Tsinandali and Telavi wine day, with dinner at a winery", "წინანდლისა და თელავის ღვინის დღე, ვახშმით მარანში"], camps: [["week", 4], ["block", 4]] },
   { n: "iii", name: ["Alaverdi, Gremi & Nekresi", "ალავერდი, გრემი და ნეკრესი"], what: ["Alaverdi, Gremi and Nekresi Monastery day", "ალავერდის, გრემისა და ნეკრესის მონასტრის დღე"], camps: [["block", 7]] },
 ];
+let DEST = DEST_K;
 const DL = { inc: ["Included in", "შედის პაკეტებში"], day: ["day", "დღე"], camps: ["camps", "ქემფი"], camp: ["camp", "ქემფი"] };
 const dList = $("#dest-list"), dCard = $("#dest-card");
 let dSel = 0;
@@ -1420,7 +1593,7 @@ if (G) {
   addEventListener("load", () => ST.refresh());
   /* the booking flow reveals and hides rows; re-measure afterwards */
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-plan], #to-book, #date-all, [data-pkg], [data-dpkg], [data-camp]"); if (!a) return;
+    const a = e.target.closest("[data-plan], #to-book, #date-all, [data-pkg], [data-dpkg], [data-camp], a[data-loc-btn]"); if (!a) return;
     const href = a.getAttribute && a.getAttribute("href"), tgt = href && href[0] === "#" && href.length > 1 ? document.querySelector(href) : null;
     if (tgt) e.preventDefault();
     /* re-measure pinned sections first, then scroll, so the refresh can't pull the page back */
@@ -1479,7 +1652,7 @@ if (G) {
   let sx = null; img.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
   img.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
   $$(".stay .ph").forEach((ph) => {
-    const k = ["std", "dlx", "fam"].find((r) => ph.classList.contains("im-" + r)); if (!k || !G0[k]) return;
+    const k = ["std", "dlx", "fam", "ta", "te", "tt"].find((r) => ph.classList.contains("im-" + r)); if (!k || !G0[k]) return;
     ph.dataset.room = k; ph.tabIndex = 0; ph.setAttribute("role", "button");
     const n = document.createElement("span"); n.className = "room-more"; ph.append(n);
     const label = () => { n.textContent = (KA() ? "ყველა ფოტო · " : "All photos · ") + G0[k].length; ph.setAttribute("aria-label", (KA() ? "ფოტოები: " : "Photos: ") + ph.dataset.cap); };
@@ -1489,6 +1662,13 @@ if (G) {
     ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openIt(); } });
   });
 })();
+
+/* ---------- Kachreti / Tbilisi switch from the booking script ---------- */
+document.addEventListener("sp:loc", (e) => {
+  const nd = e.detail && e.detail.loc === "tbs" ? DEST_T : DEST_K; if (nd === DEST) return;
+  DEST = nd; dSel = 0; renderDestList(); renderDestCard(false);
+  if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 60);
+});
 
 /* ---------- language changes from the booking script ---------- */
 document.addEventListener("sp:lang", () => {
