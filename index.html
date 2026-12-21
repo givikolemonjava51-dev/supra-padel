@@ -589,6 +589,26 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
 @media (max-width:900px){.tb-grid{grid-template-columns:1fr}.tb-tours ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.tb-tours ol{grid-template-columns:1fr}.loc-sw{display:flex;width:100%;box-sizing:border-box}.loc-sw button{flex:1;justify-content:center;padding:0 10px}}
 
+.trips{margin-top:clamp(70px,9vw,130px)}
+.trip-h{font:500 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sand);margin:clamp(30px,4vw,48px) 0 16px;display:flex;align-items:center;gap:14px}
+.trip-h::after{content:"";flex:1;height:1px;background:rgba(245,240,230,.2)}
+.trip-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.trip{border-radius:20px;overflow:hidden;background:rgba(245,240,230,.06);border:1px solid rgba(245,240,230,.1);display:flex;flex-direction:column}
+.trip .ph{aspect-ratio:4/3;transition:transform 1.2s var(--ease)}
+.trip:hover .ph{transform:scale(1.04)}
+.trip .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1;position:relative;background:var(--forest)}
+.trip h3{font-size:clamp(1.5rem,2vw,1.9rem);margin:0;color:var(--ivory)}
+.trip p{color:rgba(245,240,230,.75);font-size:.95rem;margin:0}
+.trip small{margin-top:auto;font:500 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+:lang(ka) .trip small,:lang(ka) .trip-h{letter-spacing:.04em}
+.credits{flex-basis:100%;font-size:.72rem;opacity:.7}
+.credits summary{cursor:pointer}
+.credits ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:28px}
+@media (max-width:640px){.credits ul{columns:1}}
+
+.tb-trips{margin-top:clamp(28px,4vw,44px)}
+.im-blt2{background-position:center 25%}
+
 /* SUN · SET logo */
 .logo .sun{width:34px;height:34px;flex:none}
 .logo .lk{display:flex!important;flex-direction:column;font:italic 400 1.3rem/.86 'DM Serif Display',var(--serif);letter-spacing:0}
@@ -642,7 +662,17 @@ html:not(.js) .im-ambgym,.im-ambgym.vis{background-image:url(/img/ambgym.webp)}
 html:not(.js) .im-tbsview,.im-tbsview.vis{background-image:url(/img/tbsview.webp)}
 html:not(.js) .im-ta,.im-ta.vis{background-image:url(/img/ta.webp)}
 html:not(.js) .im-te,.im-te.vis{background-image:url(/img/te.webp)}
-html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
+html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}
+html:not(.js) .im-t-sig,.im-t-sig.vis{background-image:url(/img/t-sig.webp)}
+html:not(.js) .im-t-tsi,.im-t-tsi.vis{background-image:url(/img/t-tsi.webp)}
+html:not(.js) .im-t-ala,.im-t-ala.vis{background-image:url(/img/t-ala.webp)}
+html:not(.js) .im-t-old,.im-t-old.vis{background-image:url(/img/t-old.webp)}
+html:not(.js) .im-t-aba,.im-t-aba.vis{background-image:url(/img/t-aba.webp)}
+html:not(.js) .im-t-mts,.im-t-mts.vis{background-image:url(/img/t-mts.webp)}
+html:not(.js) .im-t-kaz,.im-t-kaz.vis{background-image:url(/img/t-kaz.webp)}
+html:not(.js) .im-blt1,.im-blt1.vis{background-image:url(/img/blt1.webp)}
+html:not(.js) .im-blt2,.im-blt2.vis{background-image:url(/img/blt2.webp)}
+html:not(.js) .im-blt3,.im-blt3.vis{background-image:url(/img/blt3.webp)}</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="lw"><p class="mark">SUN · SET</p><div class="bar"><i id="ldbar"></i></div></div></div>
@@ -847,6 +877,18 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
       <figure class="gimg"><div class="ph"><i class="ph im-tennis"></i></div><figcaption data-n="vi" data-ka="ჩოგბურთის კორტები">Tennis courts</figcaption></figure>
     </div>
   </div>
+
+  <div class="wrap trips" id="trips">
+    <div class="camps-head">
+      <div><p class="eyebrow" style="color:var(--sand)" data-ka="ტურები">Day trips</p>
+      <h2 data-reveal style="margin-top:18px" data-ka="რას ნახავ">What you'll see</h2></div>
+      <p class="lead" style="color:rgba(245,240,230,.78)" data-ka="ტურები კერძო გიდით და მძღოლით შედის ქემფში. რომელს ნახავ, დამოკიდებულია ლოკაციასა და ქემფის ხანგრძლივობაზე.">Tours with a private guide and driver are part of the camp. Which ones you see depends on your location and the length of your camp.</p>
+    </div>
+    <p class="trip-h" data-ka="კაჭრეთიდან">From Kachreti</p>
+    <div class="trip-row" data-stagger><article class="trip"><div class="ph im-t-sig" role="img" aria-label="Sighnaghi &amp; Bodbe"></div><div class="b"><h3 data-ka="სიღნაღი და ბოდბე">Sighnaghi &amp; Bodbe</h3><p data-ka="გალავნიანი ქალაქი ალაზნის ველის თავზე და ბოდბის მონასტერი მის ქვემოთ.">The walled hilltop town above the Alazani valley, and Bodbe Monastery below it.</p><small data-ka="5, 7 და 10 დღე">5, 7 and 10 days</small></div></article><article class="trip"><div class="ph im-t-tsi" role="img" aria-label="Tsinandali &amp; Telavi"></div><div class="b"><h3 data-ka="წინანდალი და თელავი">Tsinandali &amp; Telavi</h3><p data-ka="ჭავჭავაძეების სასახლე და ბაღი, დეგუსტაცია და ვახშამი მარანში.">The Chavchavadze palace and gardens, a wine tasting and dinner at a winery.</p><small data-ka="7 და 10 დღე">7 and 10 days</small></div></article><article class="trip"><div class="ph im-t-ala" role="img" aria-label="Alaverdi, Gremi &amp; Nekresi"></div><div class="b"><h3 data-ka="ალავერდი, გრემი და ნეკრესი">Alaverdi, Gremi &amp; Nekresi</h3><p data-ka="XI საუკუნის ალავერდის ტაძარი, გრემის ციხე-ქალაქი და ნეკრესი მთის ფერდზე.">The 11th-century Alaverdi cathedral, the Gremi citadel and Nekresi on its hillside.</p><small data-ka="10 დღე">10 days</small></div></article></div>
+    <p class="trip-h" data-ka="თბილისიდან">From Tbilisi</p>
+    <div class="trip-row" data-stagger><article class="trip"><div class="ph im-t-old" role="img" aria-label="Old Tbilisi"></div><div class="b"><h3 data-ka="ძველი თბილისი">Old Tbilisi</h3><p data-ka="ხის აივნები, ნარიყალა და ძველი ქალაქი, კერძო გიდით.">Carved balconies, Narikala fortress and the old town, with a private guide.</p><small data-ka="5, 7 და 10 დღე">5, 7 and 10 days</small></div></article><article class="trip"><div class="ph im-t-aba" role="img" aria-label="Abanotubani"></div><div class="b"><h3 data-ka="აბანოთუბანი">Abanotubani</h3><p data-ka="გოგირდის აბანოების აგურის გუმბათები და კერძო აბანოს სეანსი.">The brick domes of the sulfur baths, with a private bath session.</p><small data-ka="7 და 10 დღე">7 and 10 days</small></div></article><article class="trip"><div class="ph im-t-mts" role="img" aria-label="Mtskheta &amp; Jvari"></div><div class="b"><h3 data-ka="მცხეთა და ჯვარი">Mtskheta &amp; Jvari</h3><p data-ka="ძველი დედაქალაქი და ჯვრის მონასტერი მდინარეების თავზე, ღვინის მხარისკენ მიმავალ გზაზე.">The old capital and Jvari Monastery above the rivers, on the way to wine country.</p><small data-ka="7 და 10 დღე">7 and 10 days</small></div></article><article class="trip"><div class="ph im-t-kaz" role="img" aria-label="Kazbegi"></div><div class="b"><h3 data-ka="ყაზბეგი">Kazbegi</h3><p data-ka="გერგეტის სამება მყინვარწვერის ძირას, საქართველოს სამხედრო გზაზე.">Gergeti Trinity Church under Mount Kazbek, along the Georgian Military Road.</p><small data-ka="10 დღე">10 days</small></div></article></div>
+  </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Kakheti · Tbilisi</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span><span>Padel in Kakheti</span><span class="d">✦</span><span>Supra after sunset</span><span class="d">✦</span><span>Ten players. One table.</span><span class="d">✦</span><span>Train · Recover · Feast</span><span class="d">✦</span></div></div>
@@ -865,17 +907,9 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
     <div class="tb-grid" data-stagger>
       <article class="tb-card"><div class="ph im-krts" role="img" aria-label="Padelbade Krtsanisi"></div><div class="b"><small data-ka="კორტები">The courts</small><h3>Padelbade Krtsanisi</h3><p data-ka="პადელის კლუბი კრწანისში, სადაც ყოველდღიური ქოუჩინგი, ტაქტიკური სესიები და ქემფის ტურნირი ტარდება. სასტუმროდან კერძო ტრანსპორტით.">The padel club in Krtsanisi where daily coaching, tactical sessions and the camp tournament take place. Private transport from the hotel every training day.</p></div></article>
       <article class="tb-card"><div class="ph im-ambt" role="img" aria-label="Hotel Ambassadori Tbilisi"></div><div class="b"><small data-ka="სასტუმრო · დარბაზი">Hotel · gym</small><h3>Hotel Ambassadori Tbilisi</h3><p data-ka="ხუთვარსკვლავიანი სასტუმრო ძველ თბილისში, მტკვრის ნაპირზე. დახურული აუზი, ორი საუნა, სპა და ფიტნეს-ცენტრი, სადაც დარბაზის ვარჯიშები ტარდება.">A five-star hotel in Old Tbilisi on the Mtkvari river. Indoor pool, two saunas, spa and the fitness centre where the gym sessions take place.</p></div></article>
-      <article class="tb-card"><div class="ph tb-mono" role="img" aria-label="The Biltmore Hotel Tbilisi"><span>The Biltmore</span></div><div class="b"><small data-ka="სასტუმრო · დარბაზი">Hotel · gym</small><h3>The Biltmore Hotel Tbilisi</h3><p data-ka="ხუთვარსკვლავიანი სასტუმრო-ცათამბჯენი რუსთაველის გამზირზე. დახურული აუზი, სპა და დარბაზი, 42 მ² ნომრები.">A five-star tower on Rustaveli Avenue. Indoor pool, spa and gym, with 42 m² rooms.</p></div></article>
+      <article class="tb-card"><div class="ph im-blt1" role="img" aria-label="The Biltmore Hotel Tbilisi"></div><div class="b"><small data-ka="სასტუმრო · დარბაზი">Hotel · gym</small><h3>The Biltmore Hotel Tbilisi</h3><p data-ka="ხუთვარსკვლავიანი სასტუმრო-ცათამბჯენი რუსთაველის გამზირზე. დახურული აუზი, სპა და დარბაზი, 42 მ² ნომრები.">A five-star tower on Rustaveli Avenue. Indoor pool, spa and gym, with 42 m² rooms.</p></div></article>
     </div>
-    <div class="tb-tours">
-      <p class="eyebrow" data-ka="თბილისის ტურები">Tbilisi tours</p>
-      <ol>
-        <li><b data-ka="ძველი თბილისი">Old Tbilisi</b><span data-ka="კერძო ტური გიდით · ყველა ქემფში">Private tour with a guide · every camp</span></li>
-        <li><b data-ka="აბანოთუბანი">Abanotubani</b><span data-ka="გოგირდის აბანოს კერძო სეანსი · 7 და 10 დღე">Private sulfur bath session · 7 and 10 days</span></li>
-        <li><b data-ka="მცხეთა და კახეთი">Mtskheta &amp; Kakheti</b><span data-ka="ღვინის დღე, ვახშმით მარანში · 7 და 10 დღე">Wine day, with dinner at a winery · 7 and 10 days</span></li>
-        <li><b data-ka="ყაზბეგი">Kazbegi</b><span data-ka="გერგეტის სამება და სამხედრო გზა · 10 დღე">Gergeti Trinity and the Military Road · 10 days</span></li>
-      </ol>
-    </div>
+    <p class="tb-trips"><a class="link" href="#trips"><span data-ka="თბილისის ტურები: ძველი თბილისი, აბანოთუბანი, მცხეთა, ყაზბეგი">Tbilisi tours: Old Tbilisi, Abanotubani, Mtskheta, Kazbegi</span> <span aria-hidden="true">→</span></a></p>
     <p style="margin-top:clamp(28px,4vw,48px)"><a class="btn solid" href="#camps" data-loc-btn="tbs" data-ka="თბილისის ფასები">See Tbilisi prices</a></p>
   </div>
 </section>
@@ -1132,11 +1166,11 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
         <div class="body"><p class="occ" data-ka="პროგრამა სასტუმროს გარეშე">Program only</p><h3 data-ka="საკუთარი საცხოვრებელი">Own accommodation</h3><p data-ka="ყველაფერი შედის, გარდა სასტუმროსი. ტრანსფერები თბილისის ცენტრიდან.">Everything except the hotel. Transfers from central Tbilisi.</p>
         <div class="opts"><label class="opt" for="st-own-blt"><input type="radio" name="stay" id="st-own-blt" value="own"><span><span data-ka="სასტუმროს გარეშე">No hotel</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="own">€0</b></label></div></div></div>
       <div class="stay">
-        <div class="ph tb-mono" data-cap="Deluxe Room"></div>
+        <div class="ph im-blt2" data-cap="The Biltmore · Rustaveli Avenue"></div>
         <div class="body"><p class="occ" data-ka="Deluxe King / Twin · 42 მ²">Deluxe King / Twin · 42 m²</p><h3 data-ka="Deluxe ნომერი">Deluxe Room</h3><p data-ka="დიდი ან ცალ-ცალკე საწოლები, 42 მ² ნომერი რუსთაველის გამზირის თავზე.">A king bed or twin beds in a 42 m² room high above Rustaveli Avenue.</p>
         <div class="opts"><label class="opt" for="st-tb2"><input type="radio" name="stay" id="st-tb2" value="tb2"><span><span data-ka="ორზე, ცალ-ცალკე საწოლები">Shared, twin beds</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="tb2">€0</b></label><label class="opt" for="st-tb1"><input type="radio" name="stay" id="st-tb1" value="tb1"><span><span data-ka="მხოლოდ ჩემთვის">Room to myself</span><small data-ka="ერთზე">single occupancy</small></span><b data-stay-price="tb1">€0</b></label></div></div></div>
       <div class="stay">
-        <div class="ph tb-mono tb-mono2" data-cap="Club Room"></div>
+        <div class="ph im-blt3" data-cap="The Biltmore · entrance"></div>
         <div class="body"><p class="occ" data-ka="Club King / Twin · 42 მ²">Club King / Twin · 42 m²</p><h3 data-ka="Club ნომერი">Club Room</h3><p data-ka="იგივე ზომა კლუბის სართულებზე, კლუბის ლაუნჯით.">The same size on the club floors, with access to the club lounge.</p>
         <div class="opts"><label class="opt" for="st-tc2"><input type="radio" name="stay" id="st-tc2" value="tc2"><span><span data-ka="ორზე, წყვილი">Shared, couple</span><small data-ka="ერთ ადამიანზე">per person</small></span><b data-stay-price="tc2">€0</b></label><label class="opt" for="st-tc1"><input type="radio" name="stay" id="st-tc1" value="tc1"><span><span data-ka="მხოლოდ ჩემთვის">Room to myself</span><small data-ka="ერთზე">single occupancy</small></span><b data-stay-price="tc1">€0</b></label></div></div></div>
     </div>
@@ -1244,6 +1278,7 @@ html:not(.js) .im-tt,.im-tt.vis{background-image:url(/img/tt.webp)}</style>
       <span data-ka="პადელის ქემფები · კახეთი და თბილისი">Padel camps · Kakheti and Tbilisi</span>
       <span>Instagram · Facebook · WhatsApp</span>
       <span style="flex-basis:100%;font-size:.75rem;opacity:.7">Photos: Ambassadori Kachreti Golf Resort · Hotel Ambassadori Tbilisi · Padelbade</span>
+      <details class="credits"><summary data-ka="ფოტოების ავტორები (Wikimedia Commons)">Photo credits (Wikimedia Commons)</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Tbilisi-Rustaveli-12-IMEL-Biltmore-Hotel-2019-gje.jpg" rel="noopener" target="_blank">Tbilisi-Rustaveli-12-IMEL-Biltmore-Hotel-2019-gje</a> · Gerd Eichmann · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tbilisi-Rustaveli-16-Alte_Post-Biltmore_tower-2019-gje.jpg" rel="noopener" target="_blank">Tbilisi-Rustaveli-16-Alte Post-Biltmore tower-2019-gje</a> · Gerd Eichmann · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:The_Biltmore_Tbilisi_Hotel,_Georgia_(50503540242).jpg" rel="noopener" target="_blank">The Biltmore Tbilisi Hotel, Georgia (50503540242)</a> · Andrew Milligan sumo · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Sighnaghi,_Kakheti,_Georgia.jpg" rel="noopener" target="_blank">Sighnaghi, Kakheti, Georgia</a> · 自由馴鹿 (ZiYouXunLu) · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tsinandali-04-Palast-2019-gje.jpg" rel="noopener" target="_blank">Tsinandali-04-Palast-2019-gje</a> · Gerd Eichmann · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Alaverdi_Cathedral_near_Telavi_(Georgia).jpg" rel="noopener" target="_blank">Alaverdi Cathedral near Telavi (Georgia)</a> · Sergey Sebelev · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Old_City_Tbilisi,_Narikala_Fortress.jpg" rel="noopener" target="_blank">Old City Tbilisi, Narikala Fortress</a> · Expats in Tbilisi · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Roofs_of_the_sulfur_baths_in_Tbilisi.jpg" rel="noopener" target="_blank">Roofs of the sulfur baths in Tbilisi</a> · Wowan1978 · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Jvari_Monastery_01.jpg" rel="noopener" target="_blank">Jvari Monastery 01</a> · Bernard Gagnon · CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church_and_Mt._Kazbeg_01.jpg" rel="noopener" target="_blank">Gergeti Trinity Church and Mt. Kazbeg 01</a> · Braveheart · CC BY-SA 4.0</li></ul></details>
     </div>
   </div>
   <p class="wordmark" aria-hidden="true">SUN · SET</p>
