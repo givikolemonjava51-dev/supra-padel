@@ -609,9 +609,11 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
 
 .has-gal{cursor:zoom-in}.has-gal .ph{position:relative}
 
-.coach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,340px));gap:22px;margin-top:clamp(36px,5vw,60px)}
+.coach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin-top:clamp(36px,5vw,60px)}
 .coach{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -40px rgba(29,34,25,.45)}
-.coach .ph{aspect-ratio:4/5;background-position:center 30%}
+.coach .ph{aspect-ratio:4/5;background-position:center 30%;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform 1.2s var(--ease)}
+.coach:hover .ph{transform:scale(1.03)}
+.coach{isolation:isolate}
 .coach .b{padding:20px 22px 24px}
 .coach small{font:500 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
 .coach h3{font-size:clamp(1.6rem,2.2vw,2rem);margin:6px 0 12px}
@@ -684,7 +686,10 @@ html:not(.js) .im-t-old,.im-t-old.vis{background-image:url(/img/t-old.webp)}
 html:not(.js) .im-t-aba,.im-t-aba.vis{background-image:url(/img/t-aba.webp)}
 html:not(.js) .im-t-mts,.im-t-mts.vis{background-image:url(/img/t-mts.webp)}
 html:not(.js) .im-t-kaz,.im-t-kaz.vis{background-image:url(/img/t-kaz.webp)}
-html:not(.js) .im-coach-gv,.im-coach-gv.vis{background-image:url(/img/coach-gv.webp)}</style>
+html:not(.js) .im-coach-gv,.im-coach-gv.vis{background-image:url(/img/coach-gv.webp)}
+html:not(.js) .im-coach-gl,.im-coach-gl.vis{background-image:url(/img/coach-gl.webp)}
+html:not(.js) .im-coach-ad,.im-coach-ad.vis{background-image:url(/img/coach-ad.webp)}
+html:not(.js) .im-coach-nd,.im-coach-nd.vis{background-image:url(/img/coach-nd.webp)}</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="lw"><p class="mark">SUN · SET</p><div class="bar"><i id="ldbar"></i></div></div></div>
@@ -822,7 +827,7 @@ html:not(.js) .im-coach-gv,.im-coach-gv.vis{background-image:url(/img/coach-gv.w
       <h2 data-reveal style="margin-top:18px" data-ka="ვინ გავარჯიშებს">Who coaches you</h2></div>
       <p class="lead" data-ka="ქოუჩინგი ყოველ ვარჯიშზე: ერთი მწვრთნელი ოთხ მოთამაშეზე.">Coaching at every session, with one coach for every four players.</p>
     </div>
-    <div class="coach-grid" data-stagger><article class="coach"><div class="ph im-coach-gv" role="img" aria-label="Giorgi Vachnadze"></div><div class="b"><small data-ka="23 წლის">23 years old</small><h3 data-ka="გიორგი ვაჩნაძე">Giorgi Vachnadze</h3><ul><li data-ka="პადელის ნაკრების ამჟამინდელი წევრი">Current member of the national padel team</li><li data-ka="პადელის სერტიფიცირებული მწვრთნელი">Certified padel coach</li><li data-ka="ჩოგბურთის ნაკრების ყოფილი წევრი">Former member of the national tennis team</li></ul></div></article></div>
+    <div class="coach-grid" data-stagger><article class="coach"><div class="ph im-coach-gv" role="img" aria-label="Giorgi Vachnadze"></div><div class="b"><small data-ka="23 წლის">23 years old</small><h3 data-ka="გიორგი ვაჩნაძე">Giorgi Vachnadze</h3><ul><li data-ka="პადელის ნაკრების ამჟამინდელი წევრი">Current member of the national padel team</li><li data-ka="პადელის სერტიფიცირებული მწვრთნელი">Certified padel coach</li><li data-ka="ჩოგბურთის ნაკრების ყოფილი წევრი">Former member of the national tennis team</li></ul></div></article><article class="coach"><div class="ph im-coach-nd" role="img" aria-label="Nikoloz Davlianidze"></div><div class="b"><small data-ka="26 წლის">26 years old</small><h3 data-ka="ნიკოლოზ დავლიანიძე">Nikoloz Davlianidze</h3><ul><li data-ka="პადელის ნაკრების ამჟამინდელი წევრი">Current member of the national padel team</li><li data-ka="სერტიფიცირებული მწვრთნელი">Certified coach</li><li data-ka="ჩოგბურთის ნაკრების ყოფილი წევრი">Former member of the national tennis team</li></ul></div></article><article class="coach"><div class="ph im-coach-ad" role="img" aria-label="Alexander Davlianidze"></div><div class="b"><small data-ka="31 წლის">31 years old</small><h3 data-ka="ალექსანდრე დავლიანიძე">Alexander Davlianidze</h3><ul><li data-ka="პადელის ნაკრების ამჟამინდელი წევრი">Current member of the national padel team</li><li data-ka="სერტიფიცირებული მწვრთნელი">Certified coach</li><li data-ka="ჩოგბურთის ნაკრების ყოფილი წევრი">Former member of the national tennis team</li></ul></div></article><article class="coach"><div class="ph im-coach-gl" role="img" aria-label="Giviko Lemonjava"></div><div class="b"><small data-ka="24 წლის">24 years old</small><h3 data-ka="გივიკო ლემონჯავა">Giviko Lemonjava</h3><ul><li data-ka="საქართველოს N4 მოთამაშე პადელში">Georgia's No. 4 padel player</li><li data-ka="სერტიფიცირებული მწვრთნელი">Certified coach</li><li data-ka="საქართველოს ამერიკული ფეხბურთის ნაკრების მოქმედი წევრი">Current member of Georgia's national American football team</li></ul></div></article></div>
   </div>
 </section>
 <!-- III. RECOVER -->
