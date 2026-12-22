@@ -1298,7 +1298,7 @@ async function search(){
     const st=j.transfers===0?T("direct","პირდაპირი"):j.transfers===1?T("1 stop","1 გადაჯდომა"):T(j.transfers+" stops",j.transfers+" გადაჯდომა");
     m.textContent=fmt(j.departure_at)+(j.return_at?" – "+fmt(j.return_at):"")+" · "+st+(j.airline?" · "+j.airline:"");
     body.appendChild(m);
-    if(j.match!=="exact"){const n=document.createElement("p");n.className="fl-sub";n.textContent=T("Nothing recent for your exact dates; this is the cheapest seen in the same month.","შენს ზუსტ თარიღებზე ფასი არ მოიძებნა; ეს იმავე თვეში ნანახი ყველაზე იაფი ფასია.");body.appendChild(n)}
+    if(j.match!=="exact"){const n=document.createElement("p");n.className="fl-sub";n.textContent=T("Nothing recent for your exact dates; this is the cheapest seen around them.","შენს ზუსტ თარიღებზე ფასი არ მოიძებნა; ეს მათ ახლოს ნანახი ყველაზე იაფი ფასია.");body.appendChild(n)}
   }));
 }
 $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.length)pick(items[0]);search()});

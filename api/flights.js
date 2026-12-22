@@ -48,16 +48,16 @@ async function suggest(q) {
   return json({ places }, 86400);
 }
 
-async function cheapest(params, token) {
+async function cheapest(params, token, pick = (list) => list[0]) {
   const u = new URL(API);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") u.searchParams.set(k, v);
   u.searchParams.set("currency", "eur");
   u.searchParams.set("sorting", "price");
-  u.searchParams.set("limit", "1");
+  u.searchParams.set("limit", params.limit || "1");
   const r = await fetch(u, { headers: { "X-Access-Token": token, "Accept-Encoding": "gzip, deflate" } });
   if (!r.ok) throw new Error("upstream " + r.status);
   const j = await r.json();
-  return j && j.success && Array.isArray(j.data) && j.data[0] ? j.data[0] : null;
+  return j && j.success && Array.isArray(j.data) && j.data.length ? pick(j.data) || null : null;
 }
 
 export default async function handler(request) {
@@ -85,8 +85,23 @@ export default async function handler(request) {
     let t = await cheapest({ ...base, departure_at: depart, return_at: ret }, token);
     if (!t) {
       // nothing for the exact dates: cheapest seen in the same month(s)
-      match = "month";
-      t = await cheapest({ ...base, departure_at: depart.slice(0, 7), return_at: ret ? ret.slice(0, 7) : "" }, token);
+      // Nothing for the exact dates: the cheapest fare from the same month(s) that looks like
+      // the same trip (departure within 7 days, similar length), so a 1-day return isn't shown.
+      match = "near";
+      const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+      const want = ret ? days(depart, ret) : 0;
+      const near = (x) => {
+        const d = Math.abs(days(depart, (x.departure_at || "").slice(0, 10)));
+        if (!(d <= 7)) return false;
+        if (!ret) return true;
+        const len = days((x.departure_at || "").slice(0, 10), (x.return_at || "").slice(0, 10));
+        return len >= Math.max(2, want - 3) && len <= want + 3;
+      };
+      t = await cheapest(
+        { ...base, departure_at: depart.slice(0, 7), return_at: ret ? ret.slice(0, 7) : "", limit: "500" },
+        token,
+        (list) => list.find(near)
+      );
     }
     if (!t) return json({ reason: "none", link: search }, 3600);
     const path = String(t.link || "");
