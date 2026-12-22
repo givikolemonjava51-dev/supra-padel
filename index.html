@@ -661,6 +661,14 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
 .bat-list em{font:400 1.5rem var(--serif);font-style:normal;white-space:nowrap}
 .bat-note{margin-top:14px;font-size:.85rem;color:var(--ink-soft)}
 .bat-rooms{cursor:default}
+.req .xn{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.req .xn[hidden]{display:none}
+.req .xn legend{font:500 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sand);margin-bottom:6px;padding:0}
+.req .xn-note{grid-column:1/-1;margin:0;font-size:.9rem;color:rgba(245,240,230,.75)}
+.xn-sum{display:grid;gap:6px;font-size:.95rem}
+.xn-sum div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(245,240,230,.15);padding:6px 0}
+.xn-sum div.t{font-weight:600;color:var(--sand)}
+@media (max-width:600px){.req .xn{grid-template-columns:1fr}}
 </style>
 <style id="imgs">html:not(.js) .im-resort,.im-resort.vis{background-image:url(/img/resort.webp)}
 html:not(.js) .im-resort2,.im-resort2.vis{background-image:url(/img/resort2.webp)}
@@ -1337,7 +1345,7 @@ async function search(){
     const st=j.transfers===0?T("direct","პირდაპირი"):j.transfers===1?T("1 stop","1 გადაჯდომა"):T(j.transfers+" stops",j.transfers+" გადაჯდომა");
     m.textContent=fmt(j.departure_at)+(j.return_at?" – "+fmt(j.return_at):"")+" · "+st+(j.airline?" · "+j.airline:"");
     body.appendChild(m);
-    if(j.match!=="exact"){const n=document.createElement("p");n.className="fl-sub";n.textContent=T("Nothing recent for your exact dates; this is the cheapest seen in the same month.","შენს ზუსტ თარიღებზე ფასი არ მოიძებნა; ეს იმავე თვეში ნანახი ყველაზე იაფი ფასია.");body.appendChild(n)}
+    if(j.match!=="exact"){const n=document.createElement("p");n.className="fl-sub";n.textContent=T("Nothing recent for your exact dates; this is the cheapest seen around them.","შენს ზუსტ თარიღებზე ფასი არ მოიძებნა; ეს მათ ახლოს ნანახი ყველაზე იაფი ფასია.");body.appendChild(n)}
   }));
 }
 $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.length)pick(items[0]);search()});
@@ -1362,11 +1370,17 @@ $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.
         <label for="f-name"><span data-ka="სახელი, გვარი">Full name</span><input id="f-name" class="field" required placeholder="Anna Müller"></label>
         <label for="f-email"><span data-ka="ელ-ფოსტა">Email</span><input id="f-email" class="field" type="email" required placeholder="anna@example.com"></label>
         <label for="f-phone"><span data-ka="ტელეფონი">Phone</span><input id="f-phone" class="field" type="tel" placeholder="+49 …"></label>
-        <label for="f-dates"><span data-ka="თარიღები">Preferred dates</span><input id="f-dates" class="field" placeholder="21–27 February"></label>
+        <label for="f-dates"><span data-ka="ქემფის თარიღები">Camp dates</span><input id="f-dates" class="field" placeholder="21–27 February"></label>
         <label for="f-pkg"><span data-ka="პაკეტი">Camp</span>
           <select id="f-pkg" class="field"><option value="weekend">Five-Day Camp</option><option value="week" selected>Seven-Day Camp</option><option value="block">Ten-Day Performance Camp</option><option value="custom">Private / company group</option></select></label>
         <label for="f-loc"><span data-ka="ლოკაცია და სასტუმრო">Location and hotel</span><select id="f-loc" class="field"><option value="kac">Kachreti · Ambassadori Kachreti</option><option value="amb">Tbilisi · Hotel Ambassadori</option><option value="blt">Tbilisi · Artizan Design Hotel</option></select></label>
         <label for="f-room"><span data-ka="ნომერი">Room</span><select id="f-room" class="field"><option value="own">Own accommodation</option><option value="std2" selected>Deluxe Twin, shared (twin beds)</option><option value="std1">Deluxe Twin, solo</option><option value="dlx2">Premier King, shared</option><option value="dlx1">Premier King, solo</option><option value="fam3">Family Suite, shared by three</option><option value="ta2" data-grp="amb">Premier Twin, shared (twin beds)</option><option value="ta1" data-grp="amb">Premier, solo</option><option value="te2" data-grp="amb">Executive King, shared</option><option value="te1" data-grp="amb">Executive King, solo</option><option value="tt3" data-grp="amb">Executive Triple, shared by three</option><option value="tb2" data-grp="blt">Standard Twin, shared</option><option value="tc2" data-grp="blt">Standard King, shared</option><option value="tb1" data-grp="blt">Standard King, solo</option></select></label>
+        <fieldset class="full xn" id="f-extra"><legend data-ka="დამატებითი ღამეები სასტუმროში">Extra hotel nights</legend>
+          <p class="xn-note" data-ka="ფრენა ქემფის დღეებს არ ემთხვევა? დაამატე იმდენი ღამე, რამდენიც გჭირდება, ქემფამდე ან მის შემდეგ. იმავე სასტუმროში და ნომერში, სასტუმროს საკუთარი ფასით ღამეში, საუზმით. ამ დღეებში ვარჯიში არ შედის.">Flight doesn't match the camp dates? Add as many nights as you need before or after the camp, in the same hotel and room, at the hotel's own nightly price with breakfast. No training on these days.</p>
+          <label for="f-xb"><span data-ka="ღამეები ქემფამდე">Nights before the camp</span><input id="f-xb" class="field" type="number" min="0" max="14" value="0" inputmode="numeric"></label>
+          <label for="f-xa"><span data-ka="ღამეები ქემფის შემდეგ">Nights after the camp</span><input id="f-xa" class="field" type="number" min="0" max="14" value="0" inputmode="numeric"></label>
+        </fieldset>
+        <div class="full xn-sum" id="xn-sum" aria-live="polite"></div>
         <label for="f-size"><span data-ka="ადამიანების რაოდენობა (მაქს. 10)">Players (max 10)</span><input id="f-size" class="field" type="number" min="1" max="10" value="2"></label>
         <label for="f-msg" class="full"><span data-ka="შეტყობინება">Message</span><textarea id="f-msg" class="field" placeholder="Your level, wishes, dietary needs…"></textarea></label>
         <div class="full"><button class="btn solid" type="submit" data-ka="მოთხოვნის გაგზავნა">Send request</button></div>
@@ -1479,6 +1493,17 @@ Please do not upload an updated image here without consultation with the Author.
   document.getElementById("to-book").addEventListener("click",()=>{fPkg.value=pkgSel.value;fRoom.value=st;filterDates(pkgSel.value)});
   rows.forEach(r=>{const a=r.querySelector("[data-pkg]");if(a)a.addEventListener("click",()=>{fRoom.value=st})});
   const form=document.getElementById("req"),ok=document.getElementById("ok");
+  {const xb=document.getElementById("f-xb"),xa=document.getElementById("f-xa"),box=document.getElementById("xn-sum"),fx=document.getElementById("f-extra");
+   const T=(e,k)=>lang==="ka"?k:e,n=el=>Math.max(0,Math.min(14,parseInt(el.value,10)||0));
+   function xsum(){const p=PKGS[fPkg.value],k=fRoom.value,own=k==="own";fx.hidden=own;
+     if(!p){box.innerHTML="";return}
+     const per=STAYS[k]||0,camp=p.price+per*p.nights,x=own?0:n(xb)+n(xa),extra=per*x;
+     let h=`<div><span>${T("Camp, per person","ქემფი, ერთ ადამიანზე")}</span><b>${fmt(camp)}</b></div>`;
+     if(x)h+=`<div><span>${T("Extra nights","დამატებითი ღამეები")}: ${x} × ${fmt(per)}</span><b>${fmt(extra)}</b></div><div class="t"><span>${T("Total per person","სულ, ერთ ადამიანზე")}</span><b>${fmt(camp+extra)}</b></div>`;
+     box.innerHTML=h}
+   [xb,xa,fPkg,fRoom].forEach(el=>{el.addEventListener("input",xsum);el.addEventListener("change",xsum)});
+   document.addEventListener("click",()=>setTimeout(xsum,0));document.addEventListener("sp:loc",()=>setTimeout(xsum,0));xsum();}
+
   form.addEventListener("submit",e=>{
     e.preventDefault();
     const name=document.getElementById("f-name"),email=document.getElementById("f-email");
