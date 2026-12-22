@@ -249,22 +249,39 @@ const TB_QTY={
 };
 /* Batumi (Giviko 2026-12-22): Euphoria Hotel Batumi + Padel Port Batumi. Every GEL cost below is my estimate, marked (შეფასება). */
 const BT_UNITS={
-    padel:{name:"მწვრთნელი, 1 საათი (4 მოთამაშეზე 1 მწვრთნელი; 2 კორტი, მესამე ჯგუფი მერე)",gel:150,per:"coach"},
+    padel:{name:"მწვრთნელი, 1 საათი (ვარჯიში, ამხანაგური მატჩები, ტურნირი; 3 სთ სესიაზე, შეფასება)",gel:150,per:"coach"},
     court:{name:"კორტის ქირა, Padel Port Batumi, 1 სთ ერთ კორტზე (შეფასება)",gel:90,per:"coach"},
-    gym:{name:"დარბაზი სასტუმროში, 1 სესია ტრენერით (შეფასება, კაჭრეთის ფასით)",gel:583.33,per:"group"},
-    cityBus:{name:"მიკროავტობუსი სასტუმრო ⇄ Padel Port, სავარჯიშო დღე (შეფასება)",gel:150,per:"group"},
+    cityBus:{name:"მიკროავტობუსი სასტუმრო ⇄ Padel Port, პადელის დღე (შეფასება)",gel:150,per:"group"},
     airport:{name:"ტრანსფერი ბათუმის აეროპორტი ⇄ სასტუმრო, ჩამოსვლა+წასვლა (შეფასება)",gel:300,per:"group"},
-    supraPP:{name:"სუფრა: საჭმელი+ღვინო (შეფასება)",gel:120,per:"person"},
+    oldBatumi:{name:"ძველი ბათუმის ტური, გიდი (შეფასება)",gel:250,per:"group"},
+    botanicalBus:{name:"მიკროავტობუსი, ბოტანიკური ბაღი + პეტრა (შეფასება)",gel:300,per:"group"},
+    botanical:{name:"ბოტანიკური ბაღი + პეტრა, გიდი (შეფასება)",gel:300,per:"group"},
+    botanicalPP:{name:"ბოტანიკური ბაღი + პეტრა: შესასვლელი (შეფასება)",gel:35,per:"person"},
+    adjaraBus:{name:"მიკროავტობუსი, მთიანი აჭარა (შეფასება)",gel:700,per:"group"},
+    adjara:{name:"მთიანი აჭარა, გიდი (შეფასება)",gel:400,per:"group"},
+    adjaraPP:{name:"მთიანი აჭარა: სადილი (შეფასება)",gel:60,per:"person"},
+    cookingPP:{name:"ქართული სამზარეულოს მასტერკლასი (შეფასება)",gel:120,per:"person"},
+    gonioBus:{name:"მიკროავტობუსი, გონიო + კვარიათი (შეფასება)",gel:300,per:"group"},
+    gonio:{name:"გონიო + კვარიათი, გიდი (შეფასება)",gel:250,per:"group"},
+    gonioPP:{name:"გონიოს ციხე: შესასვლელი (შეფასება)",gel:15,per:"person"},
+    mtiralaBus:{name:"მიკროავტობუსი, მტირალას პარკი (შეფასება)",gel:400,per:"group"},
+    mtirala:{name:"მტირალას პარკი, გიდი (შეფასება)",gel:350,per:"group"},
+    mtiralaPP:{name:"მტირალას პარკი: შესასვლელი (შეფასება)",gel:10,per:"person"},
+    shekBus:{name:"მიკროავტობუსი, შეკვეთილი (შეფასება)",gel:450,per:"group"},
+    shek:{name:"შეკვეთილი, გიდი (შეფასება)",gel:250,per:"group"},
+    shekPP:{name:"შეკვეთილი: შესასვლელი (შეფასება)",gel:30,per:"person"},
+    spaPP:{name:"სპა / ველნესი სასტუმროში (შეფასება)",gel:100,per:"person"},
     welcomePP:{name:"მისასალმებელი ვახშამი (შეფასება)",gel:100,per:"person"},
-    massagePP:{name:"სპორტული მასაჟი (შეფასება)",gel:120,per:"person"},
+    farewellPP:{name:"გამოსამშვიდობებელი / დაჯილდოების ვახშამი (შეფასება)",gel:150,per:"person"},
     privatePP:{name:"ინდივიდუალური გაკვეთილი, 1 სთ",gel:150,per:"person"},
     welcomePack:{name:"მისასალმებელი პაკეტი (ფორმა, ბიდონი)",gel:60,per:"person"},
     photo:{name:"ფოტოგრაფი (შეფასება)",gel:500,per:"group"}
 };
+/* quantities follow Giviko's Batumi itineraries: 5 days = 2 coaching + tournament; 7 days = 3 coaching + tournament; 10 days = 4 coaching + friendly matches + tournament */
 const BT_QTY={
-    weekend:{padel:12,court:12,gym:4,cityBus:4,airport:1,supraPP:2,welcomePP:0,massagePP:0,privatePP:0,welcomePack:1,photo:1},
-    week:{padel:18,court:18,gym:6,cityBus:5,airport:1,supraPP:3,welcomePP:1,massagePP:0,privatePP:0,welcomePack:1,photo:1},
-    block:{padel:24,court:24,gym:8,cityBus:8,airport:1,supraPP:3,welcomePP:1,massagePP:2,privatePP:2,welcomePack:1,photo:1}
+    weekend:{padel:9,court:9,cityBus:3,airport:1,oldBatumi:1,botanicalBus:1,botanical:1,botanicalPP:1,adjaraBus:0,adjara:0,adjaraPP:0,cookingPP:0,gonioBus:0,gonio:0,gonioPP:0,mtiralaBus:0,mtirala:0,mtiralaPP:0,shekBus:0,shek:0,shekPP:0,spaPP:1,welcomePP:1,farewellPP:1,privatePP:0,welcomePack:1,photo:1},
+    week:{padel:12,court:12,cityBus:4,airport:1,oldBatumi:1,botanicalBus:1,botanical:1,botanicalPP:1,adjaraBus:1,adjara:1,adjaraPP:1,cookingPP:1,gonioBus:1,gonio:1,gonioPP:1,mtiralaBus:0,mtirala:0,mtiralaPP:0,shekBus:0,shek:0,shekPP:0,spaPP:1,welcomePP:1,farewellPP:1,privatePP:0,welcomePack:1,photo:1},
+    block:{padel:18,court:18,cityBus:6,airport:1,oldBatumi:1,botanicalBus:1,botanical:1,botanicalPP:1,adjaraBus:1,adjara:1,adjaraPP:1,cookingPP:1,gonioBus:1,gonio:1,gonioPP:1,mtiralaBus:1,mtirala:1,mtiralaPP:1,shekBus:1,shek:1,shekPP:1,spaPP:1,welcomePP:1,farewellPP:1,privatePP:0,welcomePack:1,photo:1}
 };
 DEFAULTS.locs={
   kac:{hotel:DEFAULTS.hotel,units:DEFAULTS.units,qty:DEFAULTS.qty},
@@ -299,7 +316,7 @@ const LOCS={kac:{base:"std2",title:"სასტუმრო: Ambassadori Kachre
   unote:null},
  bat:{base:"bs2",title:"სასტუმრო: Euphoria Hotel Batumi",tag:"· ბათუმი",
   hnote:"საიტის ფასი = Euphoria-ს საკუთარი საიტის ფასი (euphoriahotel.ge, ნომერზე ღამეში, საუზმით; 2027 წლის 10–16 იანვარი, რადგან უფრო გვიანდელ თარიღებზე ფასს ჯერ არ აჩვენებს; $85 / $105 / $140 → €). ჩვენი ხარჯი = ამ ფასს −30% (დაშვება, სასტუმროსთან შეთანხმება ჯერ არ არის). ერთ ადამიანზეც იგივე ფასია.",
-  unote:"ბათუმი: კორტები Padel Port Batumi-ზე, დარბაზი სასტუმროში. „(შეფასება)“-თი მონიშნული ყველა ხარჯი ჩემი შეფასებაა, რეალური ფასის გაგებისას ჩაასწორე. ბათუმის ტურები ჯერ არ არის განსაზღვრული, ამიტომ ცხრილში არ არის. რეგისტრაცია ბათუმზე ჯერ არ გახსნილა."}};
+  unote:"ბათუმი: კორტები Padel Port Batumi-ზე, დარბაზი სასტუმროში. „(შეფასება)“-თი მონიშნული ყველა ხარჯი ჩემი შეფასებაა, რეალური ფასის გაგებისას ჩაასწორე. რაოდენობები გივიკოს ბათუმის პროგრამებს მიჰყვება (5/7/10 დღე): ვარჯიშის, ტურნირის და მატჩების სესია 3 საათად არის აღებული (შეფასება). დარბაზი პროგრამაში არ არის, ამიტომ ხარჯშიც არ არის. რეგისტრაცია ბათუმზე ჯერ არ გახსნილა."}};
 let CUR="kac";
 const B=()=>LOCS[CUR].base, BN=()=>(S.hotel.rooms[B()]||{name:""}).name.replace(/ \(2\)$/,"");
 function bind(){const L=S.locs[CUR];S.hotel=L.hotel;S.units=L.units;S.qty=L.qty}
@@ -392,7 +409,7 @@ function render(){
 
 
 /* plain-language summary: price, where it goes, what's left, per player */
-const GROUPS=[["ქოუჩინგი და პადელი",["padel","court","privatePP"]],["დარბაზი და მასაჟი",["gym","massagePP"]],["ტრანსფერი და ტრანსპორტი",["airport","transport","cityBus","kazbegiBus"]],["ტურები და სპა",["sighnaghi","dayTrip","dayTripPP","alaverdi","alaverdiPP","spaPP","oldTbilisi","bathsPP","kazbegi","kazbegiPP"]],["სუფრა და ვახშმები",["supraPP","welcomePP","wineryPP"]],["ფოტოგრაფი და საჩუქრები",["photo","welcomePack"]]];
+const GROUPS=[["ქოუჩინგი და პადელი",["padel","court","privatePP"]],["დარბაზი და მასაჟი",["gym","massagePP"]],["ტრანსფერი და ტრანსპორტი",["airport","transport","cityBus","kazbegiBus"]],["ტურები და სპა",["oldBatumi","botanicalBus","botanical","botanicalPP","adjaraBus","adjara","adjaraPP","cookingPP","gonioBus","gonio","gonioPP","mtiralaBus","mtirala","mtiralaPP","shekBus","shek","shekPP","sighnaghi","dayTrip","dayTripPP","alaverdi","alaverdiPP","spaPP","oldTbilisi","bathsPP","kazbegi","kazbegiPP"]],["სუფრა და ვახშმები",["supraPP","welcomePP","wineryPP","farewellPP"]],["ფოტოგრაფი და საჩუქრები",["photo","welcomePack"]]];
 function renderSummary(){
   const n=10,box=$("sum");if(!box)return;box.innerHTML="";
   const dv=+S.hotel.discount||0,bn=$("disc-banner");
