@@ -621,6 +621,10 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
 .coach li{position:relative;padding-left:18px;color:rgba(29,34,25,.75);font-size:.95rem}
 .coach li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:1px;background:var(--terra)}
 :lang(ka) .coach small{letter-spacing:.04em}
+.vs-band{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:auto 1fr;gap:12px 32px;align-items:center;background:var(--forest);color:var(--ivory);border-radius:22px;padding:clamp(22px,3vw,34px) clamp(22px,3vw,40px)}
+.vs-band b{font:italic 400 clamp(1.6rem,2.6vw,2.3rem) var(--serif);color:var(--sand)}
+.vs-band p{margin:0;color:rgba(245,240,230,.85);font-size:1.02rem}
+@media (max-width:700px){.vs-band{grid-template-columns:1fr}}
 
 /* SUN · SET logo */
 .logo .sun{width:34px;height:34px;flex:none}
@@ -828,6 +832,7 @@ html:not(.js) .im-coach-nd,.im-coach-nd.vis{background-image:url(/img/coach-nd.w
       <p class="lead" data-ka="ქოუჩინგი ყოველ ვარჯიშზე: ერთი მწვრთნელი ოთხ მოთამაშეზე.">Coaching at every session, with one coach for every four players.</p>
     </div>
     <div class="coach-grid" data-stagger><article class="coach"><div class="ph im-coach-gv" role="img" aria-label="Giorgi Vachnadze"></div><div class="b"><small data-ka="23 წლის">23 years old</small><h3 data-ka="გიორგი ვაჩნაძე">Giorgi Vachnadze</h3><ul><li data-ka="პადელის ნაკრების ამჟამინდელი წევრი">Current member of the national padel team</li><li data-ka="პადელის სერტიფიცირებული მწვრთნელი">Certified padel coach</li><li data-ka="ჩოგბურთის ნაკრების ყოფილი წევრი">Former member of the national tennis team</li></ul></div></article><article class="coach"><div class="ph im-coach-nd" role="img" aria-label="Nikoloz Davlianidze"></div><div class="b"><small data-ka="26 წლის">26 years old</small><h3 data-ka="ნიკოლოზ დავლიანიძე">Nikoloz Davlianidze</h3><ul><li data-ka="პადელის ნაკრების ამჟამინდელი წევრი">Current member of the national padel team</li><li data-ka="სერტიფიცირებული მწვრთნელი">Certified coach</li><li data-ka="ჩოგბურთის ნაკრების ყოფილი წევრი">Former member of the national tennis team</li></ul></div></article><article class="coach"><div class="ph im-coach-ad" role="img" aria-label="Alexander Davlianidze"></div><div class="b"><small data-ka="31 წლის">31 years old</small><h3 data-ka="ალექსანდრე დავლიანიძე">Alexander Davlianidze</h3><ul><li data-ka="პადელის ნაკრების ამჟამინდელი წევრი">Current member of the national padel team</li><li data-ka="სერტიფიცირებული მწვრთნელი">Certified coach</li><li data-ka="ჩოგბურთის ნაკრების ყოფილი წევრი">Former member of the national tennis team</li></ul></div></article><article class="coach"><div class="ph im-coach-gl" role="img" aria-label="Giviko Lemonjava"></div><div class="b"><small data-ka="24 წლის">24 years old</small><h3 data-ka="გივიკო ლემონჯავა">Giviko Lemonjava</h3><ul><li data-ka="საქართველოს N4 მოთამაშე პადელში">Georgia's No. 4 padel player</li><li data-ka="სერტიფიცირებული მწვრთნელი">Certified coach</li><li data-ka="საქართველოს ამერიკული ფეხბურთის ნაკრების მოქმედი წევრი">Current member of Georgia's national American football team</li></ul></div></article></div>
+    <div class="vs-band" data-reveal><b data-ka="ითამაშე მათ წინააღმდეგ">Play against them</b><p data-ka="ქემფის განმავლობაში მოთამაშეები გამართავენ მატჩებს როგორც ჩვენი მწვრთნელების, ისე საქართველოს ეროვნული ნაკრების სხვა წევრების წინააღმდეგ.">During the camp you also play matches against our coaches and against other members of Georgia's national padel team.</p></div>
   </div>
 </section>
 <!-- III. RECOVER -->
