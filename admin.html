@@ -249,16 +249,16 @@ const TB_QTY={
 DEFAULTS.locs={
   kac:{hotel:DEFAULTS.hotel,units:DEFAULTS.units,qty:DEFAULTS.qty},
   amb:{hotel:{breakfastCostGEL:0,discount:0,pubSell:true,rooms:{
-    ta2:{name:"Premier Twin (2)",cost:248.8,usd:175,occ:2},
-    ta1:{name:"Premier, solo",cost:225.5,usd:165,occ:1},
-    te2:{name:"Executive King (2)",cost:269.4,usd:190,occ:2},
-    te1:{name:"Executive King, solo",cost:246.1,usd:175,occ:1},
-    tt3:{name:"Executive Triple (3)",cost:320.1,usd:280,occ:3},
+    ta2:{name:"Premier Twin (2)",cost:209.5,usd:140,occ:2},
+    ta1:{name:"Premier, solo",cost:182.4,usd:130,occ:1},
+    te2:{name:"Executive King (2)",cost:231.2,usd:155,occ:2},
+    te1:{name:"Executive King, solo",cost:204.1,usd:145,occ:1},
+    tt3:{name:"Executive Triple (3)",cost:274.7,usd:220,occ:3},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(TB_UNITS)),qty:JSON.parse(JSON.stringify(TB_QTY))},
   blt:{hotel:{breakfastCostGEL:0,discount:0,pubSell:true,rooms:{
-    tb2:{name:"Standard Twin (2)",cost:111.5,usd:110,occ:2},
-    tc2:{name:"Standard King (2)",cost:111.5,usd:110,occ:2},
-    tb1:{name:"Standard King, solo",cost:111.5,usd:110,occ:1},
+    tb2:{name:"Standard Twin (2)",cost:104.1,usd:110,occ:2},
+    tc2:{name:"Standard King (2)",cost:104.1,usd:110,occ:2},
+    tb1:{name:"Standard King, solo",cost:104.1,usd:110,occ:1},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(TB_UNITS)),qty:JSON.parse(JSON.stringify(TB_QTY))}
 };
 delete DEFAULTS.hotel;delete DEFAULTS.units;delete DEFAULTS.qty;
@@ -266,10 +266,10 @@ const LOCS={kac:{base:"std2",title:"სასტუმრო: Ambassadori Kachre
   hnote:"ნომრის ფასები ევროშია, ღამეში ნომერზე, საუზმით. აღებულია Ambassadori-ს ჯავშნის სისტემიდან (საჯარო ტარიფი, 2027 წლის მაისი/სექტემბერი, უფრო მაღალი), ფასდაკლება ცალკე ველშია, ცხრილის ბოლოს (ახლა 30%, დაშვება). საუზმე ფასშია, ამიტომ საუზმის ცალკე ხარჯი 0-ია. ჯგუფური კონტრაქტის შემდეგ ჩაწერე რეალური.",
   unote:null},
  amb:{base:"ta2",title:"სასტუმრო: Hotel Ambassadori Tbilisi",tag:"· თბილისი",
-  hnote:"საიტის ფასი = სასტუმროს საჯარო ფასი (ჯავშნის სისტემა, 2027 სექტემბერი, €, ღამე ნომერზე, საუზმით), ჩვენი ნაციდის გარეშე. ჩვენი ხარჯი = Ambassadori Tbilisi-ის 2027 წლის ტურ-სააგენტოს კონტრაქტი ($, საუზმით, დღგ-ს ჩათვლით, მაღალი სეზონი 16 მარტი – 15 ოქტომბერი, დაბრუნებადი ტარიფი). სხვაობა ჩვენი მოგებაა. 30% ფასდაკლება მოხსნილია.",
+  hnote:"საიტის ფასი = სასტუმროს საჯარო ფასი (ჯავშნის სისტემა, 21–27 თებერვალი 2027, €, ღამე ნომერზე, საუზმით, flexible ტარიფი; Executive Triple-ის ფასი გამოთვლილია Executive King-იდან, სექტემბრის თანაფარდობით), ჩვენი ნაციდის გარეშე. ჩვენი ხარჯი = Ambassadori Tbilisi-ის 2027 წლის ტურ-სააგენტოს კონტრაქტი ($, საუზმით, დღგ-ს ჩათვლით, დაბალი სეზონი 8 იანვარი – 15 მარტი, რადგან ღიაა მხოლოდ თებერვლის ქემფი; დაბრუნებადი ტარიფი. მაღალ სეზონში: Premier 175/165, Executive King 190/175, Triple 280). სხვაობა ჩვენი მოგებაა. 30% ფასდაკლება მოხსნილია.",
   unote:"თბილისი: კორტები Padelbade Krtsanisi-ზე, დარბაზი სასტუმროში. კორტის ქირა (90 ₾/სთ), ქალაქის ტრანსპორტი და თბილისის ტურები ჩემი შეფასებაა საბაზრო ფასებით, საშუალოზე ოდნავ მაღლა. დარბაზი კაჭრეთის ფასითაა (ტრენერის ხარჯი); თუ სასტუმრო სტუმრებს უფასოდ უშვებს, შეცვალე. რეალური ფასის გაგებისას ჩაასწორე."},
  blt:{base:"tb2",title:"სასტუმრო: Artizan Design Hotel",tag:"· თბილისი",
-  hnote:"საიტის ფასი = Artizan-ის საკუთარი ჯავშნის გვერდის ფასი (Cloudbeds, „Website Exclusive 20% OFF“, 2027 მაისი, $119.39 ღამე ნომერზე → €). ჩვენი ხარჯი = $110 ღამე ნომერზე 2 ადამიანზე, საუზმით (სასტუმროს შეთავაზება). ერთ ადამიანზე ფასი არ მოუციათ, ამიტომ აქაც $110 წერია; დააზუსტე.",
+  hnote:"საიტის ფასი = Artizan-ის საკუთარი ჯავშნის გვერდის ფასი (Cloudbeds, „Website Exclusive 20% OFF“, 21–27 თებერვალი 2027, $111.47 ღამე ნომერზე → €). ჩვენი ხარჯი = $110 ღამე ნომერზე 2 ადამიანზე, საუზმით (სასტუმროს შეთავაზება). ერთ ადამიანზე ფასი არ მოუციათ, ამიტომ აქაც $110 წერია; დააზუსტე.",
   unote:null}};
 let CUR="kac";
 const B=()=>LOCS[CUR].base, BN=()=>(S.hotel.rooms[B()]||{name:""}).name.replace(/ \(2\)$/,"");
@@ -449,9 +449,9 @@ function dirty(){$("save-status").textContent="შეუნახავი ც�
 $("save").addEventListener("click",async()=>{
   S.fx=num($("sc-fx").value,3);
   const payload=JSON.parse(JSON.stringify({usdEur:S.usdEur,fx:S.fx,cardFee:S.cardFee,margin:S.margin,extras:S.extras,sell:S.sell,nights:S.nights,locs:S.locs}));
-  try{localStorage.setItem("sp-admin-loc-11",JSON.stringify(payload))}catch(e){}
+  try{localStorage.setItem("sp-admin-loc-12",JSON.stringify(payload))}catch(e){}
   if(!db){$("save-status").textContent="შენახულია ამ ბრაუზერში (სერვერი მიუწვდომელია)";return}
-  try{await db.doc("admin/settings-loc-11").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
+  try{await db.doc("admin/settings-loc-12").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
   catch(e){$("save-status").textContent="ვერ შეინახა: "+(e&&e.code||"შეცდომა")+". სცადე თავიდან.";$("save-status").className="status neg"}
 });
 $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);bind();$("sc-fx").value=S.fx.toFixed(2);buildTables();render();dirty()});
@@ -461,12 +461,13 @@ function apply(saved){if(saved&&typeof saved==="object"){S=merge(clone(DEFAULTS)
 // initial render from defaults (or this browser's copy), then server copy
 /* settings saved before the 2027 contracts (loc-10): keep everything except the Tbilisi hotels */
 const OLD=x=>{if(x&&x.locs){if(x.locs.amb)delete x.locs.amb.hotel;if(x.locs.blt)delete x.locs.blt.hotel}return x};
-try{const l=localStorage.getItem("sp-admin-loc-11")||null,o=l?null:localStorage.getItem("sp-admin-loc-10");apply(l?JSON.parse(l):o?OLD(JSON.parse(o)):null)}catch(e){apply(null)}
+try{const l=localStorage.getItem("sp-admin-loc-12")||null,o=l?null:(localStorage.getItem("sp-admin-loc-11")||localStorage.getItem("sp-admin-loc-10"));apply(l?JSON.parse(l):o?OLD(JSON.parse(o)):null)}catch(e){apply(null)}
 (async()=>{
   const c=window.claude;db=c&&c.use?await c.use("db"):null;
   if(!db){$("status").textContent="ლოკალური რეჟიმი: ცვლილებები ინახება ამ ბრაუზერში";return}
   const t=setTimeout(()=>{$("status").textContent="სერვერი არ პასუხობს, ნაჩვენებია საწყისი მნიშვნელობები"},10000);
-  try{let snap=await db.doc("admin/settings-loc-11").get(),old=false;clearTimeout(t);
+  try{let snap=await db.doc("admin/settings-loc-12").get(),old=false;clearTimeout(t);
+    if(!snap.exists){snap=await db.doc("admin/settings-loc-11").get();old=true}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-10").get();old=true}
     if(snap.exists){apply(old?OLD(snap.data()):snap.data());$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
     $("status").className="status ok"}
