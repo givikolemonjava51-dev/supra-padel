@@ -652,6 +652,15 @@ dialog.pm::backdrop{background:rgba(20,27,18,.7);backdrop-filter:blur(6px)}
 .date-row .soon{justify-self:end;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line-light);border-radius:999px;padding:10px 18px}
 .date-row small.open{color:var(--forest);font-weight:600}
 @media (max-width:860px){.date-row .soon{justify-self:start}}
+.bases{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.bases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.bases{grid-template-columns:1fr}}
+.bat-list{list-style:none;margin:14px 0 0;padding:0}
+.bat-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-light)}
+.bat-list small{display:block;color:var(--ink-soft);font-size:.82rem}
+.bat-list em{font:400 1.5rem var(--serif);font-style:normal;white-space:nowrap}
+.bat-note{margin-top:14px;font-size:.85rem;color:var(--ink-soft)}
+.bat-rooms{cursor:default}
 </style>
 <style id="imgs">html:not(.js) .im-resort,.im-resort.vis{background-image:url(/img/resort.webp)}
 html:not(.js) .im-resort2,.im-resort2.vis{background-image:url(/img/resort2.webp)}
@@ -697,7 +706,9 @@ html:not(.js) .im-t-kaz,.im-t-kaz.vis{background-image:url(/img/t-kaz.webp)}
 html:not(.js) .im-coach-gv,.im-coach-gv.vis{background-image:url(/img/coach-gv.webp)}
 html:not(.js) .im-coach-gl,.im-coach-gl.vis{background-image:url(/img/coach-gl.webp)}
 html:not(.js) .im-coach-ad,.im-coach-ad.vis{background-image:url(/img/coach-ad.webp)}
-html:not(.js) .im-coach-nd,.im-coach-nd.vis{background-image:url(/img/coach-nd.webp)}</style>
+html:not(.js) .im-coach-nd,.im-coach-nd.vis{background-image:url(/img/coach-nd.webp)}
+html:not(.js) .im-ppb,.im-ppb.vis{background-image:url(/img/ppb.webp)}
+html:not(.js) .im-eup,.im-eup.vis{background-image:url(/img/eup.webp)}</style>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="lw"><p class="mark">SUN · SET</p><div class="bar"><i id="ldbar"></i></div></div></div>
@@ -770,10 +781,10 @@ html:not(.js) .im-coach-nd,.im-coach-nd.vis{background-image:url(/img/coach-nd.w
   <div class="wrap">
     <div class="camps-head">
       <div>
-        <p class="eyebrow" data-ka="ორი ლოკაცია">Two locations</p>
+        <p class="eyebrow" data-ka="სამი ლოკაცია">Three locations</p>
         <h2 data-reveal style="margin-top:18px" data-ka="აირჩიე, სად ითამაშებ">Choose where you play</h2>
       </div>
-      <p class="lead" data-ka="ერთი პროგრამა, ორი ბაზა: გოლფ-კურორტი კახეთში ან ხუთვარსკვლავიანი სასტუმრო თბილისში. ქოუჩინგი, დარბაზი, სუფრა და ტრანსფერები ორივეგან შედის.">One program, two bases: a golf resort in Kakheti or a five-star hotel in Tbilisi. Coaching, gym, supra dinners and transfers are included in both.</p>
+      <p class="lead" data-ka="ერთი პროგრამა, სამი ბაზა: გოლფ-კურორტი კახეთში, სასტუმრო თბილისში ან ზღვისპირა ბათუმი. ქოუჩინგი, დარბაზი, სუფრა და ტრანსფერები ყველგან შედის.">One program, three bases: a golf resort in Kakheti, a hotel in Tbilisi or the seaside in Batumi. Coaching, gym, supra dinners and transfers are included everywhere.</p>
     </div>
     <div class="bases" data-stagger>
       <article class="base">
@@ -794,6 +805,16 @@ html:not(.js) .im-coach-nd,.im-coach-nd.vis{background-image:url(/img/coach-nd.w
           <dl><dt data-ka="კორტები">Courts</dt><dd>Padelbade Krtsanisi</dd><dt data-ka="სასტუმრო">Hotel</dt><dd data-ka="Hotel Ambassadori Tbilisi ან Artizan Design Hotel">Hotel Ambassadori Tbilisi or Artizan Design Hotel</dd><dt data-ka="დარბაზი">Gym</dt><dd data-ka="სასტუმროს დარბაზი">The hotel gym</dd><dt data-ka="ტურები">Tours</dt><dd data-ka="ძველი თბილისი, მცხეთა, ყაზბეგი">Old Tbilisi, Mtskheta, Kazbegi</dd></dl>
           <p class="base-from"><span data-ka="7-დღიანი ქემფი, დან">7-day camp from</span> <b data-from-base="amb">€0</b></p>
           <div class="base-cta"><a class="btn solid" href="#camps" data-loc-btn="tbs" data-ka="თბილისის ქემფები">Tbilisi camps</a><a class="link" href="#tbilisi"><span data-ka="თბილისის შესახებ">About Tbilisi</span> <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="base">
+        <div class="ph im-ppb" role="img" aria-label="Padel Port Batumi"><span class="base-tag" data-ka="შავი ზღვის სანაპირო">Black Sea coast</span></div>
+        <div class="b">
+          <h3 data-ka="ბათუმი">Batumi</h3>
+          <p data-ka="სასტუმრო ზღვის ხედით და ვარჯიში Padel Port Batumi-ზე, ანბანის კოშკთან.">A hotel with sea views and coaching at Padel Port Batumi, by the Alphabet Tower.</p>
+          <dl><dt data-ka="კორტები">Courts</dt><dd>Padel Port Batumi</dd><dt data-ka="სასტუმრო">Hotel</dt><dd>Euphoria Hotel Batumi</dd><dt data-ka="დარბაზი">Gym</dt><dd data-ka="სასტუმროს Spa &amp; Fitness">The hotel spa &amp; fitness</dd></dl>
+          <p class="base-from"><b data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</b></p>
+          <div class="base-cta"><a class="link" href="#batumi"><span data-ka="ბათუმის შესახებ">About Batumi</span> <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
     </div>
@@ -925,6 +946,24 @@ html:not(.js) .im-coach-nd,.im-coach-nd.vis{background-image:url(/img/coach-nd.w
     <p style="margin-top:clamp(28px,4vw,48px)"><a class="btn solid" href="#camps" data-loc-btn="tbs" data-ka="თბილისის ფასები">See Tbilisi prices</a></p>
   </div>
 </section>
+<!-- BATUMI -->
+<section class="sheet sand grain" id="batumi">
+  <div class="wrap">
+    <div class="camps-head">
+      <div>
+        <p class="eyebrow" data-ka="ბათუმი · რეგისტრაცია ჯერ არ გახსნილა">Batumi · registration not open yet</p>
+        <h2 data-reveal style="margin-top:18px" data-ka="პადელი ზღვასთან">Padel by the sea</h2>
+      </div>
+      <p class="lead" data-ka="ვარჯიში Padel Port Batumi-ზე, ცხოვრება Euphoria Hotel Batumi-ში, ზღვისა და მთის ხედით. ბათუმის ქემფებზე რეგისტრაცია მოგვიანებით გაიხსნება.">Train at Padel Port Batumi and stay at Euphoria Hotel Batumi, with views of the sea and the mountains. Registration for the Batumi camps opens later.</p>
+    </div>
+    <div class="tb-grid" data-stagger>
+      <article class="tb-card" data-gal="ppb"><div class="ph im-ppb" role="img" aria-label="Padel Port Batumi"></div><div class="b"><small data-ka="კორტები">The courts</small><h3>Padel Port Batumi</h3><p data-ka="ღია პადელის კორტები ბათუმში, ანბანის კოშკთან და ზღვისპირა ბულვართან ახლოს.">Outdoor padel courts in Batumi, close to the Alphabet Tower and the seafront boulevard.</p></div></article>
+      <article class="tb-card" data-gal="eup"><div class="ph im-eup" role="img" aria-label="Euphoria Hotel Batumi"></div><div class="b"><small data-ka="სასტუმრო · დარბაზი">Hotel · gym</small><h3>Euphoria Hotel Batumi</h3><p data-ka="სასტუმრო ბათუმში, ნომრებიდან ზღვის ან მთების ხედით. ღია და დახურული აუზები, Victoria Spa &amp; Fitness.">A hotel in Batumi with sea or mountain views from the rooms. Outdoor and indoor pools and the Victoria Spa &amp; Fitness centre.</p></div></article>
+      <article class="tb-card bat-rooms"><div class="b"><small data-ka="ნომრები · ფასი ღამეში">Rooms · price per night</small><h3 data-ka="ნომრები">Rooms</h3><ul class="bat-list"><li><span><b data-ka="სტანდარტული ნომერი">Standard Room</b> <small>36 m² · <span data-ka="1–2 სტუმარი">1–2 guests</span></small></span><em>€79</em></li><li><span><b data-ka="სუპერიორ ნომერი">Superior Room</b> <small>45 m² · <span data-ka="1–2 სტუმარი">1–2 guests</span></small></span><em>€98</em></li><li><span><b data-ka="სუპერიორ სამადგილიანი">Superior Triple Room</b> <small>50 m² · <span data-ka="3 სტუმარი">3 guests</span></small></span><em>€131</em></li><li><span><b data-ka="ექზექიუთივ ნომერი">Executive Room</b> <small>88 m² · <span data-ka="1–2 სტუმარი">1–2 guests</span></small></span><em>€135</em></li></ul><p class="bat-note" data-ka="ფასი ნომერზე, ღამეში, საუზმით, როგორც სასტუმროს საიტზე წერია (2027 წლის იანვარი, უახლესი თარიღები, რაზეც ფასს აჩვენებს). ბათუმის ქემფის ფასს მოგვიანებით დავდებთ.">Per room per night with breakfast, as listed on the hotel's own website (January 2027, the latest dates it shows). Batumi camp prices will follow.</p></div></article>
+    </div>
+  </div>
+</section>
+
 
 <!-- V. CONNECT -->
 <section class="sheet ivory grain" id="connect" style="margin-top:0;border-radius:0">
@@ -1298,7 +1337,7 @@ async function search(){
     const st=j.transfers===0?T("direct","პირდაპირი"):j.transfers===1?T("1 stop","1 გადაჯდომა"):T(j.transfers+" stops",j.transfers+" გადაჯდომა");
     m.textContent=fmt(j.departure_at)+(j.return_at?" – "+fmt(j.return_at):"")+" · "+st+(j.airline?" · "+j.airline:"");
     body.appendChild(m);
-    if(j.match!=="exact"){const n=document.createElement("p");n.className="fl-sub";n.textContent=T("Nothing recent for your exact dates; this is the cheapest seen around them.","შენს ზუსტ თარიღებზე ფასი არ მოიძებნა; ეს მათ ახლოს ნანახი ყველაზე იაფი ფასია.");body.appendChild(n)}
+    if(j.match!=="exact"){const n=document.createElement("p");n.className="fl-sub";n.textContent=T("Nothing recent for your exact dates; this is the cheapest seen in the same month.","შენს ზუსტ თარიღებზე ფასი არ მოიძებნა; ეს იმავე თვეში ნანახი ყველაზე იაფი ფასია.");body.appendChild(n)}
   }));
 }
 $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.length)pick(items[0]);search()});
@@ -1315,7 +1354,7 @@ $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.
       <div class="contact">
         <div><b data-ka="ელ-ფოსტა">Email</b><span>hello@suprapadel.ge</span></div>
         <div><b>WhatsApp</b><span>+995 5XX XXX XXX</span></div>
-        <div><b data-ka="სეზონი">Season</b><span data-ka="მარტი – ნოემბერი">March – November</span></div>
+        <div><b data-ka="სეზონი">Season</b><span data-ka="თებერვალი – ნოემბერი">February – November</span></div>
       </div>
     </div>
     <div>
@@ -1535,7 +1574,7 @@ Please do not upload an updated image here without consultation with the Author.
   try{if(localStorage.getItem("sp-lang")==="ka")setLang("ka")}catch(e){}
 })();
 </script>
-<script>window.ROOMGAL={"std": ["/img/r-std12.webp", "/img/r-std13.webp", "/img/r-std14.webp", "/img/r-std15.webp", "/img/r-std20.webp", "/img/r-std01.webp", "/img/r-std10.webp", "/img/r-std00.webp", "/img/r-std09.webp"], "dlx": ["/img/r-dlx00.webp", "/img/r-dlx01.webp", "/img/r-dlx02.webp", "/img/r-dlx03.webp", "/img/r-dlx04.webp", "/img/r-dlx05.webp", "/img/r-dlx06.webp", "/img/r-dlx08.webp", "/img/r-dlx09.webp"], "fam": ["/img/r-fam00.webp", "/img/r-fam01.webp", "/img/r-fam02.webp", "/img/r-fam03.webp", "/img/r-fam04.webp", "/img/r-fam05.webp", "/img/r-fam06.webp", "/img/r-fam07.webp"], "ta": ["/img/r-pt00.webp", "/img/r-pt01.webp", "/img/r-pt02.webp", "/img/r-pt03.webp", "/img/r-pt04.webp", "/img/r-pt07.webp", "/img/r-pt08.webp"], "te": ["/img/r-ek00.webp", "/img/r-ek01.webp", "/img/r-ek02.webp", "/img/r-ek03.webp", "/img/r-ek05.webp"], "tt": ["/img/r-et01.webp", "/img/r-et02.webp", "/img/r-et00.webp", "/img/r-et03.webp", "/img/r-et04.webp"], "ast": ["/img/r-art-st0.webp", "/img/r-art-st1.webp", "/img/r-art-h00.webp", "/img/r-art-h08.webp", "/img/r-art-h02.webp", "/img/r-art-h01.webp"], "ask": ["/img/r-art-sk0.webp", "/img/r-art-sk1.webp", "/img/r-art-sk2.webp", "/img/r-art-sk3.webp", "/img/r-art-h10.webp", "/img/r-art-h08.webp", "/img/r-art-h02.webp"], "t-sig": ["/img/r-lm-dc1de7a9.webp", "/img/r-lm-t-sig-own1.webp", "/img/r-lm-t-sig-own2.webp", "/img/r-lm-t-sig-own3.webp", "/img/r-lm-t-sig-own4.webp", "/img/r-lm-t-sig-own5.webp", "/img/r-lm-t-sig-own6.webp", "/img/r-lm-345d16bf.webp", "/img/r-lm-49ba3aee.webp"], "t-ala": ["/img/r-lm-09696450.webp", "/img/r-lm-05b3e61d.webp", "/img/r-lm-d55b7955.webp", "/img/r-lm-fed45668.webp"], "t-old": ["/img/r-lm-c271f364.webp", "/img/r-lm-2bfeadf6.webp", "/img/r-lm-6ea954d0.webp"], "t-aba": ["/img/r-lm-66f8511b.webp", "/img/r-lm-0e16d49d.webp"], "t-mts": ["/img/r-lm-11a48f60.webp", "/img/r-lm-818aa845.webp"], "t-kaz": ["/img/r-lm-dc3246a9.webp", "/img/r-lm-703870ed.webp", "/img/r-lm-d8aba92b.webp"], "t-tsi": ["/img/r-lm-a31f11dc.webp", "/img/r-lm-t-tsi-own1.webp", "/img/r-lm-t-tsi-own2.webp", "/img/r-lm-t-tsi-own3.webp", "/img/r-lm-t-tsi-own4.webp", "/img/r-lm-t-tsi-own5.webp", "/img/r-lm-t-tsi-own6.webp"], "krts": ["/img/r-krts-court.webp", "/img/r-krts-image00019.webp", "/img/r-krts-image00003.webp", "/img/r-krts-image00018.webp", "/img/r-krts-image00006.webp", "/img/r-krts-image00008.webp", "/img/r-krts-image00012.webp"]}</script>
+<script>window.ROOMGAL={"std": ["/img/r-std12.webp", "/img/r-std13.webp", "/img/r-std14.webp", "/img/r-std15.webp", "/img/r-std20.webp", "/img/r-std01.webp", "/img/r-std10.webp", "/img/r-std00.webp", "/img/r-std09.webp"], "dlx": ["/img/r-dlx00.webp", "/img/r-dlx01.webp", "/img/r-dlx02.webp", "/img/r-dlx03.webp", "/img/r-dlx04.webp", "/img/r-dlx05.webp", "/img/r-dlx06.webp", "/img/r-dlx08.webp", "/img/r-dlx09.webp"], "fam": ["/img/r-fam00.webp", "/img/r-fam01.webp", "/img/r-fam02.webp", "/img/r-fam03.webp", "/img/r-fam04.webp", "/img/r-fam05.webp", "/img/r-fam06.webp", "/img/r-fam07.webp"], "ta": ["/img/r-pt00.webp", "/img/r-pt01.webp", "/img/r-pt02.webp", "/img/r-pt03.webp", "/img/r-pt04.webp", "/img/r-pt07.webp", "/img/r-pt08.webp"], "te": ["/img/r-ek00.webp", "/img/r-ek01.webp", "/img/r-ek02.webp", "/img/r-ek03.webp", "/img/r-ek05.webp"], "tt": ["/img/r-et01.webp", "/img/r-et02.webp", "/img/r-et00.webp", "/img/r-et03.webp", "/img/r-et04.webp"], "ast": ["/img/r-art-st0.webp", "/img/r-art-st1.webp", "/img/r-art-h00.webp", "/img/r-art-h08.webp", "/img/r-art-h02.webp", "/img/r-art-h01.webp"], "ask": ["/img/r-art-sk0.webp", "/img/r-art-sk1.webp", "/img/r-art-sk2.webp", "/img/r-art-sk3.webp", "/img/r-art-h10.webp", "/img/r-art-h08.webp", "/img/r-art-h02.webp"], "t-sig": ["/img/r-lm-dc1de7a9.webp", "/img/r-lm-t-sig-own1.webp", "/img/r-lm-t-sig-own2.webp", "/img/r-lm-t-sig-own3.webp", "/img/r-lm-t-sig-own4.webp", "/img/r-lm-t-sig-own5.webp", "/img/r-lm-t-sig-own6.webp", "/img/r-lm-345d16bf.webp", "/img/r-lm-49ba3aee.webp"], "t-ala": ["/img/r-lm-09696450.webp", "/img/r-lm-05b3e61d.webp", "/img/r-lm-d55b7955.webp", "/img/r-lm-fed45668.webp"], "t-old": ["/img/r-lm-c271f364.webp", "/img/r-lm-2bfeadf6.webp", "/img/r-lm-6ea954d0.webp"], "t-aba": ["/img/r-lm-66f8511b.webp", "/img/r-lm-0e16d49d.webp"], "t-mts": ["/img/r-lm-11a48f60.webp", "/img/r-lm-818aa845.webp"], "t-kaz": ["/img/r-lm-dc3246a9.webp", "/img/r-lm-703870ed.webp", "/img/r-lm-d8aba92b.webp"], "t-tsi": ["/img/r-lm-a31f11dc.webp", "/img/r-lm-t-tsi-own1.webp", "/img/r-lm-t-tsi-own2.webp", "/img/r-lm-t-tsi-own3.webp", "/img/r-lm-t-tsi-own4.webp", "/img/r-lm-t-tsi-own5.webp", "/img/r-lm-t-tsi-own6.webp"], "krts": ["/img/r-krts-court.webp", "/img/r-krts-image00019.webp", "/img/r-krts-image00003.webp", "/img/r-krts-image00018.webp", "/img/r-krts-image00006.webp", "/img/r-krts-image00008.webp", "/img/r-krts-image00012.webp"], "ppb": ["/img/r-ppb-32405d77.webp", "/img/r-ppb-58309342.webp", "/img/r-ppb-abb152ee.webp", "/img/r-ppb-f2066581.webp"], "eup": ["/img/r-eup-slider.webp", "/img/r-eup-page_688b2d08a6a2d.webp", "/img/r-eup-page_688b2d7a2cb6e.webp", "/img/r-eup-page_688b2bc3119d5.webp", "/img/r-eup-page_6626d085b0631.webp", "/img/r-eup-r5-room_6626c9d0188de.webp", "/img/r-eup-r6-room_6626caba52ded.webp", "/img/r-eup-r7-room_6626cb4476b15.webp", "/img/r-eup-r6-room_6626caba78217.webp"]}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>

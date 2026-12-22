@@ -92,6 +92,7 @@ tr.total td{font-weight:600;border-top:1px solid var(--gold)}
     <button type="button" data-loc="kac" aria-pressed="true">კაჭრეთი<small>Ambassadori Kachreti</small></button>
     <button type="button" data-loc="amb" aria-pressed="false">თბილისი<small>Hotel Ambassadori Tbilisi</small></button>
     <button type="button" data-loc="blt" aria-pressed="false">თბილისი<small>Artizan Design Hotel</small></button>
+    <button type="button" data-loc="bat" aria-pressed="false">ბათუმი<small>Euphoria Hotel Batumi</small></button>
   </nav>
 
 
@@ -246,6 +247,25 @@ const TB_QTY={
     week:{padel:18,court:18,gym:6,cityBus:5,airport:1,oldTbilisi:1,bathsPP:1,transport:1,dayTrip:1,dayTripPP:1,kazbegiBus:0,kazbegi:0,kazbegiPP:0,supraPP:3,welcomePP:1,wineryPP:1,massagePP:0,privatePP:0,welcomePack:1,photo:1},
     block:{padel:24,court:24,gym:8,cityBus:8,airport:1,oldTbilisi:1,bathsPP:1,transport:1,dayTrip:1,dayTripPP:1,kazbegiBus:1,kazbegi:1,kazbegiPP:1,supraPP:3,welcomePP:1,wineryPP:1,massagePP:2,privatePP:2,welcomePack:1,photo:1}
 };
+/* Batumi (Giviko 2026-12-22): Euphoria Hotel Batumi + Padel Port Batumi. Every GEL cost below is my estimate, marked (შეფასება). */
+const BT_UNITS={
+    padel:{name:"მწვრთნელი, 1 საათი (4 მოთამაშეზე 1 მწვრთნელი; 2 კორტი, მესამე ჯგუფი მერე)",gel:150,per:"coach"},
+    court:{name:"კორტის ქირა, Padel Port Batumi, 1 სთ ერთ კორტზე (შეფასება)",gel:90,per:"coach"},
+    gym:{name:"დარბაზი სასტუმროში, 1 სესია ტრენერით (შეფასება, კაჭრეთის ფასით)",gel:583.33,per:"group"},
+    cityBus:{name:"მიკროავტობუსი სასტუმრო ⇄ Padel Port, სავარჯიშო დღე (შეფასება)",gel:150,per:"group"},
+    airport:{name:"ტრანსფერი ბათუმის აეროპორტი ⇄ სასტუმრო, ჩამოსვლა+წასვლა (შეფასება)",gel:300,per:"group"},
+    supraPP:{name:"სუფრა: საჭმელი+ღვინო (შეფასება)",gel:120,per:"person"},
+    welcomePP:{name:"მისასალმებელი ვახშამი (შეფასება)",gel:100,per:"person"},
+    massagePP:{name:"სპორტული მასაჟი (შეფასება)",gel:120,per:"person"},
+    privatePP:{name:"ინდივიდუალური გაკვეთილი, 1 სთ",gel:150,per:"person"},
+    welcomePack:{name:"მისასალმებელი პაკეტი (ფორმა, ბიდონი)",gel:60,per:"person"},
+    photo:{name:"ფოტოგრაფი (შეფასება)",gel:500,per:"group"}
+};
+const BT_QTY={
+    weekend:{padel:12,court:12,gym:4,cityBus:4,airport:1,supraPP:2,welcomePP:0,massagePP:0,privatePP:0,welcomePack:1,photo:1},
+    week:{padel:18,court:18,gym:6,cityBus:5,airport:1,supraPP:3,welcomePP:1,massagePP:0,privatePP:0,welcomePack:1,photo:1},
+    block:{padel:24,court:24,gym:8,cityBus:8,airport:1,supraPP:3,welcomePP:1,massagePP:2,privatePP:2,welcomePack:1,photo:1}
+};
 DEFAULTS.locs={
   kac:{hotel:DEFAULTS.hotel,units:DEFAULTS.units,qty:DEFAULTS.qty},
   amb:{hotel:{breakfastCostGEL:0,discount:0,pubSell:true,rooms:{
@@ -259,7 +279,13 @@ DEFAULTS.locs={
     tb2:{name:"Standard Twin (2)",cost:104.1,usd:110,occ:2},
     tc2:{name:"Standard King (2)",cost:104.1,usd:110,occ:2},
     tb1:{name:"Standard King, solo",cost:104.1,usd:110,occ:1},
-    own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(TB_UNITS)),qty:JSON.parse(JSON.stringify(TB_QTY))}
+    own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(TB_UNITS)),qty:JSON.parse(JSON.stringify(TB_QTY))},
+  bat:{hotel:{breakfastCostGEL:0,discount:30,pubSell:true,rooms:{
+    bs2:{name:"Standard Room (2)",cost:79.4,occ:2},
+    bs1:{name:"Standard Room, solo",cost:79.4,occ:1},
+    bp2:{name:"Superior Room (2)",cost:98.1,occ:2},
+    bt3:{name:"Superior Triple Room (3)",cost:130.8,occ:3},
+    own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(BT_UNITS)),qty:JSON.parse(JSON.stringify(BT_QTY))}
 };
 delete DEFAULTS.hotel;delete DEFAULTS.units;delete DEFAULTS.qty;
 const LOCS={kac:{base:"std2",title:"სასტუმრო: Ambassadori Kachreti Golf Resort",tag:"· კაჭრეთი",
@@ -270,7 +296,10 @@ const LOCS={kac:{base:"std2",title:"სასტუმრო: Ambassadori Kachre
   unote:"თბილისი: კორტები Padelbade Krtsanisi-ზე, დარბაზი სასტუმროში. კორტის ქირა (90 ₾/სთ), ქალაქის ტრანსპორტი და თბილისის ტურები ჩემი შეფასებაა საბაზრო ფასებით, საშუალოზე ოდნავ მაღლა. დარბაზი კაჭრეთის ფასითაა (ტრენერის ხარჯი); თუ სასტუმრო სტუმრებს უფასოდ უშვებს, შეცვალე. რეალური ფასის გაგებისას ჩაასწორე."},
  blt:{base:"tb2",title:"სასტუმრო: Artizan Design Hotel",tag:"· თბილისი",
   hnote:"საიტის ფასი = Artizan-ის საკუთარი ჯავშნის გვერდის ფასი (Cloudbeds, „Website Exclusive 20% OFF“, 21–27 თებერვალი 2027, $111.47 ღამე ნომერზე → €). ჩვენი ხარჯი = $110 ღამე ნომერზე 2 ადამიანზე, საუზმით (სასტუმროს შეთავაზება). ერთ ადამიანზე ფასი არ მოუციათ, ამიტომ აქაც $110 წერია; დააზუსტე.",
-  unote:null}};
+  unote:null},
+ bat:{base:"bs2",title:"სასტუმრო: Euphoria Hotel Batumi",tag:"· ბათუმი",
+  hnote:"საიტის ფასი = Euphoria-ს საკუთარი საიტის ფასი (euphoriahotel.ge, ნომერზე ღამეში, საუზმით; 2027 წლის 10–16 იანვარი, რადგან უფრო გვიანდელ თარიღებზე ფასს ჯერ არ აჩვენებს; $85 / $105 / $140 → €). ჩვენი ხარჯი = ამ ფასს −30% (დაშვება, სასტუმროსთან შეთანხმება ჯერ არ არის). ერთ ადამიანზეც იგივე ფასია.",
+  unote:"ბათუმი: კორტები Padel Port Batumi-ზე, დარბაზი სასტუმროში. „(შეფასება)“-თი მონიშნული ყველა ხარჯი ჩემი შეფასებაა, რეალური ფასის გაგებისას ჩაასწორე. ბათუმის ტურები ჯერ არ არის განსაზღვრული, ამიტომ ცხრილში არ არის. რეგისტრაცია ბათუმზე ჯერ არ გახსნილა."}};
 let CUR="kac";
 const B=()=>LOCS[CUR].base, BN=()=>(S.hotel.rooms[B()]||{name:""}).name.replace(/ \(2\)$/,"");
 function bind(){const L=S.locs[CUR];S.hotel=L.hotel;S.units=L.units;S.qty=L.qty}
