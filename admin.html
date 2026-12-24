@@ -297,11 +297,11 @@ DEFAULTS.locs={
     tc2:{name:"Standard King (2)",cost:104.1,usd:110,occ:2},
     tb1:{name:"Standard King, solo",cost:104.1,usd:110,occ:1},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(TB_UNITS)),qty:JSON.parse(JSON.stringify(TB_QTY))},
-  bat:{hotel:{breakfastCostGEL:0,discount:30,pubSell:true,rooms:{
-    bs2:{name:"Standard Room (2)",cost:79.4,occ:2},
-    bs1:{name:"Standard Room, solo",cost:79.4,occ:1},
-    bp2:{name:"Superior Room (2)",cost:98.1,occ:2},
-    bt3:{name:"Superior Triple Room (3)",cost:130.8,occ:3},
+  bat:{hotel:{breakfastCostGEL:0,discount:0,pubSell:true,rooms:{
+    bs2:{name:"Standard Room (2)",cost:186.8,usd:140,occ:2},
+    bs1:{name:"Standard Room, solo (შეფასება)",cost:186.8,usd:140,occ:1},
+    bp2:{name:"Superior Room (2) (შეფასება)",cost:230.8,usd:173,occ:2},
+    bt3:{name:"Superior Triple Room (3) (შეფასება)",cost:307.7,usd:230.6,occ:3},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(BT_UNITS)),qty:JSON.parse(JSON.stringify(BT_QTY))}
 };
 delete DEFAULTS.hotel;delete DEFAULTS.units;delete DEFAULTS.qty;
@@ -315,7 +315,7 @@ const LOCS={kac:{base:"std2",title:"სასტუმრო: Ambassadori Kachre
   hnote:"საიტის ფასი = Artizan-ის საკუთარი ჯავშნის გვერდის ფასი (Cloudbeds, „Website Exclusive 20% OFF“, 21–27 თებერვალი 2027, $111.47 ღამე ნომერზე → €). ჩვენი ხარჯი = $110 ღამე ნომერზე 2 ადამიანზე, საუზმით (სასტუმროს შეთავაზება). ერთ ადამიანზე ფასი არ მოუციათ, ამიტომ აქაც $110 წერია; დააზუსტე.",
   unote:null},
  bat:{base:"bs2",title:"სასტუმრო: Euphoria Hotel Batumi",tag:"· ბათუმი",
-  hnote:"საიტის ფასი = Euphoria-ს საკუთარი საიტის ფასი (euphoriahotel.ge, ნომერზე ღამეში, საუზმით; 2027 წლის 10–16 იანვარი, რადგან უფრო გვიანდელ თარიღებზე ფასს ჯერ არ აჩვენებს; $85 / $105 / $140 → €). ჩვენი ხარჯი = ამ ფასს −30% (დაშვება, სასტუმროსთან შეთანხმება ჯერ არ არის). ერთ ადამიანზეც იგივე ფასია.",
+  hnote:"საიტის ფასი: $100 ერთ ადამიანზე ღამეში (Standard ორზე = $200 ნომერზე → €186.8); გამოთვლილია ჩვენი ხარჯიდან ძველი წესით (ხარჯი = საიტის ფასი −30%). დანარჩენი ნომრები (Standard ერთზე, Superior, Triple) იანვრის საიტის ფასიდან იმავე პროპორციით (×200/85) — შეფასებაა. ჩვენი ხარჯი (გივიკო): $70 ერთ ადამიანზე ღამეში, საუზმით = $140 Standard ნომერზე ორზე. Standard ერთზე $140 (შეფასება, მთელი ნომერი); Superior და Triple იმავე პროპორციით (შეფასება). ",
   unote:"ბათუმი: კორტები Padel Port Batumi-ზე, დარბაზი სასტუმროში. „(შეფასება)“-თი მონიშნული ყველა ხარჯი ჩემი შეფასებაა, რეალური ფასის გაგებისას ჩაასწორე. რაოდენობები გივიკოს ბათუმის პროგრამებს მიჰყვება (5/7/10 დღე): ვარჯიშის, ტურნირის და მატჩების სესია 3 საათად არის აღებული (შეფასება). დარბაზი პროგრამაში არ არის, ამიტომ ხარჯშიც არ არის. რეგისტრაცია ბათუმზე ჯერ არ გახსნილა."}};
 let CUR="kac";
 const B=()=>LOCS[CUR].base, BN=()=>(S.hotel.rooms[B()]||{name:""}).name.replace(/ \(2\)$/,"");
@@ -495,9 +495,9 @@ function dirty(){$("save-status").textContent="შეუნახავი ც�
 $("save").addEventListener("click",async()=>{
   S.fx=num($("sc-fx").value,3);
   const payload=JSON.parse(JSON.stringify({usdEur:S.usdEur,fx:S.fx,cardFee:S.cardFee,margin:S.margin,extras:S.extras,sell:S.sell,nights:S.nights,locs:S.locs}));
-  try{localStorage.setItem("sp-admin-loc-12",JSON.stringify(payload))}catch(e){}
+  try{localStorage.setItem("sp-admin-loc-13",JSON.stringify(payload))}catch(e){}
   if(!db){$("save-status").textContent="შენახულია ამ ბრაუზერში (სერვერი მიუწვდომელია)";return}
-  try{await db.doc("admin/settings-loc-12").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
+  try{await db.doc("admin/settings-loc-13").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
   catch(e){$("save-status").textContent="ვერ შეინახა: "+(e&&e.code||"შეცდომა")+". სცადე თავიდან.";$("save-status").className="status neg"}
 });
 $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);bind();$("sc-fx").value=S.fx.toFixed(2);buildTables();render();dirty()});
@@ -507,15 +507,17 @@ function apply(saved){if(saved&&typeof saved==="object"){S=merge(clone(DEFAULTS)
 // initial render from defaults (or this browser's copy), then server copy
 /* settings saved before the 2027 contracts (loc-10): keep everything except the Tbilisi hotels */
 const OLD=x=>{if(x&&x.locs){if(x.locs.amb)delete x.locs.amb.hotel;if(x.locs.blt)delete x.locs.blt.hotel}return x};
-try{const l=localStorage.getItem("sp-admin-loc-12")||null,o=l?null:(localStorage.getItem("sp-admin-loc-11")||localStorage.getItem("sp-admin-loc-10"));apply(l?JSON.parse(l):o?OLD(JSON.parse(o)):null)}catch(e){apply(null)}
+const OLD12=x=>{if(x&&x.locs&&x.locs.bat)delete x.locs.bat.hotel;return x};
+try{const l=localStorage.getItem("sp-admin-loc-13")||null,o12=l?null:localStorage.getItem("sp-admin-loc-12"),o=l||o12?null:(localStorage.getItem("sp-admin-loc-11")||localStorage.getItem("sp-admin-loc-10"));apply(l?JSON.parse(l):o12?OLD12(JSON.parse(o12)):o?OLD(JSON.parse(o)):null)}catch(e){apply(null)}
 (async()=>{
   const c=window.claude;db=c&&c.use?await c.use("db"):null;
   if(!db){$("status").textContent="ლოკალური რეჟიმი: ცვლილებები ინახება ამ ბრაუზერში";return}
   const t=setTimeout(()=>{$("status").textContent="სერვერი არ პასუხობს, ნაჩვენებია საწყისი მნიშვნელობები"},10000);
-  try{let snap=await db.doc("admin/settings-loc-12").get(),old=false;clearTimeout(t);
+  try{let snap=await db.doc("admin/settings-loc-13").get(),old=false;clearTimeout(t);
+    let o12=false;if(!snap.exists){snap=await db.doc("admin/settings-loc-12").get();o12=snap.exists}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-11").get();old=true}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-10").get();old=true}
-    if(snap.exists){apply(old?OLD(snap.data()):snap.data());$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
+    if(snap.exists){apply(old?OLD(snap.data()):o12?OLD12(snap.data()):snap.data());$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
     $("status").className="status ok"}
   catch(e){clearTimeout(t);$("status").textContent="ვერ ჩაიტვირთა: "+(e&&e.code||"შეცდომა")}
 })();
