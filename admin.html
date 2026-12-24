@@ -110,7 +110,7 @@ tr.total td{font-weight:600;border-top:1px solid var(--gold)}
       <div class="row3">
         <label class="f" for="sc-pkg">პაკეტი<select id="sc-pkg"><option value="weekend">5 დღე</option><option value="week" selected>7 დღე</option><option value="block">10 დღე</option></select></label>
         <label class="f" for="sc-n">მოთამაშე (მაქს. 10)<input id="sc-n" type="number" min="1" max="10" value="10"></label>
-        <label class="f" for="sc-fx">კურსი: 1 € = ₾<input id="sc-fx" type="number" step="0.01" min="1" value="3.00"></label>
+        <label class="f" for="sc-fx">კურსი: 1 $ = ₾<input id="sc-fx" type="number" step="0.01" min="1" value="2.81"></label>
       </div>
       <p class="muted">ნომრების განაწილება (ადამიანები ნომრის ტიპის მიხედვით). დარჩენილი მოთამაშეები ავტომატურად <span class="bn">Deluxe Twin</span>-ში გადადიან.</p>
       <div class="mix" id="mix"></div>
@@ -120,19 +120,19 @@ tr.total td{font-weight:600;border-top:1px solid var(--gold)}
     <section class="card">
       <h2>შედეგი ამ ჯგუფზე</h2>
       <div class="kpis">
-        <div class="kpi"><span>შემოსავალი</span><b id="k-rev">€0</b><small id="k-rev-g">₾0</small></div>
-        <div class="kpi"><span>ხარჯი</span><b id="k-cost">€0</b><small id="k-cost-g">₾0</small></div>
-        <div class="kpi"><span>მოგება</span><b id="k-prof">€0</b><small id="k-prof-g">₾0</small></div>
-        <div class="kpi"><span>მარჟა</span><b id="k-marg">0%</b><small id="k-pp">€0 / მოთამაშე</small></div>
+        <div class="kpi"><span>შემოსავალი</span><b id="k-rev">$0</b><small id="k-rev-g">₾0</small></div>
+        <div class="kpi"><span>ხარჯი</span><b id="k-cost">$0</b><small id="k-cost-g">₾0</small></div>
+        <div class="kpi"><span>მოგება</span><b id="k-prof">$0</b><small id="k-prof-g">₾0</small></div>
+        <div class="kpi"><span>მარჟა</span><b id="k-marg">0%</b><small id="k-pp">$0 / მოთამაშე</small></div>
       </div>
       <p class="muted" id="k-be"></p>
-      <div class="tbl"><table id="breakdown"><thead><tr><th>ხარჯის მუხლი</th><th>რაოდენობა</th><th>₾</th><th>€</th><th>წილი</th></tr></thead><tbody></tbody></table></div>
+      <div class="tbl"><table id="breakdown"><thead><tr><th>ხარჯის მუხლი</th><th>რაოდენობა</th><th>₾</th><th>$</th><th>წილი</th></tr></thead><tbody></tbody></table></div>
     </section>
   </div>
 
   <section class="card">
     <h2>მოგება ყველა პაკეტზე და ჯგუფის ზომაზე</h2>
-    <p class="muted">ყველა მოთამაშე <span class="bn">Deluxe Twin</span>-ში, მიმდინარე ხარჯებით. ზედა ციფრი მოგებაა ევროში, ქვედა — მარჟა.</p>
+    <p class="muted">ყველა მოთამაშე <span class="bn">Deluxe Twin</span>-ში, მიმდინარე ხარჯებით. ზედა ციფრი მოგებაა დოლარში, ქვედა — მარჟა.</p>
     <div class="tbl"><table id="matrix"></table></div>
   </section>
 
@@ -150,7 +150,7 @@ tr.total td{font-weight:600;border-top:1px solid var(--gold)}
 
   <section class="card">
     <h2>ერთეულის ხარჯები <span id="units-loc"></span></h2>
-    <p class="note" id="units-note">დარბაზი და პადელი შენი ციფრებია. დანარჩენი ჩემი შეფასებაა. ტრანსფერი და კახეთის ტურები 2026 წლის დეკემბრის საბაზრო ფასებითაა, საშუალოზე ოდნავ მაღლა (Sprinter აეროპორტიდან კახეთამდე ≈ $350 ცალმხრივ; გიდი დღეში; ხარების დეგუსტაცია 7–35 €). მიკროავტობუსი მხოლოდ ტურის დღეებშია. რეალური ფასის გაგებისას შეცვალე.</p>
+    <p class="note" id="units-note">დარბაზი და პადელი შენი ციფრებია. დანარჩენი ჩემი შეფასებაა. ტრანსფერი და კახეთის ტურები 2026 წლის დეკემბრის საბაზრო ფასებითაა, საშუალოზე ოდნავ მაღლა (Sprinter აეროპორტიდან კახეთამდე ≈ $350 ცალმხრივ; გიდი დღეში; ხარების დეგუსტაცია 7–35 $). მიკროავტობუსი მხოლოდ ტურის დღეებშია. რეალური ფასის გაგებისას შეცვალე.</p>
     <div class="tbl"><table id="units"></table></div>
   </section>
 
@@ -161,7 +161,7 @@ tr.total td{font-weight:600;border-top:1px solid var(--gold)}
 
   <section class="card">
     <h2 id="hotel-h">სასტუმრო: Ambassadori Kachreti Golf Resort</h2>
-    <p class="note" id="hotel-note">ნომრის ფასები ევროშია, ღამეში ნომერზე, საუზმით. აღებულია Ambassadori-ს ჯავშნის სისტემიდან (საჯარო ტარიფი, 2027 წლის მაისი/სექტემბერი, უფრო მაღალი), ფასდაკლება ცალკე ველშია, ცხრილის ბოლოს (ახლა 30%, დაშვება). საუზმე ფასშია, ამიტომ საუზმის ცალკე ხარჯი 0-ია. ჯგუფური კონტრაქტის შემდეგ ჩაწერე რეალური.</p>
+    <p class="note" id="hotel-note">ნომრის ფასები დოლარშია (ევროდან გადაყვანილი, ECB 23.12.2026: €1 = $1.0678), ღამეში ნომერზე, საუზმით. აღებულია Ambassadori-ს ჯავშნის სისტემიდან (საჯარო ტარიფი, 2027 წლის მაისი/სექტემბერი, უფრო მაღალი), ფასდაკლება ცალკე ველშია, ცხრილის ბოლოს (ახლა 30%, დაშვება). საუზმე ფასშია, ამიტომ საუზმის ცალკე ხარჯი 0-ია. ჯგუფური კონტრაქტის შემდეგ ჩაწერე რეალური.</p>
     <div class="tbl"><table id="hotel"></table></div>
   </section>
 
@@ -175,18 +175,18 @@ tr.total td{font-weight:600;border-top:1px solid var(--gold)}
 <script>
 (function(){
 const DEFAULTS={
-  fx:3.0,
-  usdEur:0.934,
+  fx:2.81,
+  usdEur:1,
   cardFee:3,
   margin:40,
-  sell:{weekend:1045,week:1875,block:2635},
+  sell:{weekend:1116,week:2002,block:2814},
   nights:{weekend:4,week:6,block:9},
   hotel:{breakfastCostGEL:0,discount:30,rooms:{
-    std2:{name:"Deluxe Twin (2)",cost:142,occ:2},
-    std1:{name:"Deluxe Twin, solo",cost:133,occ:1},
-    dlx2:{name:"Premier King (2)",cost:165,occ:2},
-    dlx1:{name:"Premier King, solo",cost:154,occ:1},
-    fam3:{name:"Family Suite (3)",cost:345,occ:3},
+    std2:{name:"Deluxe Twin (2)",cost:151.6,occ:2},
+    std1:{name:"Deluxe Twin, solo",cost:142,occ:1},
+    dlx2:{name:"Premier King (2)",cost:176.2,occ:2},
+    dlx1:{name:"Premier King, solo",cost:164.4,occ:1},
+    fam3:{name:"Family Suite (3)",cost:368.4,occ:3},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}
   }},
   /* unit: GEL. per: group = per camp/event for whole group, person = per player */
@@ -286,36 +286,36 @@ const BT_QTY={
 DEFAULTS.locs={
   kac:{hotel:DEFAULTS.hotel,units:DEFAULTS.units,qty:DEFAULTS.qty},
   amb:{hotel:{breakfastCostGEL:0,discount:0,pubSell:true,rooms:{
-    ta2:{name:"Premier Twin (2)",cost:209.5,usd:140,occ:2},
-    ta1:{name:"Premier, solo",cost:182.4,usd:130,occ:1},
-    te2:{name:"Executive King (2)",cost:231.2,usd:155,occ:2},
-    te1:{name:"Executive King, solo",cost:204.1,usd:145,occ:1},
-    tt3:{name:"Executive Triple (3)",cost:274.7,usd:220,occ:3},
+    ta2:{name:"Premier Twin (2)",cost:223.7,usd:140,occ:2},
+    ta1:{name:"Premier, solo",cost:194.8,usd:130,occ:1},
+    te2:{name:"Executive King (2)",cost:246.9,usd:155,occ:2},
+    te1:{name:"Executive King, solo",cost:217.9,usd:145,occ:1},
+    tt3:{name:"Executive Triple (3)",cost:293.3,usd:220,occ:3},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(TB_UNITS)),qty:JSON.parse(JSON.stringify(TB_QTY))},
   blt:{hotel:{breakfastCostGEL:0,discount:0,pubSell:true,rooms:{
-    tb2:{name:"Standard Twin (2)",cost:104.1,usd:110,occ:2},
-    tc2:{name:"Standard King (2)",cost:104.1,usd:110,occ:2},
-    tb1:{name:"Standard King, solo",cost:104.1,usd:110,occ:1},
+    tb2:{name:"Standard Twin (2)",cost:111.47,usd:110,occ:2},
+    tc2:{name:"Standard King (2)",cost:111.47,usd:110,occ:2},
+    tb1:{name:"Standard King, solo",cost:111.47,usd:110,occ:1},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(TB_UNITS)),qty:JSON.parse(JSON.stringify(TB_QTY))},
   bat:{hotel:{breakfastCostGEL:0,discount:0,pubSell:true,rooms:{
-    bs2:{name:"Standard Room (2)",cost:186.8,usd:140,occ:2},
-    bs1:{name:"Standard Room, solo (შეფასება)",cost:186.8,usd:140,occ:1},
-    bp2:{name:"Superior Room (2) (შეფასება)",cost:230.8,usd:173,occ:2},
-    bt3:{name:"Superior Triple Room (3) (შეფასება)",cost:307.7,usd:230.6,occ:3},
+    bs2:{name:"Standard Room (2)",cost:200,usd:140,occ:2},
+    bs1:{name:"Standard Room, solo (შეფასება)",cost:200,usd:140,occ:1},
+    bp2:{name:"Superior Room (2) (შეფასება)",cost:247.1,usd:173,occ:2},
+    bt3:{name:"Superior Triple Room (3) (შეფასება)",cost:329.4,usd:230.6,occ:3},
     own:{name:"საკუთარი საცხოვრებელი",cost:0,occ:1}}},units:JSON.parse(JSON.stringify(BT_UNITS)),qty:JSON.parse(JSON.stringify(BT_QTY))}
 };
 delete DEFAULTS.hotel;delete DEFAULTS.units;delete DEFAULTS.qty;
 const LOCS={kac:{base:"std2",title:"სასტუმრო: Ambassadori Kachreti Golf Resort",tag:"· კაჭრეთი",
-  hnote:"ნომრის ფასები ევროშია, ღამეში ნომერზე, საუზმით. აღებულია Ambassadori-ს ჯავშნის სისტემიდან (საჯარო ტარიფი, 2027 წლის მაისი/სექტემბერი, უფრო მაღალი), ფასდაკლება ცალკე ველშია, ცხრილის ბოლოს (ახლა 30%, დაშვება). საუზმე ფასშია, ამიტომ საუზმის ცალკე ხარჯი 0-ია. ჯგუფური კონტრაქტის შემდეგ ჩაწერე რეალური.",
+  hnote:"ნომრის ფასები დოლარშია (ევროდან გადაყვანილი, ECB 23.12.2026: €1 = $1.0678), ღამეში ნომერზე, საუზმით. აღებულია Ambassadori-ს ჯავშნის სისტემიდან (საჯარო ტარიფი, 2027 წლის მაისი/სექტემბერი, უფრო მაღალი), ფასდაკლება ცალკე ველშია, ცხრილის ბოლოს (ახლა 30%, დაშვება). საუზმე ფასშია, ამიტომ საუზმის ცალკე ხარჯი 0-ია. ჯგუფური კონტრაქტის შემდეგ ჩაწერე რეალური.",
   unote:null},
  amb:{base:"ta2",title:"სასტუმრო: Hotel Ambassadori Tbilisi",tag:"· თბილისი",
-  hnote:"საიტის ფასი = სასტუმროს საჯარო ფასი (ჯავშნის სისტემა, 21–27 თებერვალი 2027, €, ღამე ნომერზე, საუზმით, flexible ტარიფი; Executive Triple-ის ფასი გამოთვლილია Executive King-იდან, სექტემბრის თანაფარდობით), ჩვენი ნაციდის გარეშე. ჩვენი ხარჯი = Ambassadori Tbilisi-ის 2027 წლის ტურ-სააგენტოს კონტრაქტი ($, საუზმით, დღგ-ს ჩათვლით, დაბალი სეზონი 8 იანვარი – 15 მარტი, რადგან ღიაა მხოლოდ თებერვლის ქემფი; დაბრუნებადი ტარიფი. მაღალ სეზონში: Premier 175/165, Executive King 190/175, Triple 280). სხვაობა ჩვენი მოგებაა. 30% ფასდაკლება მოხსნილია.",
+  hnote:"საიტის ფასი = სასტუმროს საჯარო ფასი (ჯავშნის სისტემა, 21–27 თებერვალი 2027, ევროდან დოლარში ECB-ის კურსით 23.12.2026: €1 = $1.0678, ღამე ნომერზე, საუზმით, flexible ტარიფი; Executive Triple-ის ფასი გამოთვლილია Executive King-იდან, სექტემბრის თანაფარდობით), ჩვენი ნაციდის გარეშე. ჩვენი ხარჯი = Ambassadori Tbilisi-ის 2027 წლის ტურ-სააგენტოს კონტრაქტი ($, საუზმით, დღგ-ს ჩათვლით, დაბალი სეზონი 8 იანვარი – 15 მარტი, რადგან ღიაა მხოლოდ თებერვლის ქემფი; დაბრუნებადი ტარიფი. მაღალ სეზონში: Premier 175/165, Executive King 190/175, Triple 280). სხვაობა ჩვენი მოგებაა. 30% ფასდაკლება მოხსნილია.",
   unote:"თბილისი: კორტები Padelbade Krtsanisi-ზე, დარბაზი სასტუმროში. კორტის ქირა (90 ₾/სთ), ქალაქის ტრანსპორტი და თბილისის ტურები ჩემი შეფასებაა საბაზრო ფასებით, საშუალოზე ოდნავ მაღლა. დარბაზი კაჭრეთის ფასითაა (ტრენერის ხარჯი); თუ სასტუმრო სტუმრებს უფასოდ უშვებს, შეცვალე. რეალური ფასის გაგებისას ჩაასწორე."},
  blt:{base:"tb2",title:"სასტუმრო: Artizan Design Hotel",tag:"· თბილისი",
-  hnote:"საიტის ფასი = Artizan-ის საკუთარი ჯავშნის გვერდის ფასი (Cloudbeds, „Website Exclusive 20% OFF“, 21–27 თებერვალი 2027, $111.47 ღამე ნომერზე → €). ჩვენი ხარჯი = $110 ღამე ნომერზე 2 ადამიანზე, საუზმით (სასტუმროს შეთავაზება). ერთ ადამიანზე ფასი არ მოუციათ, ამიტომ აქაც $110 წერია; დააზუსტე.",
+  hnote:"საიტის ფასი = Artizan-ის საკუთარი ჯავშნის გვერდის ფასი (Cloudbeds, „Website Exclusive 20% OFF“, 21–27 თებერვალი 2027, $111.47 ღამე ნომერზე). ჩვენი ხარჯი = $110 ღამე ნომერზე 2 ადამიანზე, საუზმით (სასტუმროს შეთავაზება). ერთ ადამიანზე ფასი არ მოუციათ, ამიტომ აქაც $110 წერია; დააზუსტე.",
   unote:null},
  bat:{base:"bs2",title:"სასტუმრო: Euphoria Hotel Batumi",tag:"· ბათუმი",
-  hnote:"საიტის ფასი: $100 ერთ ადამიანზე ღამეში (Standard ორზე = $200 ნომერზე → €186.8); გამოთვლილია ჩვენი ხარჯიდან ძველი წესით (ხარჯი = საიტის ფასი −30%). დანარჩენი ნომრები (Standard ერთზე, Superior, Triple) იანვრის საიტის ფასიდან იმავე პროპორციით (×200/85) — შეფასებაა. ჩვენი ხარჯი (გივიკო): $70 ერთ ადამიანზე ღამეში, საუზმით = $140 Standard ნომერზე ორზე. Standard ერთზე $140 (შეფასება, მთელი ნომერი); Superior და Triple იმავე პროპორციით (შეფასება). ",
+  hnote:"საიტის ფასი: $100 ერთ ადამიანზე ღამეში (Standard ორზე = $200 ნომერზე); გამოთვლილია ჩვენი ხარჯიდან ძველი წესით (ხარჯი = საიტის ფასი −30%). დანარჩენი ნომრები (Standard ერთზე, Superior, Triple) იანვრის საიტის ფასიდან იმავე პროპორციით (×200/85) — შეფასებაა. ჩვენი ხარჯი (გივიკო): $70 ერთ ადამიანზე ღამეში, საუზმით = $140 Standard ნომერზე ორზე. Standard ერთზე $140 (შეფასება, მთელი ნომერი); Superior და Triple იმავე პროპორციით (შეფასება). ",
   unote:"ბათუმი: კორტები Padel Port Batumi-ზე, დარბაზი სასტუმროში. „(შეფასება)“-თი მონიშნული ყველა ხარჯი ჩემი შეფასებაა, რეალური ფასის გაგებისას ჩაასწორე. რაოდენობები გივიკოს ბათუმის პროგრამებს მიჰყვება (5/7/10 დღე): ვარჯიშის, ტურნირის და მატჩების სესია 3 საათად არის აღებული (შეფასება). დარბაზი პროგრამაში არ არის, ამიტომ ხარჯშიც არ არის. რეგისტრაცია ბათუმზე ჯერ არ გახსნილა."}};
 let CUR="kac";
 const B=()=>LOCS[CUR].base, BN=()=>(S.hotel.rooms[B()]||{name:""}).name.replace(/ \(2\)$/,"");
@@ -325,7 +325,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEFAULTS);bind();
 let db=null;
 const $=id=>document.getElementById(id);
-const eur=n=>(n<0?"−":"")+"€"+Math.round(Math.abs(n)).toLocaleString("en-US");
+const eur=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");
 const gel=n=>(n<0?"−":"")+"₾"+Math.round(Math.abs(n)).toLocaleString("en-US");
 const num=(v,d=0)=>{const x=parseFloat(v);return isFinite(x)?x:d};
 
@@ -413,7 +413,7 @@ const GROUPS=[["ქოუჩინგი და პადელი",["padel","co
 function renderSummary(){
   const n=10,box=$("sum");if(!box)return;box.innerHTML="";
   const dv=+S.hotel.discount||0,bn=$("disc-banner");
-  const RB=S.hotel.rooms[B()];if(bn&&RB.usd){bn.innerHTML=`<span>სასტუმროს ფასი: საიტზე საჯარო, ჩვენ ვიხდით კონტრაქტით</span><b>$${RB.usd}</b><span>${BN()}: საიტზე ${eur(RB.cost)} → ჩვენ ვიხდით <strong>${eur(RB.usd*S.usdEur)}</strong> ღამეში ($1 = €${S.usdEur})</span>`}
+  const RB=S.hotel.rooms[B()];if(bn&&RB.usd){bn.innerHTML=`<span>სასტუმროს ფასი: საიტზე საჯარო, ჩვენ ვიხდით კონტრაქტით</span><b>$${RB.usd}</b><span>${BN()}: საიტზე ${eur(RB.cost)} → ჩვენ ვიხდით <strong>${eur(RB.usd*S.usdEur)}</strong> ღამეში</span>`}
   else if(bn){const pub=S.hotel.rooms[B()].cost,net=pub*disc();bn.innerHTML=`<span>სასტუმროს ფასდაკლება (ჩათვლილია ყველა ფასში)</span><b>−${dv}%</b><span>${BN()}: ${eur(pub)} → <strong>${eur(net)}</strong> ღამეში</span>`}
   for(const p in PK){
     const nights=S.nights[p],hotelSell=roomSellPP(B())*nights,price=S.sell[p]+hotelSell;
@@ -454,7 +454,7 @@ function buildTables(){
     const l=document.createElement("label");l.className="f";l.htmlFor="mx-"+k;l.textContent=r.name;
     const i=document.createElement("input");i.type="number";i.min="0";i.max="10";i.value="0";i.id="mx-"+k;i.addEventListener("input",render);l.appendChild(i);$("mix").appendChild(l)}
   // sell
-  let h=`<thead><tr><th>პაკეტი</th><th>ღამე</th><th>პროგრამა, € (სასტუმროს გარეშე)</th><th>რეკომენდებული პროგრამა (10 მოთ., მარჟით)</th><th>საიტზე „დან“ (${BN()})</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>პაკეტი</th><th>ღამე</th><th>პროგრამა, $ (სასტუმროს გარეშე)</th><th>რეკომენდებული პროგრამა (10 მოთ., მარჟით)</th><th>საიტზე „დან“ (${BN()})</th></tr></thead><tbody>`;
   for(const p in PK)h+=`<tr><td>${PK[p]}</td><td><input type="number" min="1" data-path="nights.${p}" value="${S.nights[p]}"></td><td><input id="sp-${p}" type="number" min="0" step="10" data-path="sell.${p}" value="${S.sell[p]}"></td><td id="rec-${p}"></td><td id="spt-${p}"></td></tr>`;
   h+=`<tr><td>სასურველი მარჟა, % (ყველა მომსახურებაზე)</td><td></td><td><input type="number" min="0" max="90" step="1" data-path="margin" value="${S.margin}"></td><td></td><td></td></tr>`;
   h+=`<tr><td>ბარათის საკომისიო, %</td><td></td><td><input type="number" min="0" step="0.1" data-path="cardFee" value="${S.cardFee}"></td><td></td><td></td></tr>`;
@@ -470,11 +470,10 @@ function buildTables(){
   // hotel
   const HU=Object.values(S.hotel.rooms).some(r=>r.usd!=null);
   if(HU){
-  h="<thead><tr><th>ნომერი</th><th>ადამიანი ნომერში</th><th>საჯარო ფასი ღამე, € (ნომერზე, საიტზე ასე ჩანს)</th><th>ჩვენი ფასი ღამე, $ (კონტრაქტი, ნომერზე)</th><th>საიტზე ღამე, € (ადამიანზე)</th></tr></thead><tbody>";
+  h="<thead><tr><th>ნომერი</th><th>ადამიანი ნომერში</th><th>საჯარო ფასი ღამე, $ (ნომერზე, საიტზე ასე ჩანს)</th><th>ჩვენი ფასი ღამე, $ (კონტრაქტი, ნომერზე)</th><th>საიტზე ღამე, $ (ადამიანზე)</th></tr></thead><tbody>";
   for(const k in S.hotel.rooms){if(k==="own")continue;const r=S.hotel.rooms[k];h+=`<tr><td>${r.name}</td><td>${r.occ}</td><td><input type="number" min="0" step="1" data-path="hotel.rooms.${k}.cost" value="${r.cost}"></td><td><input type="number" min="0" step="5" data-path="hotel.rooms.${k}.usd" value="${r.usd}"></td><td id="hs-${k}"></td></tr>`}
-  h+=`<tr><td><b>კურსი: $1 = €</b> (ECB, 21.12.2026)</td><td></td><td></td><td><input type="number" min="0.5" max="1.5" step="0.001" data-path="usdEur" value="${S.usdEur}"></td><td></td></tr>`;
   } else {
-  h="<thead><tr><th>ნომერი</th><th>ადამიანი ნომერში</th><th>ფასი ღამე, € (ნომერზე)</th><th>გაყიდვა ღამე, € (ადამიანზე, საუზმით, მარჟით)</th></tr></thead><tbody>";
+  h="<thead><tr><th>ნომერი</th><th>ადამიანი ნომერში</th><th>ფასი ღამე, $ (ნომერზე)</th><th>გაყიდვა ღამე, $ (ადამიანზე, საუზმით, მარჟით)</th></tr></thead><tbody>";
   for(const k in S.hotel.rooms){if(k==="own")continue;const r=S.hotel.rooms[k];h+=`<tr><td>${r.name}</td><td>${r.occ}</td><td><input type="number" min="0" step="5" data-path="hotel.rooms.${k}.cost" value="${r.cost}"></td><td id="hs-${k}"></td></tr>`}
   h+=`<tr><td><b>სასტუმროს ფასდაკლება, %</b> (ფასები ზემოთ საჯაროა, ფასდაკლება აქედან აკლდება)</td><td></td><td><input type="number" min="0" max="90" step="5" data-path="hotel.discount" value="${S.hotel.discount}"></td><td></td></tr>`;
   }
@@ -483,7 +482,7 @@ function buildTables(){
   document.querySelectorAll("[data-path]").forEach(i=>i.addEventListener("input",()=>{setPath(i.dataset.path,num(i.value,0));dirty();render()}));
 }
 function renderExtras(){
-  const el=$("extras");if(!el.dataset.built){let h="<thead><tr><th>მომსახურება</th><th>თვითღირებულება, ₾</th><th>თვითღირებულება, €</th><th>გაყიდვის ფასი, €</th><th>მოგება, €</th></tr></thead><tbody>";
+  const el=$("extras");if(!el.dataset.built){let h="<thead><tr><th>მომსახურება</th><th>თვითღირებულება, ₾</th><th>თვითღირებულება, $</th><th>გაყიდვის ფასი, $</th><th>მოგება, $</th></tr></thead><tbody>";
     for(const k in S.extras){h+=`<tr><td>${S.extras[k].name}</td><td><input type="number" min="0" step="5" data-path="extras.${k}.gel" value="${S.extras[k].gel}"></td><td id="xc-${k}"></td><td id="xp-${k}"></td><td id="xg-${k}"></td></tr>`}
     el.innerHTML=h+"</tbody>";el.dataset.built="1";el.querySelectorAll("[data-path]").forEach(i=>i.addEventListener("input",()=>{setPath(i.dataset.path,num(i.value,0));dirty();render()}))}
   for(const k in S.extras){const c=S.extras[k].gel/S.fx,pr=Math.round(c/div());$("xc-"+k).textContent=eur(c);$("xp-"+k).textContent=eur(pr);$("xg-"+k).textContent=eur(pr-c-pr*S.cardFee/100)}
@@ -495,9 +494,9 @@ function dirty(){$("save-status").textContent="შეუნახავი ც�
 $("save").addEventListener("click",async()=>{
   S.fx=num($("sc-fx").value,3);
   const payload=JSON.parse(JSON.stringify({usdEur:S.usdEur,fx:S.fx,cardFee:S.cardFee,margin:S.margin,extras:S.extras,sell:S.sell,nights:S.nights,locs:S.locs}));
-  try{localStorage.setItem("sp-admin-loc-13",JSON.stringify(payload))}catch(e){}
+  try{localStorage.setItem("sp-admin-loc-14",JSON.stringify(payload))}catch(e){}
   if(!db){$("save-status").textContent="შენახულია ამ ბრაუზერში (სერვერი მიუწვდომელია)";return}
-  try{await db.doc("admin/settings-loc-13").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
+  try{await db.doc("admin/settings-loc-14").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
   catch(e){$("save-status").textContent="ვერ შეინახა: "+(e&&e.code||"შეცდომა")+". სცადე თავიდან.";$("save-status").className="status neg"}
 });
 $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);bind();$("sc-fx").value=S.fx.toFixed(2);buildTables();render();dirty()});
@@ -508,16 +507,19 @@ function apply(saved){if(saved&&typeof saved==="object"){S=merge(clone(DEFAULTS)
 /* settings saved before the 2027 contracts (loc-10): keep everything except the Tbilisi hotels */
 const OLD=x=>{if(x&&x.locs){if(x.locs.amb)delete x.locs.amb.hotel;if(x.locs.blt)delete x.locs.blt.hotel}return x};
 const OLD12=x=>{if(x&&x.locs&&x.locs.bat)delete x.locs.bat.hotel;return x};
-try{const l=localStorage.getItem("sp-admin-loc-13")||null,o12=l?null:localStorage.getItem("sp-admin-loc-12"),o=l||o12?null:(localStorage.getItem("sp-admin-loc-11")||localStorage.getItem("sp-admin-loc-10"));apply(l?JSON.parse(l):o12?OLD12(JSON.parse(o12)):o?OLD(JSON.parse(o)):null)}catch(e){apply(null)}
+/* settings saved in euros (loc-13 and older): keep GEL costs, quantities, margin; drop the euro prices (hotel tables, program prices); GEL rate becomes per $ */
+const OLD13=x=>{if(x&&typeof x==="object"){if(x.locs)for(const l in x.locs)if(x.locs[l])delete x.locs[l].hotel;delete x.sell;delete x.usdEur;if(x.fx)x.fx=Math.round(x.fx/1.0678*100)/100}return x};
+try{const l14=localStorage.getItem("sp-admin-loc-14");if(l14){apply(JSON.parse(l14))}else{const l=localStorage.getItem("sp-admin-loc-13")||null,o12=l?null:localStorage.getItem("sp-admin-loc-12"),o=l||o12?null:(localStorage.getItem("sp-admin-loc-11")||localStorage.getItem("sp-admin-loc-10"));apply(l?OLD13(JSON.parse(l)):o12?OLD13(JSON.parse(o12)):o?OLD13(JSON.parse(o)):null)}}catch(e){apply(null)}
 (async()=>{
   const c=window.claude;db=c&&c.use?await c.use("db"):null;
   if(!db){$("status").textContent="ლოკალური რეჟიმი: ცვლილებები ინახება ამ ბრაუზერში";return}
   const t=setTimeout(()=>{$("status").textContent="სერვერი არ პასუხობს, ნაჩვენებია საწყისი მნიშვნელობები"},10000);
-  try{let snap=await db.doc("admin/settings-loc-13").get(),old=false;clearTimeout(t);
+  try{let snap=await db.doc("admin/settings-loc-14").get(),old=false,eu=false;clearTimeout(t);
+    if(!snap.exists){snap=await db.doc("admin/settings-loc-13").get();eu=snap.exists}
     let o12=false;if(!snap.exists){snap=await db.doc("admin/settings-loc-12").get();o12=snap.exists}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-11").get();old=true}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-10").get();old=true}
-    if(snap.exists){apply(old?OLD(snap.data()):o12?OLD12(snap.data()):snap.data());$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
+    if(snap.exists){const dd=snap.data();apply(old||o12||eu?OLD13(dd):dd);$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
     $("status").className="status ok"}
   catch(e){clearTimeout(t);$("status").textContent="ვერ ჩაიტვირთა: "+(e&&e.code||"შეცდომა")}
 })();

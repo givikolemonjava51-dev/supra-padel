@@ -51,7 +51,7 @@ async function suggest(q) {
 async function cheapest(params, token, pick = (list) => list[0]) {
   const u = new URL(API);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") u.searchParams.set(k, v);
-  u.searchParams.set("currency", "eur");
+  u.searchParams.set("currency", "usd");
   u.searchParams.set("sorting", "price");
   u.searchParams.set("limit", params.limit || "1");
   const r = await fetch(u, { headers: { "X-Access-Token": token, "Accept-Encoding": "gzip, deflate" } });
@@ -109,7 +109,7 @@ export default async function handler(request) {
     return json(
       {
         price: t.price,
-        currency: "EUR",
+        currency: "USD",
         airline: t.airline || "",
         transfers: typeof t.transfers === "number" ? Math.max(t.transfers, t.return_transfers || 0) : null,
         departure_at: t.departure_at || "",
