@@ -1829,6 +1829,143 @@ main.lang-in{animation:langIn 300ms var(--e-out)}
 :lang(ka) .pg-p b::after{content:"-დან"}
 .mbar>div{min-width:0}
 @media (max-width:374px){.mbar small{white-space:nowrap}.mbar b{font-size:1.15rem}.mbar .btn{padding:0 14px;font-size:.72rem}}
+
+/* ===== Accuracy + refinement layer (Jan 2027, brief 01–15) ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px}
+.acts [hidden],.bk-bar [hidden],#mbar [hidden]{display:none!important}
+
+/* ---- homepage nav logo: hidden while the big hero logo is on screen ---- */
+.logo.lg-morph{opacity:0;visibility:hidden;transition:opacity 320ms var(--ease),visibility 0s linear 320ms}
+body.past-hero .logo.lg-morph{opacity:1;visibility:visible;transition:opacity 320ms var(--ease),visibility 0s}
+@media (prefers-reduced-motion:reduce){.logo.lg-morph,body.past-hero .logo.lg-morph{transition:none}}
+
+/* ---- hero: primary button + quiet text link ---- */
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s6)}
+.hero-dl{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ivory)}
+:lang(ka) .hero-dl{text-transform:none;letter-spacing:.01em;font-size:.9rem}
+.hero-dl svg.ar{transition:transform 220ms var(--ease)}
+.hero-dl:hover svg.ar{transform:translateX(4px)}
+.hero-tag{max-width:34ch}
+@media (max-width:760px){
+  .hero-cta{flex-direction:column;align-items:stretch;gap:var(--s2)}
+  .hero-cta .btn{justify-content:center}
+  .hero-dl{justify-content:center}
+  .hero .sun-h{font-size:clamp(2.5rem,11vw,3.3rem);line-height:1.02}
+}
+@media (min-width:761px){.hero .sun-h br{display:none}}
+
+/* ---- homepage camps: calm rows ---- */
+.pg-s{font:400 .95rem/1.45 var(--sans);color:rgba(245,239,227,.84)}
+.pg-d{font-size:.8rem;color:rgba(245,239,227,.64);letter-spacing:.02em}
+.pg-p b{font-size:clamp(1.45rem,1.15rem + .8vw,1.9rem)}
+.pg-n{font-weight:300;font-style:italic;color:var(--sand)}
+.prog.on{background:transparent;box-shadow:inset 0 2px 0 var(--terra-2)}
+.prog.on .pg-n{color:var(--terra-2)}
+.prog:hover,.prog.on:hover{background:rgba(245,239,227,.05)}
+.pg-note{margin:var(--s4) 0 0;font:400 .8rem/1.5 var(--sans);color:rgba(245,239,227,.7)}
+.prog-acts{justify-content:flex-start;gap:var(--s4) var(--s6)}
+.prog-acts .quiz-l{font-size:.86rem}
+@media (max-width:760px){
+  .prog.on{box-shadow:inset 2px 0 0 var(--terra-2);margin-inline:0;padding-left:12px}
+  .pg-s{font-size:.86rem}
+  .pg-p b{font-size:1.2rem}
+  .prog-acts{align-items:stretch}
+}
+
+/* ---- camp cards: next camp line ---- */
+.pkg .next.is-soon i{background:var(--sand);box-shadow:0 0 0 4px rgba(200,180,140,.18)}
+.pkg .next.is-soon{color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.acts-wl{min-height:44px}
+
+/* ---- destination pages: coming soon block ---- */
+.d-soon{padding:var(--s6) 0;display:grid;gap:var(--s2);justify-items:start;border-top:1px solid var(--line-light)}
+.d-soon-h{font:400 1.6rem/1.1 var(--serif);margin:0}
+.d-soon p{margin:0}
+.d-soon .btn{margin-top:var(--s3)}
+
+/* ---- booking: named steps, checkmarks, real dates ---- */
+.wz-prog{position:relative;gap:0}
+.wz-prog li{position:relative}
+.wz-prog button{border-top:0;padding:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;color:rgba(245,239,227,.62);font:500 .82rem var(--sans)}
+.wz-prog li:not(:last-child)::after{content:"";position:absolute;top:14px;left:36px;right:10px;height:1px;background:var(--line-dark)}
+.wz-prog li:has(.done)::after{background:var(--sand)}
+.wz-prog i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(245,239,227,.3);font:600 .72rem var(--sans);letter-spacing:0;background:var(--forest, #1b241c);position:relative;z-index:1;transition:background-color 250ms var(--ease),border-color 250ms var(--ease),color 250ms}
+.wz-prog span{display:inline!important;position:relative;z-index:1;background:var(--forest,#1b241c);padding-right:8px;white-space:nowrap}
+.wz-prog button[aria-current="step"]{color:var(--ivory)}
+.wz-prog button[aria-current="step"] i{border-color:var(--terra-2);background:var(--terra);color:var(--ivory)}
+.wz-prog button.done{color:var(--sand)}
+.wz-prog button.done i{border-color:var(--sand);color:transparent}
+.wz-prog button.done i::after{content:"";position:absolute;width:9px;height:5px;border-left:1.6px solid var(--sand);border-bottom:1.6px solid var(--sand);transform:rotate(-45deg) translate(1px,-1px)}
+@media (max-width:560px){
+  .wz-prog button{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;font-size:.72rem}
+  .wz-prog li:not(:last-child)::after{left:calc(50% + 18px);right:calc(-50% + 18px)}
+  .wz-prog span{padding:0;background:none}
+}
+.wz-dates{display:grid;gap:var(--s2)}
+.wz-dates>button{display:grid;gap:2px;text-align:left}
+.wzd-when{font:400 1.2rem/1.2 var(--serif)}
+.wz-soon{display:grid;gap:var(--s2);justify-items:start;padding:var(--s4) 0}
+.wz-soon-h{font:400 1.3rem/1.2 var(--serif);margin:0}
+.wz-soon p{margin:0}
+.wz-soon .btn{margin-top:var(--s2);min-height:44px}
+.wz-soon .link{text-align:left;min-height:44px}
+.wz-edit{margin-left:10px;background:none;border:0;padding:2px 0;font:500 .74rem var(--sans);color:var(--terra-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:none}
+.wz-grid[data-step="4"] .wz-edit{display:inline}
+.wz-assure{margin:var(--s4) 0 0;padding-top:var(--s3);border-top:1px solid var(--line-dark);font:400 .84rem/1.5 var(--sans);color:rgba(245,239,227,.8)}
+.wz-assure b{color:var(--ivory);font-weight:500}
+
+/* ---- phone bar: next camp ---- */
+.mbar>div{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:baseline;justify-content:start}
+.mbar>div small{grid-column:1 / -1}
+.mb-when{font:400 .74rem var(--sans);color:rgba(245,239,227,.72);white-space:nowrap}
+.mbar{border-top:1px solid rgba(245,239,227,.12)}
+.mbar.mb-soon .mb-when{grid-column:1 / -1;white-space:normal}
+@media (max-width:374px){.mb-when{grid-column:1 / -1}}
+.mbar.mb-soon .mb-when{font:400 1.15rem/1.2 var(--serif);color:var(--ivory)}
+body[data-page^="dest "] #dfilt{display:none}
+.wz-total .wz-save{grid-column:1 / -1;text-align:right;margin-top:-4px;font:500 .8rem var(--sans);color:#cfe3b8}
+#wz-promo-l{display:none!important}
+.wz-total #wz-tot-l{align-self:center}
+@media (max-width:760px){
+  .hero-cta{flex-direction:row;align-items:center;gap:var(--s2) var(--s5)}
+  .hero-cta .btn{flex:0 0 auto}
+  html:not(:lang(ka)) .pg-p small:first-child{display:inline;font-size:.72rem;color:rgba(245,239,227,.7)}
+}
+@media (max-width:480px){
+  .mbar>div{grid-template-columns:auto;row-gap:1px}
+  .mb-when{font-size:.7rem}
+  .mbar b{font-size:1.2rem;line-height:1.1}
+}
+
+/* ---- coaches: portraits with one sunset curve ---- */
+.fr-port{border-radius:48px 6px 6px 6px!important}
+.coach .ph{border-radius:48px 6px 0 0}
+.coach{scroll-margin-top:calc(var(--navh,72px) + 24px)}
+.coach:target{box-shadow:0 0 0 1px var(--terra-2)}
+.cport{display:grid;gap:4px;align-content:start;text-decoration:none;color:inherit}
+.cport h3{margin:14px 0 0}
+.cp-c{margin:0;font-size:.84rem;line-height:1.4;color:color-mix(in srgb,currentColor 72%,transparent)}
+.cp-more{margin-top:6px;font:500 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra);display:inline-flex;gap:6px;align-items:center;opacity:.75;transition:opacity 220ms var(--ease)}
+.cp-more::after{content:"→";transition:transform 220ms var(--ease)}
+.cport:hover .cp-more,.cport:focus-visible .cp-more{opacity:1}
+.cport:hover .cp-more::after{transform:translateX(4px)}
+:lang(ka) .cp-more{text-transform:none;letter-spacing:.01em;font-size:.8rem}
+.cs-prog{height:1px!important}
+.cs-prog i{height:1px}
+@media (max-width:760px){.cswipe>.cport{flex-basis:64%}}
+
+/* ---- dates: a calm travel calendar ---- */
+.date-row .when{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+.date-row.closed .when,.date-row.closed .what{opacity:.78}
+.date-row.closed .btn{border:0!important;background:none!important;padding:0!important;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;letter-spacing:.06em;font-size:.74rem;box-shadow:none}
+:lang(ka) .date-row.closed .btn{letter-spacing:.01em;font-size:.84rem}
+.date-row.open-row .when{font-size:clamp(1.4rem,1.2rem + .6vw,1.8rem)}
+.date-row .seatbar small{letter-spacing:.06em}
+@media (max-width:760px){.h-dl .date-row>.btn{font-size:.72rem}.h-dl .date-row.closed>.btn{padding:0 4px!important}}
+
+/* ---- one motion language ---- */
+:root{--e-out:cubic-bezier(.22,1,.36,1);--d-price:250ms;--d-page-in:360ms;--d-page-out:160ms}
+.h-coach .cp-c{display:block!important;font-size:.82rem;color:var(--ink-soft)}
 </style>
 <link rel="canonical" href="https://supra-padel.vercel.app/destinations/tbilisi">
 <meta property="og:type" content="website">
@@ -1878,7 +2015,7 @@ main.lang-in{animation:langIn 300ms var(--e-out)}
     <p class="eyebrow"><span data-ka="ქალაქის რიტმი">The city experience</span></p>
     <h1 class="phero-h"><span data-ka="თბილისი">Tbilisi</span></h1>
     <p class="lead"><span data-ka="არქიტექტურა, კულტურა და ქალაქის ცხოვრება კორტის გარშემო, ძველი თბილისი ფეხით.">Architecture, culture and city life around the court, with the old town on foot.</span></p>
-    <p class="dh-from"><span data-ka="7-დღიანი კემპი">7-day camp from</span> <b data-from-base="amb">$2,974</b></p>
+    <p class="dh-from"><span data-ka="7-დღიანი კემპი">7-day camp from</span> <b data-from-base="amb blt">$2,974</b></p>
   </div>
 </section>
 <section class="sheet ivory grain d-intro" id="intro">
@@ -2048,7 +2185,6 @@ main.lang-in{animation:langIn 300ms var(--e-out)}
       <article data-camp-card="week" class="pkg feature">
         <div class="pkg-media" data-tilt><div class="ph im-resort3"></div><div class="badge"><span data-loc-only="kac tbs" data-ka="5 სავარჯიშო დღე">5 training days</span><span data-loc-only="bat" hidden data-ka="4 პადელის დღე">4 padel days</span></div><span class="big" aria-hidden="true">7</span></div>
         <div class="pkg-body">
-          <p class="tag" data-ka="ყველაზე პოპულარული">Most requested</p>
           <p class="dur" data-loc-only="kac tbs" data-ka="7 დღე · 6 ღამე · 5 სავარჯიშო დღე">7 days · 6 nights · 5 training days</p><p class="dur" data-loc-only="bat" hidden data-ka="7 დღე · 6 ღამე · 4 პადელის დღე">7 days · 6 nights · 4 padel days</p>
           <h3 data-ka="7-დღიანი კემპი">The Seven-Day Camp</h3>
           <div class="price"><small data-ka="საწყისი ფასი">from</small><b data-from>$2,974</b></div>
@@ -2241,7 +2377,7 @@ Please do not upload an updated image here without consultation with the Author.
   document.querySelectorAll('input[name="stay"]').forEach(r=>r.addEventListener("change",()=>{st=r.value;calc()}));
   function calc(){
     const p=PKGS[pkgSel.value];
-    const order=["weekend","week","block"];document.querySelectorAll("[data-from]").forEach((el,ix)=>{const q=PKGS[order[ix%3]];el.textContent=fmt(q.price+STAYS[BASE[GRP()]]*q.nights)});document.querySelectorAll("[data-from-base]").forEach(el=>{el.textContent=fmt(PKGS.week.price+STAYS[BASE[el.dataset.fromBase]]*PKGS.week.nights)});
+    const order=["weekend","week","block"];document.querySelectorAll("[data-from]").forEach((el,ix)=>{const q=PKGS[order[ix%3]];el.textContent=fmt(q.price+STAYS[BASE[GRP()]]*q.nights)});document.querySelectorAll("[data-from-base]").forEach(el=>{el.textContent=fmt(PKGS.week.price+Math.min(...el.dataset.fromBase.split(" ").map(g=>STAYS[BASE[g]]))*PKGS.week.nights)});
     document.querySelectorAll("[data-stay-price]").forEach(el=>{el.textContent=fmt(p.price+STAYS[el.dataset.stayPrice]*p.nights)});
     const r=document.querySelector('[data-stays="'+GRP()+'"] input[name="stay"][value="'+st+'"]')||document.getElementById("st-"+st); if(r&&!r.checked)r.checked=true;
   }
@@ -2725,6 +2861,9 @@ document.addEventListener("sp:lang", () => {
   const ka = () => SP.lang === "ka", T = (en, k) => (ka() ? k : en);
   const onLang = (f) => document.addEventListener("sp:lang", f), onLoc = (f) => document.addEventListener("sp:loc", f);
   const refresh = () => { if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80); };
+  // dates in the visitor's language: "21–27 February 2027" / "21–27 თებერვალი, 2027"
+  const MEN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], MKA0 = ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი", "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"];
+  window.SP_DATE = (en) => { let t = String(en || "").trim().replace(/\s*–\s*/g, "–"); if (!ka()) return t; MEN.forEach((m, i) => { t = t.replace(new RegExp(m, "g"), MKA0[i]); }); return t.replace(/,?\s(\d{4})$/, ", $1"); };
   const GRPLOC = { kac: "kac", amb: "tbs", blt: "tbs", eup: "bat" };
   const LOCNAME = { kac: ["Kachreti", "კაჭრეთი"], tbs: ["Tbilisi", "თბილისი"], bat: ["Batumi", "ბათუმი"] };
   const HOTEL = { kac: "Ambassadori Kachreti Golf Resort", amb: "Hotel Ambassadori Tbilisi", blt: "Artizan Design Hotel", eup: "Euphoria Hotel Batumi" };
@@ -2747,9 +2886,10 @@ document.addEventListener("sp:lang", () => {
     mbarSync();
   }), { rootMargin: "-45% 0px -50% 0px" });
   const io2 = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.target === hero) heroOut = !e.isIntersecting; else if (e.target.id === "book") bookIn = e.isIntersecting; else footIn = e.isIntersecting; mbarSync();
+    if (e.target === hero) heroOut = !e.isIntersecting; else if (e.target.id === "book") bookIn = e.isIntersecting; else { e.isIntersecting ? endIn.add(e.target) : endIn.delete(e.target); footIn = endIn.size > 0; } mbarSync();
   }), { threshold: 0 });
-  [hero, $("#book"), $(".foot")].forEach((el) => el && io2.observe(el));
+  const endIn = new Set();
+  [hero, $("#book"), $(".foot"), $(".h-close"), $(".foot-cta")].forEach((el) => el && io2.observe(el));
   const SECMAP = { experience: "experience", why: "experience", bases: "bases", dest: "bases", venues: "bases", recover: "bases", "kac-stay": "bases", tbilisi: "bases", batumi: "bases", camps: "camps", coaches: "coaches", week: "camps", stay: "camps", explore: "bases", dates: "dates", flights: "dates", faq: "faq", book: "" };
   Object.entries(SECMAP).forEach(([id, nav]) => { const el = document.getElementById(id); if (el) { el.dataset.navsec = nav; io.observe(el); } });
 
@@ -2758,7 +2898,7 @@ document.addEventListener("sp:lang", () => {
   document.addEventListener("focusin", (e) => { if (e.target.matches("input,select,textarea")) { typing = true; mbarSync(); } });
   document.addEventListener("focusout", () => { typing = false; setTimeout(mbarSync, 50); });
   const fromEls = $$("[data-from]"), mp = $("#mbar-p");
-  const syncFrom = () => { if (mp && fromEls[1]) mp.textContent = fromEls[1].textContent; renderCmp(); };
+  const syncFrom = () => { renderCmp(); };
   fromEls.forEach((el) => new MutationObserver(syncFrom).observe(el, { childList: true, characterData: true, subtree: true }));
 
   /* ---------- hero: gentle depth (desktop only) ---------- */
@@ -2813,6 +2953,7 @@ document.addEventListener("sp:lang", () => {
     const recov = [T("Morning", "დილა"), T("Mobility or yoga", "მობილობა ან იოგა"), T("Hotel pool access and a morning mobility or yoga class.", "აუზი სასტუმროში და დილის მობილობა/იოგა.")];
     const wk = $('[data-week="week"]' + (L === "kac" ? ":not([data-loc])" : '[data-loc="' + L + '"]'));
     const day = wk && $$(".day", wk)[1];
+    items.push([T("Morning", "დილა"), T("Breakfast at the hotel", "საუზმე სასტუმროში"), ""]);
     if (L !== "bat") items.push(recov);
     if (day) $$(".slot", day).forEach((s) => { const em = $("em", s), sp = $("span", s); items.push([em ? em.textContent.trim() : "", sp ? sp.textContent.trim() : "", ""]); });
     aday.innerHTML = "";
@@ -2843,7 +2984,11 @@ document.addEventListener("sp:lang", () => {
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const MKA = ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი", "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"];
   rows.forEach((r) => { const w = r.querySelector(".when"), en = (w.dataset.en || w.textContent); const m = MONTHS.findIndex((x) => en.includes(x)); r.dataset.month = m; const a = r.querySelector("[data-pkg]"); r.dataset.len = a ? a.dataset.pkg : ""; });
-  const fromFor = (dest, pkg) => { const q = SP.PKGS[pkg]; if (!q || !dest) return null; const g = dest === "tbs" ? (SP.LOC === "tbs" ? SP.grp() : "amb") : dest === "bat" ? "eup" : "kac"; return q.price + SP.STAYS[SP.BASE[g]] * q.nights; };
+  const LOCGRPS = { kac: ["kac"], tbs: ["amb", "blt"], bat: ["eup"] };
+  const fromFor = (dest, pkg) => { const q = SP.PKGS[pkg]; if (!q || !LOCGRPS[dest]) return null; return Math.min(...LOCGRPS[dest].map((g) => q.price + SP.STAYS[SP.BASE[g]] * q.nights)); };
+  // one source of truth for "from" prices: per person, shared twin room with breakfast, lowest hotel of a destination (or of all destinations)
+  window.SP_FROM = (pkg, dest) => (dest ? fromFor(dest, pkg) : Math.min(...Object.keys(LOCGRPS).map((d) => fromFor(d, pkg))));
+  window.SP_LOCGRPS = LOCGRPS;
   const drawPrices = () => rows.forEach((r) => { let p = r.querySelector(".dpr"); const v = fromFor(r.dataset.dest, r.dataset.len); if (!v) { if (p) p.remove(); return; } if (!p) { p = document.createElement("p"); p.className = "dpr"; const sb = r.querySelector(".seatbar"); sb ? sb.prepend(p) : r.querySelector(".what").after(p); } p.innerHTML = ""; p.append(T("from ", "")); const b = document.createElement("b"); b.textContent = SP.fmt(v); p.append(b, T(" per person", "-დან ერთ ადამიანზე")); });
   let F = { dest: "all", month: "all", len: "all" };
   const applyDates = () => { let n = 0; rows.forEach((r) => { const ok = (F.dest === "all" || r.dataset.dest === F.dest) && (F.month === "all" || r.dataset.month === F.month) && (F.len === "all" || r.dataset.len === F.len); r.classList.toggle("xf", !ok); r.style.display = ok ? "" : "none"; if (ok && !r.hidden) n++; }); let e = $("#dates .dnone"); if (!n && $("#dates .dates")) { if (!e) { e = document.createElement("p"); e.className = "dnone"; $("#dates .dates").after(e); } e.textContent = T("No dates announced for this selection yet.", "ამ არჩევანზე თარიღები ჯერ არ გამოცხადებულა."); } else if (e) e.remove(); refresh(); };
@@ -2883,10 +3028,18 @@ document.addEventListener("sp:lang", () => {
   const err = (el, msg) => { const p = document.createElement("p"); p.className = "wz-err"; p.setAttribute("role", "alert"); p.textContent = msg; (el.closest("label") || el).after(p); el.setAttribute("aria-invalid", "true"); el.focus(); };
   function valid(n) {
     const st = steps[n - 1]; clearErr(st);
-    if (n === 1 && fLoc.value === "eup") { $("#wz-bat").hidden = false; fLoc.focus(); return false; }
-    if (n === 2) { const v = num(fSize); if (!(v >= 1 && v <= 10)) { err(fSize, T("Choose between 1 and 10 players.", "აირჩიე 1-დან 10 მოთამაშემდე.")); return false; } fSize.removeAttribute("aria-invalid"); }
+    if (n === 1) {
+      const loc = GRPLOC[fLoc.value], open = openRows(loc), custom = fPkg.value === "custom", dv = fDates.value.trim();
+      if (custom) { if (!dv) { err(fDates, T("Tell us your preferred dates.", "მიუთითე სასურველი თარიღები.")); return false; } }
+      else if (!open.length) { drawWzDates(); const w = $("#wz-bat"); if (w) { w.hidden = false; w.scrollIntoView({ block: "nearest" }); } return false; }
+      else if (!open.some((r) => rowDate(r) === dv)) { const box = $("#wz-dates"); const p = document.createElement("p"); p.className = "wz-err"; p.setAttribute("role", "alert"); p.textContent = T("Choose your camp dates to continue.", "გასაგრძელებლად აირჩიე კემპის თარიღები."); box.after(p); const b0 = $("button:not(:disabled)", box); if (b0) b0.focus(); return false; }
+    }
+    if (n === 2) { const r0 = openRows(GRPLOC[fLoc.value]).find((r) => rowDate(r) === fDates.value.trim()); if (r0 && fPkg.value !== "custom" && rowPkg(r0) && rowPkg(r0) !== fPkg.value) { err(fPkg, T("These dates are for the " + r0.querySelector(".what").textContent.split("·")[0].trim().replace(/^The /, "") + ". Choose that camp, or go back and pick other dates.", "ეს თარიღები სხვა კემპისაა. აირჩიე შესაბამისი კემპი ან დაბრუნდი და შეცვალე თარიღები.")); return false; } fPkg.removeAttribute("aria-invalid");
+      const v = num(fSize); if (!(v >= 1 && v <= 10)) { err(fSize, T("Choose between 1 and 10 players.", "აირჩიე 1-დან 10 მოთამაშემდე.")); return false; } fSize.removeAttribute("aria-invalid"); }
     return true;
   }
+  const PROGL = [["Destination", "ლოკაცია"], ["Camp", "კემპი"], ["Room", "ნომერი"], ["Contact", "კონტაქტი"]];
+  prog.forEach((b, i) => { const sp = $("span", b); if (sp) { sp.dataset.en = PROGL[i][0]; sp.dataset.ka = PROGL[i][1]; sp.textContent = T(PROGL[i][0], PROGL[i][1]); } });
   function go(n, focus = true) {
     n = Math.max(1, Math.min(4, n)); step = n;
     steps.forEach((s, i) => (s.hidden = i !== n - 1)); const gr = form.closest(".wz-grid"); if (gr) gr.dataset.step = n;
@@ -2899,19 +3052,38 @@ document.addEventListener("sp:lang", () => {
     if (e.target.closest("[data-wz-back]")) { e.preventDefault(); go(step - 1); }
   });
   prog.forEach((b) => b.addEventListener("click", () => { const n = +b.dataset.wzGo; if (n <= step) return go(n); for (let k = step; k < n; k++) if (!valid(k)) return go(k); go(n); }));
-  fLoc.addEventListener("change", () => { $("#wz-bat").hidden = fLoc.value !== "eup"; drawWzDates(); });
+  fLoc.addEventListener("change", () => { const w = $("#wz-bat"); if (w) w.hidden = true; if (fPkg.value !== "custom" && !openRows(GRPLOC[fLoc.value]).some((r) => rowDate(r) === fDates.value.trim())) fDates.value = ""; drawWzDates(); });
+  fPkg.addEventListener("change", () => setTimeout(drawWzDates, 0));
   // steps: enter in a text field moves on instead of submitting early
   form.addEventListener("keydown", (e) => { if (e.key === "Enter" && step < 4 && e.target.matches("input")) { e.preventDefault(); if (valid(step)) go(step + 1); } });
 
+  const rowDate = (r) => { const a = r.querySelector("[data-date]"); return a ? a.dataset.date : r.querySelector(".when").textContent.trim(); };
+  const rowPkg = (r) => { const a = r.querySelector("[data-pkg]"); return a ? a.dataset.pkg : ""; };
+  const openRows = (loc) => { const seen = new Set(); return rows.filter((r) => r.isConnected && r.classList.contains("open-row") && r.dataset.dest === loc).filter((r) => { const k = rowDate(r); if (seen.has(k)) return false; seen.add(k); return true; }); };
+  window.SP_OPENROWS = openRows;
   function drawWzDates() {
     const box = $("#wz-dates"); if (!box) return; const loc = GRPLOC[fLoc.value]; box.innerHTML = "";
-    const list = rows.filter((r) => r.isConnected && r.dataset.dest === loc);
-    if (!list.length) { const p = document.createElement("p"); p.className = "wz-hint"; p.textContent = T("No dates announced for this destination yet. Tell us your preferred dates below.", "ამ ლოკაციაზე თარიღები ჯერ არ გამოცხადებულა. ქვემოთ მიუთითე სასურველი თარიღები."); box.appendChild(p); return; }
-    list.forEach((r) => {
-      const open = r.classList.contains("open-row"), when = r.querySelector(".when").textContent.trim(), what = r.querySelector(".what").textContent.trim();
-      const b = document.createElement("button"); b.type = "button"; b.disabled = !open; b.setAttribute("aria-pressed", String(open && fDates.value === (r.querySelector("[data-date]") || {}).dataset?.date));
-      b.append(when); const sm = document.createElement("small"); sm.textContent = what + " · " + (open ? T("Registration open", "რეგისტრაცია ღიაა") : T("Registration not open yet", "რეგისტრაცია ჯერ არ გახსნილა")); b.appendChild(sm);
-      if (open) b.addEventListener("click", () => { const a = r.querySelector("[data-date]"); fDates.value = a ? a.dataset.date : when; if (a && a.dataset.pkg) { fPkg.value = a.dataset.pkg; fPkg.dispatchEvent(new Event("change", { bubbles: true })); } drawWzDates(); summary(); });
+    const custom = fPkg.value === "custom", open = openRows(loc), dl = fDates.closest("label"), w = $("#wz-bat");
+    // fixed-date camps are chosen from the list; a free date field only for private groups
+    if (dl) { dl.hidden = !custom; dl.style.display = custom ? "" : "none"; const sp = $("span", dl); if (sp) sp.textContent = T("Preferred dates (flexible)", "სასურველი თარიღები (მოქნილი)"); fDates.placeholder = T("e.g. mid-May, 5 days", "მაგ. მაისის შუა რიცხვები, 5 დღე"); }
+    if (w) { w.innerHTML = ""; w.hidden = true; }
+    if (custom) { const p = document.createElement("p"); p.className = "wz-hint"; p.textContent = T("Private or company group: tell us your preferred dates and we'll quote them separately.", "კერძო ან კორპორატიული ჯგუფი: მიუთითე სასურველი თარიღები და ფასს ცალკე შეგითანხმებთ."); box.appendChild(p); if (open.length) { const bk = document.createElement("button"); bk.type = "button"; bk.className = "link"; bk.textContent = T("Or choose an open camp date", "ან აირჩიე ღია კემპის თარიღი"); bk.addEventListener("click", () => { fPkg.value = (open[0].querySelector("[data-pkg]") || {}).dataset?.pkg || "week"; fDates.value = ""; fPkg.dispatchEvent(new Event("change", { bubbles: true })); drawWzDates(); summary(); }); box.appendChild(bk); } return; }
+    if (!open.length) {
+      const d = document.createElement("div"); d.className = "wz-soon";
+      const h = document.createElement("p"); h.className = "wz-soon-h"; h.textContent = LOCNAME[loc][ka() ? 1 : 0] + " · " + T("Coming soon", "მალე");
+      const t = document.createElement("p"); t.textContent = T("Be the first to know when dates open.", "პირველმა გაიგე, როცა თარიღები გაიხსნება.");
+      const wb = document.createElement("button"); wb.type = "button"; wb.className = "btn ghost"; wb.dataset.waitlist = ""; wb.dataset.dest = loc; wb.dataset.pkg = fPkg.value; wb.dataset.what = LOCNAME[loc][ka() ? 1 : 0]; wb.textContent = T("Join the waitlist", "მოლოდინის სიაში ჩაწერა");
+      const pg = document.createElement("button"); pg.type = "button"; pg.className = "link"; pg.textContent = T("Planning a private group? Send your preferred dates", "გეგმავ კერძო ჯგუფს? მოგვწერე სასურველი თარიღები");
+      pg.addEventListener("click", () => { fPkg.value = "custom"; fPkg.dispatchEvent(new Event("change", { bubbles: true })); drawWzDates(); summary(); });
+      d.append(h, t, wb, pg); box.appendChild(d); return;
+    }
+    if (open.length === 1 && !fDates.value.trim()) { fDates.value = rowDate(open[0]); const pk = rowPkg(open[0]); if (pk && fPkg.value !== pk) { fPkg.value = pk; fPkg.dispatchEvent(new Event("change", { bubbles: true })); } }
+    open.forEach((r) => {
+      const dv = rowDate(r), what = r.querySelector(".what").textContent.trim(), on = fDates.value.trim() === dv;
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", String(on));
+      const wh = document.createElement("span"); wh.className = "wzd-when"; wh.textContent = window.SP_DATE ? SP_DATE(dv) : dv; b.appendChild(wh);
+      const sm = document.createElement("small"); sm.textContent = what + " · " + T("Registration open", "რეგისტრაცია ღიაა"); b.appendChild(sm);
+      b.addEventListener("click", () => { fDates.value = dv; const pk = rowPkg(r); if (pk && fPkg.value !== pk) { fPkg.value = pk; fPkg.dispatchEvent(new Event("change", { bubbles: true })); } clearErr(steps[0]); drawWzDates(); summary(); });
       box.appendChild(b);
     });
   }
@@ -2922,7 +3094,7 @@ document.addEventListener("sp:lang", () => {
     const dl = $("#wz-dl"); if (!dl) return; const i = ka() ? 1 : 0, g = fLoc.value, loc = GRPLOC[g], pk = fPkg.value, q = SP.PKGS[pk], room = fRoom.value;
     const n = Math.max(0, Math.min(14, num(fxb) || 0)) + Math.max(0, Math.min(14, num(fxa) || 0)), players = num(fSize) || 0;
     const opt = (sel) => (sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "—");
-    const rowsD = [[T("Destination", "ლოკაცია"), LOCNAME[loc][i] + (g === "eup" ? T(" (registration not open yet)", " (რეგისტრაცია ჯერ არ გახსნილა)") : "")], [T("Dates", "თარიღები"), fDates.value.trim() || "—"], [T("Camp", "კემპი"), opt(fPkg) + (PKN[pk] ? " · " + PKN[pk][i] : "")], [T("Players", "მოთამაშეები"), players ? String(players) : "—"], [T("Hotel", "სასტუმრო"), room === "own" ? T("Own accommodation", "საკუთარი საცხოვრებელი") : HOTEL[g]], [T("Room", "ნომერი"), room === "own" ? "—" : opt(fRoom)]];
+    const rowsD = [[T("Destination", "ლოკაცია"), LOCNAME[loc][i] + (!openRows(loc).length && pk !== "custom" ? T(" · coming soon", " · მალე") : "")], [T("Dates", "თარიღები"), fDates.value.trim() ? (window.SP_DATE ? SP_DATE(fDates.value.trim()) : fDates.value.trim()) + (pk === "custom" ? T(" (preferred)", " (სასურველი)") : "") : T("Choose dates", "აირჩიე თარიღები")], [T("Camp", "კემპი"), opt(fPkg) + (PKN[pk] ? " · " + PKN[pk][i] : "")], [T("Players", "მოთამაშეები"), players ? String(players) : "—"], [T("Hotel", "სასტუმრო"), room === "own" ? T("Own accommodation", "საკუთარი საცხოვრებელი") : HOTEL[g]], [T("Room", "ნომერი"), room === "own" ? "—" : opt(fRoom)]];
     let pp = null;
     if (q) {
       const night = room === "own" ? 0 : SP.STAYS[room] || 0, acc = night * q.nights, extra = room === "own" ? 0 : night * n;
@@ -2940,11 +3112,17 @@ document.addEventListener("sp:lang", () => {
       set(tot, players ? SP_MUL(d, players) : "—");
     } else { set(ppEl, SP.fmt(pp)); set(tot, players ? SP_MUL(pp, players) : "—"); }
     if (pl) { pl.hidden = !PROMO; if (PROMO) pl.textContent = T("Promo code " + PROMO.code + " · −" + PROMO.pct + "%", "პრომოკოდი " + PROMO.code + " · −" + PROMO.pct + "%"); }
-    if (PROMO) rowsD.push([T("Promo code", "პრომოკოდი"), PROMO.code + " (−" + PROMO.pct + "%)"]);
+    if (PROMO && pp != null) { const d0 = Math.round(pp * (100 - PROMO.pct) / 100); rowsD.push([T("Before discount", "ფასდაკლებამდე"), SP.fmt(pp) + T(" per person", " ერთ ადამიანზე")], [T("Promo code", "პრომოკოდი") + " " + PROMO.code, "−" + PROMO.pct + "% · −" + SP.fmt(pp - d0) + T(" per person", " ერთ ადამიანზე")]); }
+    else if (PROMO) rowsD.push([T("Promo code", "პრომოკოდი"), PROMO.code + " (−" + PROMO.pct + "%)"]);
     let sv = $("#wz-save"); if (!sv && ppEl) { sv = document.createElement("small"); sv.id = "wz-save"; sv.className = "wz-save"; ppEl.after(sv); }
     if (sv) { const on = !!(PROMO && pp != null); sv.hidden = !on; if (on) { const d = Math.round(pp * (100 - PROMO.pct) / 100), k = players > 1 ? players : 1; sv.textContent = T("You save ", "დაზოგავ ") + SP.fmt((pp - d) * k) + (players > 1 ? T(" in total", " ჯამში") : T(" per person", " ერთ ადამიანზე")); } }
     window.SP_PROMO = PROMO; document.dispatchEvent(new Event("sp:promo"));
-    dl.innerHTML = ""; rowsD.forEach(([a, b]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = a; dd.textContent = b; dl.append(dt, dd); });
+    const EDIT = [1, 1, 2, 2, 3, 3];
+    dl.innerHTML = ""; rowsD.forEach(([a, b], ix) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = a; dd.textContent = b;
+      const gs = EDIT[ix] || (/Extra|დამატებით/.test(a) ? 3 : 0); if (gs) { const e = document.createElement("button"); e.type = "button"; e.className = "wz-edit"; e.textContent = T("Edit", "შეცვლა"); e.setAttribute("aria-label", T("Edit ", "შეცვლა: ") + a); e.addEventListener("click", () => go(gs)); dd.appendChild(e); }
+      dl.append(dt, dd); });
+    let as = $("#wz-assure"); if (!as) { as = document.createElement("p"); as.id = "wz-assure"; as.className = "wz-assure"; const sumEl = dl.closest(".wz-sum") || dl.parentElement; sumEl.appendChild(as); }
+    as.textContent = ""; const a1 = document.createElement("b"); a1.textContent = T("No payment required today.", "დღეს გადახდა არ არის საჭირო."); as.append(a1, " " + T("We’ll confirm your availability and final quote within 24 hours.", "ადგილებს და საბოლოო ფასს 24 საათში დაგიდასტურებთ."));
     if (totL) totL.textContent = T("Estimated total", "სავარაუდო ჯამი") + (players ? " · " + players + " × " : "");
     const inc = $("#wz-inc"); if (inc) { inc.innerHTML = ""; if (q) { const d = SP.pd(pk); (d && d.inc || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t[i]; inc.appendChild(li); }); } }
   }
@@ -3069,7 +3247,7 @@ document.addEventListener("sp:lang", () => {
       const set = (id, v) => { const el = F(id); if (el) el.textContent = v; };
       set("cp-dur", (d.dur || [])[i] || ""); set("cp-intro", (d.intro || [])[i] || "");
       const g = SP.grp(); set("cp-from", SP.fmt(q.price + SP.STAYS[SP.BASE[g]] * q.nights));
-      set("cp-where", T({ kac: "Kachreti", tbs: "Tbilisi", bat: "Batumi" }[SP.LOC], { kac: "კაჭრეთი", tbs: "თბილისი", bat: "ბათუმი" }[SP.LOC]));
+      set("cp-where", T({ kac: "Kachreti", tbs: "Tbilisi", bat: "Batumi" }[SP.LOC], { kac: "კაჭრეთი", tbs: "თბილისი", bat: "ბათუმი" }[SP.LOC]) + " · " + ({ kac: "Ambassadori Kachreti", amb: "Hotel Ambassadori Tbilisi", blt: "Artizan Design Hotel", eup: "Euphoria Hotel Batumi" }[SP.grp()] || "") + T(", shared twin room with breakfast", ", ორადგილიანი ნომერი, საუზმით"));
       const ul = F("cp-inc"); if (ul) { ul.innerHTML = ""; (d.inc || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t[i]; ul.appendChild(li); }); }
     };
     rc(); document.addEventListener("sp:loc", () => setTimeout(rc, 0)); document.addEventListener("sp:lang", () => setTimeout(rc, 0));
@@ -3282,12 +3460,29 @@ document.addEventListener("sp:lang", () => {
       el.append(s, " ", SP.fmt(d)); el.title = T("With code " + r.code, "კოდით " + r.code);
     });
   }
+  // the phone bar names the next camp you can actually reserve (or says "coming soon" on a destination without open dates)
+  const LOCN2 = { kac: ["Kachreti", "კაჭრეთი"], tbs: ["Tbilisi", "თბილისი"], bat: ["Batumi", "ბათუმი"] };
   function mbar() {
-    const lab = $("#mbar small"), pr = F("mbar-p"); if (!lab || !pr) return;
-    const st = getJ("sp-state", {}), k = B.dataset.pkg || (st.f && st.f["f-pkg"]) || "week"; if (!SP.PKGS[k]) return;
-    const en = { weekend: "5-day camp from", week: "7-day camp from", block: "10-day camp from" }[k], kk = { weekend: "5-დღიანი კემპი", week: "7-დღიანი კემპი", block: "10-დღიანი კემპი" }[k];
-    lab.dataset.en = en; lab.dataset.ka = kk; lab.textContent = T(en, kk);
-    const r = ref(), v = ppOf(k); pr.textContent = SP.fmt(r ? Math.round((v * (100 - r.pct)) / 100) : v);
+    const bar = F("mbar"); if (!bar || !window.SP_OPENROWS || !window.SP_FROM) return;
+    const lab = $("small", bar), pr = F("mbar-p"), a = $("a", bar), span = a && $("span", a); if (!lab || !pr || !a) return;
+    let dd = $(".mb-when", bar); if (!dd) { dd = document.createElement("span"); dd.className = "mb-when"; pr.after(dd); }
+    const pageLoc = B.dataset.page && B.dataset.page.startsWith("dest ") ? B.dataset.loc : null, i = ka() ? 1 : 0;
+    const locs = pageLoc ? [pageLoc] : ["tbs", "kac", "bat"];
+    let row = null, loc = null; for (const l of locs) { const r = SP_OPENROWS(l)[0]; if (r) { row = r; loc = l; break; } }
+    bar.classList.toggle("mb-soon", !row);
+    if (row) {
+      const rl = row.querySelector("[data-date]"), pk = (rl && rl.dataset.pkg) || "week", v = SP_FROM(pk, loc), r = ref();
+      lab.textContent = T("Next camp · ", "შემდეგი კემპი · ") + LOCN2[loc][i];
+      pr.textContent = SP.fmt(r ? Math.round((v * (100 - r.pct)) / 100) : v); pr.hidden = false;
+      dd.textContent = window.SP_DATE ? SP_DATE(rl.dataset.date) : rl.dataset.date;
+      if (span) span.textContent = T("Plan your trip", "დაგეგმე მოგზაურობა");
+      a.removeAttribute("data-waitlist"); a.onclick = (e) => { e.preventDefault(); rl.click(); };
+    } else {
+      lab.textContent = LOCN2[pageLoc][i]; pr.hidden = true;
+      dd.textContent = T("Coming soon", "მალე");
+      if (span) span.textContent = T("Join the waitlist", "მოლოდინის სიაში");
+      a.dataset.waitlist = ""; a.dataset.dest = pageLoc; a.dataset.what = LOCN2[pageLoc][i]; a.onclick = null;
+    }
   }
   document.addEventListener("sp:loc", () => setTimeout(() => { perDay(); refPrices(); mbar(); }, 0));
   document.addEventListener("sp:lang", () => setTimeout(() => { perDay(); refPrices(); mbar(); fillExc(); }, 0));
@@ -3431,7 +3626,7 @@ document.addEventListener("sp:lang", () => {
     if (!best && !loc0 && !len0 && openRows[0]) best = openRows[0];
     const k = best ? best.pkg || pkg : pkg, soon = !best ? rows.find((r) => fits(r) && r.dest === loc && r.pkg === k) : null;
     const alt = !best ? openRows[0] : null;
-    const prevLoc = SP.LOC, prevHot = SP.HOT; SP.setLoc(loc, HOT0[loc]); const d = SP.pd(k) || {}; const price = SP.PKGS[k].price + (SP.STAYS[SP.BASE[HOT0[loc]]] || 0) * SP.PKGS[k].nights; SP.setLoc(prevLoc, prevHot);
+    const prevLoc = SP.LOC, prevHot = SP.HOT; SP.setLoc(loc, HOT0[loc]); const d = SP.pd(k) || {}; const price = window.SP_FROM ? SP_FROM(k, loc) : SP.PKGS[k].price + (SP.STAYS[SP.BASE[HOT0[loc]]] || 0) * SP.PKGS[k].nights; SP.setLoc(prevLoc, prevHot);
     const why = [];
     if (loc0) why.push(T({ kac: "a resort with courts, gym, pools and spa in one place", tbs: "city life and culture around the court", bat: "the sea and the Black Sea coast" }[loc0], { kac: "კურორტი, სადაც კორტები, დარბაზი, აუზები და სპა ერთადაა", tbs: "ქალაქი და კულტურა კორტის გარშემო", bat: "ზღვა და შავი ზღვის სანაპირო" }[loc0]));
     if (goal === "improve" && k === "block") why.push(T("the most coaching hours", "ყველაზე მეტი ვარჯიშის საათი"));
@@ -3447,7 +3642,7 @@ document.addEventListener("sp:lang", () => {
     const h = el("h2", "", (d.title ? d.title[ka() ? 1 : 0] : "") + " · " + LOCN[loc][ka() ? 1 : 0]); h.id = "qz-h"; h.tabIndex = -1; wrap.append(h);
     if (d.dur) wrap.append(el("p", "qz-dur", d.dur[ka() ? 1 : 0]));
     if (why.length) wrap.append(el("p", "qz-why", T("Why: ", "რატომ: ") + why.join(", ") + "."));
-    const pr = el("p", "qz-price"); pr.append(el("small", "", T("From, per person", "საწყისი ფასი ერთ ადამიანზე") + " "), el("b", "", SP.fmt(price))); wrap.append(pr);
+    const pr = el("p", "qz-price"); pr.append(el("small", "", T("From, per person", "საწყისი ფასი ერთ ადამიანზე") + " "), el("b", "", SP.fmt(price) + T("", "-დან"))); wrap.append(pr);
     const when = best ? best.when : soon ? soon.when : "";
     wrap.append(el("p", "qz-when", best ? T("Next date: ", "უახლოესი თარიღი: ") + when + " · " + T("Registration open", "რეგისტრაცია ღიაა")
       : soon ? T("Next date: ", "უახლოესი თარიღი: ") + when + " · " + T("Coming soon", "მალე") : T("No dates announced for this combination yet.", "ამ არჩევანზე თარიღები ჯერ გამოცხადებული არ არის.")));
@@ -3786,7 +3981,7 @@ document.addEventListener("sp:lang", () => {
   }
 
   /* ---------- homepage: symbol first, full logo once past the hero ---------- */
-  const lg = $(".logo.lg-morph"), hero = F("hero");
+  const lg = $(".logo.lg-morph"), hero = $("#hero .hero-logo") || F("hero");
   if (lg && hero && "IntersectionObserver" in window) {
     const nav = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 72;
     new IntersectionObserver((es) => B.classList.toggle("past-hero", !es[0].isIntersecting), { rootMargin: "-" + nav + "px 0px 0px 0px", threshold: 0 }).observe(hero);
@@ -3819,6 +4014,70 @@ document.addEventListener("sp:lang", () => {
   ["lang-en", "lang-ka"].forEach((id) => { const b = F(id); if (b) b.addEventListener("click", () => {
     if (RM) return; const m = $("main"); if (!m) return; m.classList.remove("lang-in"); void m.offsetWidth; m.classList.add("lang-in"); setTimeout(() => m.classList.remove("lang-in"), 320);
   }, true); });
+})();
+
+</script>
+<script>/* SUN · SET accuracy layer (Jan 2027): every destination shows its own dates, prices and actions.
+   Prices come only from window.SP through SP_FROM (premium.js); nothing is recalculated differently. */
+(() => {
+  const SP = window.SP; if (!SP || !window.SP_FROM) return;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const B = document.body, ka = () => SP.lang === "ka", T = (en, k) => (ka() ? k : en);
+  const LOCN = { kac: ["Kachreti", "კაჭრეთი"], tbs: ["Tbilisi", "თბილისი"], bat: ["Batumi", "ბათუმი"] };
+  const pageLoc = B.dataset.page && B.dataset.page.startsWith("dest ") ? B.dataset.loc : null;
+  const curLoc = () => pageLoc || SP.LOC;
+  const refPct = () => { try { const r = JSON.parse(sessionStorage.getItem("sp-ref") || "null"); return r && r.pct ? +r.pct : 0; } catch (e) { return 0; } };
+  const money = (v) => SP.fmt(refPct() ? Math.round((v * (100 - refPct())) / 100) : v);
+
+  /* homepage camp rows: lowest price across destinations */
+  function lows() { $$("[data-low]").forEach((b) => { const v = SP_FROM(b.dataset.low); if (isFinite(v)) b.textContent = money(v); }); }
+
+  /* "next camp" lines inside camp cards: only dates of the destination being shown */
+  function nexts() {
+    const loc = curLoc(), open = window.SP_OPENROWS ? SP_OPENROWS(loc) : [];
+    const all = $$("#sp-dates-src .date-row, #dates .date-row").filter((r) => r.dataset.dest === loc);
+    $$("[data-next]").forEach((p) => {
+      const pk = p.dataset.next, row = open.find((r) => (r.querySelector("[data-pkg]") || {}).dataset?.pkg === pk);
+      const soon = !row && all.find((r) => (r.querySelector("[data-pkg]") || {}).dataset?.pkg === pk);
+      p.textContent = ""; p.classList.toggle("is-open", !!row); p.classList.toggle("is-soon", !row);
+      const dot = document.createElement("i"), lab = document.createElement("span"), when = document.createElement("b"), st = document.createElement("span");
+      if (row) { lab.textContent = T("Next camp:", "შემდეგი კემპი:"); const d = row.querySelector("[data-date]"); when.textContent = SP_DATE(d ? d.dataset.date : row.querySelector(".when").textContent); st.textContent = "· " + T("Registration open", "რეგისტრაცია ღიაა"); }
+      else { lab.textContent = LOCN[loc][ka() ? 1 : 0] + " ·"; when.textContent = T("Coming soon", "მალე"); st.textContent = soon ? "· " + SP_DATE((soon.querySelector(".when") || {}).textContent || "") : T("Be the first to know when dates open.", "პირველმა გაიგე, როცა თარიღები გაიხსნება."); }
+      p.append(dot, lab, when, st);
+      // the card's action: reserve only when this camp is open here
+      const card = p.closest("article, .pkg"); const acts = card && $(".acts", card); if (!acts) return;
+      let btn = $("a.btn.solid, button.btn.solid", acts), wl = $(".acts-wl", acts);
+      if (!wl) { wl = document.createElement("button"); wl.type = "button"; wl.className = "btn ghost acts-wl"; wl.dataset.waitlist = ""; acts.prepend(wl); }
+      wl.dataset.dest = loc; wl.dataset.pkg = pk; wl.dataset.what = (card.querySelector("h3") || {}).textContent || ""; wl.textContent = T("Join the waitlist", "მოლოდინის სიაში ჩაწერა");
+      wl.hidden = !!row; if (btn) { btn.hidden = !row; if (row) { const d = row.querySelector("[data-date]"); if (d) btn.dataset.date = d.dataset.date; btn.textContent = T("Reserve your spot", "დაჯავშნე ადგილი"); } }
+    });
+    $$(".bsoon").forEach((b) => (b.hidden = true));
+  }
+
+  /* destination pages: their own dates only */
+  function destDates() {
+    if (!pageLoc) return;
+    $$("#dates .date-row").forEach((r) => { if (r.dataset.dest !== pageLoc) { r.hidden = true; r.style.display = "none"; } });
+    $$("#dates .sample-note").forEach((n) => (n.hidden = true));
+    const box = $("#dates .dates"); if (box && !$$(".date-row", box).some((r) => !r.hidden)) {
+      let e = $(".d-soon", box); if (!e) { e = document.createElement("div"); e.className = "d-soon"; box.appendChild(e); }
+      e.innerHTML = ""; const h = document.createElement("p"); h.className = "d-soon-h"; h.textContent = T("Coming soon", "მალე");
+      const t = document.createElement("p"); t.textContent = T("Be the first to know when dates open.", "პირველმა გაიგე, როცა თარიღები გაიხსნება.");
+      const w = document.createElement("button"); w.type = "button"; w.className = "btn ghost"; w.dataset.waitlist = ""; w.dataset.dest = pageLoc; w.dataset.what = LOCN[pageLoc][ka() ? 1 : 0]; w.textContent = T("Join the waitlist", "მოლოდინის სიაში ჩაწერა");
+      e.append(h, t, w);
+    }
+    const more = $("#dates .more-l a, #dates a[href='/dates']"); if (more) more.hidden = false;
+  }
+
+  /* dates in Georgian */
+  function dates() { $$(".date-row .when, .wz-dates .wzd-when").forEach((w) => { if (!w.dataset.en0) w.dataset.en0 = w.dataset.en || w.textContent.trim(); w.textContent = SP_DATE(w.dataset.en0); }); }
+
+  /* one text link arrow helper for "view all" style links is in CSS */
+  const all = () => { lows(); nexts(); destDates(); dates(); };
+  all();
+  ["sp:loc", "sp:lang", "sp:promo", "sp:cur"].forEach((e) => document.addEventListener(e, () => setTimeout(all, 20)));
+  $$("[data-cur-sel]").forEach((s) => s.addEventListener("change", () => setTimeout(all, 60)));
+  addEventListener("load", () => setTimeout(all, 50));
 })();
 
 </script>
