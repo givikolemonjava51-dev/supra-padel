@@ -179,7 +179,7 @@ const DEFAULTS={
   usdEur:1,
   cardFee:3,
   margin:40,
-  sell:{weekend:1116,week:2002,block:2814},
+  sell:{weekend:1283,week:2302,block:3236}, /* +15% (Giviko 2027-01-01) */
   nights:{weekend:4,week:6,block:9},
   hotel:{breakfastCostGEL:0,discount:30,rooms:{
     std2:{name:"Deluxe Twin (2)",cost:151.6,occ:2},
@@ -494,9 +494,9 @@ function dirty(){$("save-status").textContent="შეუნახავი ც�
 $("save").addEventListener("click",async()=>{
   S.fx=num($("sc-fx").value,3);
   const payload=JSON.parse(JSON.stringify({usdEur:S.usdEur,fx:S.fx,cardFee:S.cardFee,margin:S.margin,extras:S.extras,sell:S.sell,nights:S.nights,locs:S.locs}));
-  try{localStorage.setItem("sp-admin-loc-14",JSON.stringify(payload))}catch(e){}
+  try{localStorage.setItem("sp-admin-loc-15",JSON.stringify(payload))}catch(e){}
   if(!db){$("save-status").textContent="შენახულია ამ ბრაუზერში (სერვერი მიუწვდომელია)";return}
-  try{await db.doc("admin/settings-loc-14").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
+  try{await db.doc("admin/settings-loc-15").set(payload);$("save-status").textContent="შენახულია";$("save-status").className="status ok"}
   catch(e){$("save-status").textContent="ვერ შეინახა: "+(e&&e.code||"შეცდომა")+". სცადე თავიდან.";$("save-status").className="status neg"}
 });
 $("reset").addEventListener("click",()=>{S=clone(DEFAULTS);bind();$("sc-fx").value=S.fx.toFixed(2);buildTables();render();dirty()});
@@ -509,17 +509,20 @@ const OLD=x=>{if(x&&x.locs){if(x.locs.amb)delete x.locs.amb.hotel;if(x.locs.blt)
 const OLD12=x=>{if(x&&x.locs&&x.locs.bat)delete x.locs.bat.hotel;return x};
 /* settings saved in euros (loc-13 and older): keep GEL costs, quantities, margin; drop the euro prices (hotel tables, program prices); GEL rate becomes per $ */
 const OLD13=x=>{if(x&&typeof x==="object"){if(x.locs)for(const l in x.locs)if(x.locs[l])delete x.locs[l].hotel;delete x.sell;delete x.usdEur;if(x.fx)x.fx=Math.round(x.fx/1.0678*100)/100}return x};
-try{const l14=localStorage.getItem("sp-admin-loc-14");if(l14){apply(JSON.parse(l14))}else{const l=localStorage.getItem("sp-admin-loc-13")||null,o12=l?null:localStorage.getItem("sp-admin-loc-12"),o=l||o12?null:(localStorage.getItem("sp-admin-loc-11")||localStorage.getItem("sp-admin-loc-10"));apply(l?OLD13(JSON.parse(l)):o12?OLD13(JSON.parse(o12)):o?OLD13(JSON.parse(o)):null)}}catch(e){apply(null)}
+/* loc-14 saves: keep everything except the program prices (raised 15% on 2027-01-01) */
+const OLD14=x=>{if(x&&typeof x==="object")delete x.sell;return x};
+try{const l15=localStorage.getItem("sp-admin-loc-15"),l14=l15?null:localStorage.getItem("sp-admin-loc-14");if(l15){apply(JSON.parse(l15))}else if(l14){apply(OLD14(JSON.parse(l14)))}else{const l=localStorage.getItem("sp-admin-loc-13")||null,o12=l?null:localStorage.getItem("sp-admin-loc-12"),o=l||o12?null:(localStorage.getItem("sp-admin-loc-11")||localStorage.getItem("sp-admin-loc-10"));apply(l?OLD13(JSON.parse(l)):o12?OLD13(JSON.parse(o12)):o?OLD13(JSON.parse(o)):null)}}catch(e){apply(null)}
 (async()=>{
   const c=window.claude;db=c&&c.use?await c.use("db"):null;
   if(!db){$("status").textContent="ლოკალური რეჟიმი: ცვლილებები ინახება ამ ბრაუზერში";return}
   const t=setTimeout(()=>{$("status").textContent="სერვერი არ პასუხობს, ნაჩვენებია საწყისი მნიშვნელობები"},10000);
-  try{let snap=await db.doc("admin/settings-loc-14").get(),old=false,eu=false;clearTimeout(t);
+  try{let snap=await db.doc("admin/settings-loc-15").get(),old=false,eu=false,o14=false;clearTimeout(t);
+    if(!snap.exists){snap=await db.doc("admin/settings-loc-14").get();o14=snap.exists}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-13").get();eu=snap.exists}
     let o12=false;if(!snap.exists){snap=await db.doc("admin/settings-loc-12").get();o12=snap.exists}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-11").get();old=true}
     if(!snap.exists){snap=await db.doc("admin/settings-loc-10").get();old=true}
-    if(snap.exists){const dd=snap.data();apply(old||o12||eu?OLD13(dd):dd);$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
+    if(snap.exists){const dd=snap.data();apply(old||o12||eu?OLD13(dd):o14?OLD14(dd):dd);$("status").textContent="პარამეტრები ჩაიტვირთა"}else $("status").textContent="საწყისი მნიშვნელობები (ჯერ არ შეგინახავს)";
     $("status").className="status ok"}
   catch(e){clearTimeout(t);$("status").textContent="ვერ ჩაიტვირთა: "+(e&&e.code||"შეცდომა")}
 })();
