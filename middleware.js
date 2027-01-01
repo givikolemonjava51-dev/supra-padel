@@ -1,6 +1,6 @@
 // Password-protects the internal pricing page (/admin) with HTTP Basic Auth.
 // Login and password come from the Vercel env vars ADMIN_USER and ADMIN_PASSWORD.
-export const config = { matcher: ["/admin", "/admin.html", "/admin/:path*"] };
+export const config = { matcher: ["/admin", "/admin.html", "/admin/:path*", "/api/admin/:path*"] };
 
 export default function middleware(request) {
   const user = process.env.ADMIN_USER || "supra";

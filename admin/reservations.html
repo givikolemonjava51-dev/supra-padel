@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>SUN · SET · Reservation requests</title>
+<style>
+:root{--ink:#1d241c;--soft:#5d6358;--line:#ddd3c0;--bg:#f5efe3;--terra:#b5532f;--forest:#1f2b20}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--forest);color:#f5efe3;padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}header a{color:#e9c9a5}
+main{padding:20px 24px;max-width:1500px;margin:auto}h2{font:500 1.3rem Georgia,serif;margin:28px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fffaf1;border:1px solid var(--line)}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:#f0e7d6;position:sticky;top:0}
+td small{color:var(--soft);display:block}select,input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:#fff;max-width:120px}
+button{font:inherit;background:var(--terra);color:#fff;border:0;border-radius:4px;padding:5px 10px;cursor:pointer}button:disabled{opacity:.5}
+.note{color:var(--soft);max-width:80ch}.flag{color:#a33;font-weight:600}.wrap{overflow:auto;max-height:70vh}
+.msg{padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:4px;margin:12px 0}
+</style></head><body>
+<header><b>SUN · SET</b><span>Reservation requests &amp; partner tracking</span><a href="/admin">← Pricing sheet</a><button id="reload" type="button">Reload</button></header>
+<main>
+<p class="note">Requests from the website, newest first. A request is not a booking: confirm availability and the price with the guest yourself.
+Commission = <span id="cpct">10</span>% of the <b>amount paid</b> (after the guest's discount), counted only for confirmed or paid bookings. Marking a commission "paid" only records it here; this site never moves money.</p>
+<div id="msg" class="msg" hidden></div>
+<h2>Requests</h2>
+<div class="wrap"><table><thead><tr><th>Ref / date</th><th>Guest</th><th>Camp &amp; stay</th><th>Players</th><th>Code</th><th>Estimate</th><th>Status</th><th>Amount paid ($)</th><th>Commission</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Partners</h2>
+<table><thead><tr><th>Partner / code</th><th>Requests</th><th>Confirmed</th><th>Amount paid</th><th>Guest discounts</th><th>Eligible commission</th><th>Commission marked paid</th></tr></thead><tbody id="prows"></tbody></table>
+<h2>Partner enquiries</h2>
+<table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Channel / club</th><th>Message</th></tr></thead><tbody id="erows"></tbody></table>
+</main>
+<script>
+const $=(s)=>document.querySelector(s), money=(n)=>"$"+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const ST=["new","contacted","confirmed","paid","cancelled"], CS=["pending","approved","paid","void"];
+function sel(opts,v){const s=el("select");opts.forEach(o=>{const x=el("option",o);x.value=o;if(o===v)x.selected=true;s.append(x)});return s}
+function msg(t){const m=$("#msg");m.textContent=t;m.hidden=!t}
+async function load(){
+  msg("Loading…");
+  const r=await fetch("/api/admin/reservations",{cache:"no-store"}); const j=await r.json().catch(()=>({}));
+  if(!r.ok){msg(j.error==="not_configured"?"Storage isn't connected yet (BLOB_READ_WRITE_TOKEN missing).":"Couldn't load ("+r.status+").");return}
+  msg(""); $("#cpct").textContent=j.commissionPct;
+  const tb=$("#rows"); tb.innerHTML="";
+  if(!j.reservations.length){const tr=el("tr");const td=el("td","No requests yet.");td.colSpan=10;tr.append(td);tb.append(tr)}
+  j.reservations.forEach(r=>{
+    const tr=el("tr"), c=(...n)=>{const td=el("td");n.forEach(x=>td.append(typeof x==="string"?el("div",x):x));tr.append(td);return td};
+    c(el("b",r.ref),el("small",new Date(r.at).toLocaleString()));
+    c(r.name,el("small",r.email),el("small",r.phone||""),r.message?el("small","“"+r.message+"”"):"");
+    c(r.pkgLabel,el("small",r.hotelLabel+" · "+r.roomLabel),el("small","Dates: "+(r.dates||"—")),el("small","Extra nights: "+r.extraNightsBefore+" / "+r.extraNightsAfter));
+    c(String(r.players));
+    c(r.code?r.code:"—",el("small",r.codeSource||""),r.rejectedCodes&&r.rejectedCodes.length?el("small","ignored: "+r.rejectedCodes.join(", ")):"");
+    c(r.price?money(r.price.total):"Quoted separately",r.price&&r.price.discount?el("small","discount "+money(r.price.discount)):"",r.priceMismatch?el("small","page showed "+money(r.shownTotal),"flag"):"");
+    const s1=sel(ST,r.status); c(s1);
+    const amt=el("input"); amt.type="number"; amt.min="0"; amt.step="0.01"; amt.value=r.amountPaid||0; c(amt);
+    const s2=r.code?sel(CS,r.commissionStatus||"pending"):null; c(money(r.commission),s2||"");
+    const b=el("button","Save"); b.type="button"; c(b);
+    b.onclick=async()=>{b.disabled=true;const body={ref:r.ref,status:s1.value,amountPaid:amt.value};if(s2)body.commissionStatus=s2.value;
+      const x=await fetch("/api/admin/reservations",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+      b.disabled=false; if(x.ok){load()}else{const e=await x.json().catch(()=>({}));msg("Not saved: "+(e.error||x.status))}};
+    tb.append(tr);
+  });
+  const pb=$("#prows"); pb.innerHTML="";
+  if(!j.partners.length){const tr=el("tr");const td=el("td","No requests with a code yet.");td.colSpan=7;tr.append(td);pb.append(tr)}
+  j.partners.forEach(p=>{const tr=el("tr");[p.code,p.reservations,p.confirmed,money(p.amountPaid),money(p.discount),money(p.commission),money(p.commissionPaid)].forEach(v=>tr.append(el("td",String(v))));pb.append(tr)});
+  const eb=$("#erows"); eb.innerHTML="";
+  j.enquiries.forEach(e=>{const tr=el("tr");[new Date(e.at).toLocaleString(),e.name,e.email,e.link||"",e.message||""].forEach(v=>tr.append(el("td",v)));eb.append(tr)});
+}
+$("#reload").onclick=load; load();
+</script></body></html>
