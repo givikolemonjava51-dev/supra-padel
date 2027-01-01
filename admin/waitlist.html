@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>SUN · SET · Waitlist</title>
+<style>
+:root{--ink:#1d241c;--soft:#5d6358;--line:#ddd3c0;--bg:#f5efe3;--terra:#b5532f;--forest:#1f2b20}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--forest);color:#f5efe3;padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}header a{color:#e9c9a5}
+main{padding:20px 24px;max-width:1500px;margin:auto}h2{font:500 1.3rem Georgia,serif;margin:28px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fffaf1;border:1px solid var(--line)}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:#f0e7d6;position:sticky;top:0}
+td small{color:var(--soft);display:block}select,input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:#fff}
+button{font:inherit;background:var(--terra);color:#fff;border:0;border-radius:4px;padding:5px 10px;cursor:pointer}button:disabled{opacity:.5}
+.note{color:var(--soft);max-width:90ch}.wrap{overflow:auto;max-height:70vh}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.bar label{display:grid;gap:3px;font-size:.75rem;color:var(--soft)}.msg{padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:4px;margin:12px 0}
+</style></head><body>
+<header><b>SUN · SET</b><span>Waitlist</span><a href="/admin/reservations">Reservation requests</a><a href="/admin">Pricing sheet</a><button id="reload" type="button">Reload</button></header>
+<main>
+<p class="note">People who asked to hear when registration opens. Everyone here agreed to one e-mail about their camp; “Marketing” shows who also agreed to other news.
+“Notify” e-mails the ticked people who are still waiting, and only works once RESEND_API_KEY and MAIL_FROM (a verified domain) are set in Vercel.</p>
+<div id="msg" class="msg" hidden></div>
+<h2>By camp</h2>
+<table><thead><tr><th>Destination</th><th>Date</th><th>Entries</th><th>Players</th><th>Still waiting</th></tr></thead><tbody id="crows"></tbody></table>
+<h2>Entries</h2>
+<div class="bar">
+  <label>Destination<select id="f-dest"><option value="">All</option><option value="kac">Kachreti</option><option value="tbs">Tbilisi</option><option value="bat">Batumi</option><option value="any">Any</option></select></label>
+  <label>Camp date<select id="f-start"><option value="">All</option></select></label>
+  <label>Status<select id="f-status"><option value="">All</option><option value="waiting">Waiting</option><option value="notified">Notified</option><option value="removed">Removed</option></select></label>
+  <label>Reserve link in the e-mail<input id="link" size="40" value="https://supra-padel.vercel.app/dates"></label>
+  <button id="notify" type="button">Notify ticked (registration open)</button>
+</div>
+<div class="wrap"><table><thead><tr><th><input type="checkbox" id="all" aria-label="Tick all"></th><th>Date</th><th>Name / e-mail</th><th>Destination &amp; camp</th><th>Players</th><th>Message</th><th>Marketing</th><th>Code</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+const $=(s)=>document.querySelector(s), el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const DN={kac:"Kachreti",tbs:"Tbilisi",bat:"Batumi",any:"Any"}, ST=["waiting","notified","removed"];
+function msg(t){const m=$("#msg");m.textContent=t;m.hidden=!t}
+let DATA=null;
+async function load(){
+  msg("Loading…");
+  const r=await fetch("/api/admin/waitlist",{cache:"no-store"}); const j=await r.json().catch(()=>({}));
+  if(!r.ok){msg(j.error==="not_configured"?"Storage isn't connected yet (BLOB_READ_WRITE_TOKEN missing).":"Couldn't load ("+r.status+").");return}
+  DATA=j; msg(j.canEmail?"":"E-mail isn't set up yet: “Notify” will only count who would get it.");
+  const cr=$("#crows"); cr.innerHTML="";
+  if(!j.camps.length){const tr=el("tr"),td=el("td","Nobody on the waitlist yet.");td.colSpan=5;tr.append(td);cr.append(tr)}
+  j.camps.forEach(c=>{const tr=el("tr");[DN[c.dest]||c.dest,c.dates||c.start||"—",c.entries,c.players,c.waiting].forEach(v=>tr.append(el("td",String(v))));cr.append(tr)});
+  const fs=$("#f-start"), cur=fs.value; fs.length=1; [...new Set(j.entries.map(e=>e.start).filter(Boolean))].sort().forEach(s=>{const o=el("option",s);o.value=s;fs.append(o)}); fs.value=cur;
+  draw();
+}
+function draw(){
+  const d=$("#f-dest").value,s=$("#f-start").value,st=$("#f-status").value, tb=$("#rows"); tb.innerHTML="";
+  const list=DATA.entries.filter(e=>(!d||e.dest===d)&&(!s||e.start===s)&&(!st||e.status===st));
+  if(!list.length){const tr=el("tr"),td=el("td","No entries for this filter.");td.colSpan=9;tr.append(td);tb.append(tr)}
+  list.forEach(e=>{const tr=el("tr"),cb=el("input");cb.type="checkbox";cb.dataset.id=e.id;cb.disabled=e.status!=="waiting";
+    const t0=el("td");t0.append(cb);tr.append(t0);
+    const t1=el("td",new Date(e.at).toLocaleString("en-GB"));t1.append(el("small",e.id));tr.append(t1);
+    const t2=el("td",e.name);const a=el("a",e.email);a.href="mailto:"+e.email;const sm=el("small");sm.append(a);t2.append(sm);tr.append(t2);
+    const t3=el("td",DN[e.dest]||e.dest);t3.append(el("small",[e.pkg,e.dates].filter(Boolean).join(" · ")||"—"));tr.append(t3);
+    tr.append(el("td",String(e.players||1)),el("td",e.message||"—"),el("td",e.consentMarketing?"Yes":"No"),el("td",e.ref||"—"));
+    const t9=el("td"),se=el("select");ST.forEach(o=>{const x=el("option",o);x.value=o;if(o===e.status)x.selected=true;se.append(x)});
+    se.onchange=async()=>{se.disabled=true;const r=await fetch("/api/admin/waitlist",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"status",id:e.id,status:se.value})});se.disabled=false;if(!r.ok)msg("Couldn't save ("+r.status+").");else{e.status=se.value;draw()}};
+    t9.append(se);if(e.notifiedAt)t9.append(el("small","notified "+new Date(e.notifiedAt).toLocaleDateString("en-GB")));tr.append(t9);tb.append(tr)});
+}
+["#f-dest","#f-start","#f-status"].forEach(s=>$(s).addEventListener("change",draw));
+$("#all").onchange=()=>document.querySelectorAll("#rows input[type=checkbox]:not(:disabled)").forEach(c=>c.checked=$("#all").checked);
+$("#notify").onclick=async()=>{
+  const ids=[...document.querySelectorAll("#rows input[type=checkbox]:checked")].map(c=>c.dataset.id); if(!ids.length){msg("Tick the people to notify first.");return}
+  const dry=await (await fetch("/api/admin/waitlist",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"notify",ids,dryRun:true})})).json();
+  if(!dry.canEmail){msg(dry.eligible+" of the ticked people would get the e-mail. E-mail isn't set up yet, so nothing was sent.");return}
+  if(!confirm("Send the “registration is open” e-mail to "+dry.eligible+" people?"))return;
+  const r=await (await fetch("/api/admin/waitlist",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"notify",ids,link:$("#link").value.trim()})})).json();
+  msg("Sent "+r.sent+" of "+r.eligible+"."); load();
+};
+$("#reload").onclick=load; load();
+</script>
+</body></html>

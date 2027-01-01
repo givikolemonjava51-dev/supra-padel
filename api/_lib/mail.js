@@ -38,3 +38,15 @@ export async function mailGuest(rec) {
     ["Estimated total", rec.price ? "$" + rec.price.total.toLocaleString("en-US") : "Quoted separately"]];
   try { return await send({ to: rec.email, subject, html: `<p style='font:15px system-ui'>${intro}</p>` + table(rows), replyTo: process.env.NOTIFY_EMAIL }); } catch (e) { return false; }
 }
+
+// "Registration is open" note to a waitlist entry (sent only from the admin page, only to entries that agreed)
+export async function mailWaitlistOpen(rec, { link, text } = {}) {
+  if (!canMailGuest()) return false;
+  const ka = rec.lang === "ka";
+  const subject = ka ? "SUN · SET · რეგისტრაცია გაიხსნა" : "SUN · SET · registration is open";
+  const body = text ? esc(text) : ka
+    ? `გამარჯობა ${esc(rec.name)}, კემპზე, რომლისთვისაც მოლოდინის სიაში ჩაეწერე${rec.dates ? " (" + esc(rec.dates) + ")" : ""}, რეგისტრაცია გაიხსნა.`
+    : `Hi ${esc(rec.name)}, registration is now open for the camp you joined the waitlist for${rec.dates ? " (" + esc(rec.dates) + ")" : ""}.`;
+  const a = link ? `<p style='font:15px system-ui'><a href="${esc(link)}">${ka ? "დაჯავშნე ადგილი" : "Reserve your place"}</a></p>` : "";
+  try { return await send({ to: rec.email, subject, html: `<p style='font:15px system-ui'>${body}</p>` + a, replyTo: process.env.NOTIFY_EMAIL }); } catch (e) { return false; }
+}

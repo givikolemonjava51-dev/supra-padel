@@ -90,7 +90,8 @@ export async function POST(request) {
 
   const rec = {
     kind: "reservation", ref: "", at, status: "new", lang,
-    name, email, phone: clean(b.phone, 40), message: clean(b.message, 3000),
+    name, email, phone: [clean(b.phoneCc, 6).replace(/[^+\d]/g, ""), clean(b.phone, 40)].filter(Boolean).join(" "), message: clean(b.message, 3000),
+    companionInquiry: b.companion === true,
     pkg, pkgLabel: PRICING.pkgs[pkg].label, group, hotelLabel: PRICING.groups[group].label, room, roomLabel: room === "own" ? "Own accommodation" : PRICING.rooms[room].label,
     dates, players, extraNightsBefore: xb, extraNightsAfter: xa,
     code, codeSource: promo ? "promo" : ref ? "referral" : null, rejectedCodes: [clean(b.promo, 30), clean(b.ref, 30)].filter((c) => c && c.toUpperCase() !== code),
@@ -108,10 +109,13 @@ export async function POST(request) {
 
   const money = (n) => "$" + Number(n).toLocaleString("en-US");
   await notifyTeam(`SUN · SET request ${rec.ref} · ${name}`, [["Reference", rec.ref], ["Name", name], ["Email", email], ["Phone", rec.phone || "—"], ["Camp", rec.pkgLabel],
-    ["Stay", rec.hotelLabel + " · " + rec.roomLabel], ["Dates", dates || "—"], ["Players", players], ["Extra nights", xb + " before / " + xa + " after"],
+    ["Stay", rec.hotelLabel + " · " + rec.roomLabel], ["Dates", dates || "—"], ["Players", players], ["Extra nights", xb + " before / " + xa + " after"], ["Non-playing companion", rec.companionInquiry ? "asked for options" : "—"],
     ["Code", code ? code + " (" + rec.codeSource + ")" : "—"], ["Estimated total", price ? money(price.total) : "Quoted separately"], ["Message", rec.message || "—"]], email);
   const guestEmail = await mailGuest(rec);
-  return json({ ok: true, ref: rec.ref, guestEmail });
+  // what was actually stored, so the success screen shows only saved information
+  const summary = { ref: rec.ref, pkg, pkgLabel: rec.pkgLabel, group, hotelLabel: rec.hotelLabel, roomLabel: rec.roomLabel, dates, players,
+    extraNightsBefore: xb, extraNightsAfter: xa, code, companionInquiry: rec.companionInquiry, price };
+  return json({ ok: true, ref: rec.ref, guestEmail, summary });
 }
 
 export function GET() { return json({ ok: false, error: "POST only" }, 405); }

@@ -6,7 +6,7 @@
 <link rel="icon" href="/brand/icons/favicon.ico" sizes="any">
 <link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png">
-<meta name="claude:search" content="Website for SUN · SET Padel Retreat, all-inclusive padel retreats in Georgia, in Kachreti (Kakheti) or Tbilisi, combining coaching, strength and recovery, a resort or city hotel, tours and Georgian supra dinners. Visitors scroll a cinematic story, compare five, seven and ten day camps, pick a room, choose dates and send a reservation request. Dark olive and ivory luxury travel look with large serif type, parallax photography and a floating 3D padel racket and ball. Bilingual in English and Georgian.">
+<meta name="claude:search" content="Website for SUN · SET Padel Retreat, padel retreats in Georgia, in Kachreti (Kakheti) or Tbilisi, combining coaching, strength and recovery, a resort or city hotel, tours and Georgian supra dinners. Visitors scroll a cinematic story, compare five, seven and ten day camps, pick a room, choose dates and send a reservation request. Dark olive and ivory luxury travel look with large serif type, parallax photography and a floating 3D padel racket and ball. Bilingual in English and Georgian.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Upcoming SUN · SET padel camp dates in Tbilisi, Kachreti and Batumi, with registration status and prices per person.">
 <meta name="theme-color" content="#1c2519">
@@ -1373,6 +1373,226 @@ nav.links{align-items:center}
 .cmp-prog>*{border:0!important}
 .cmp-prog{gap:clamp(20px,3vw,48px)!important}
 .cmp-box>summary{border:0!important}
+
+/* ---------- features layer: currency, per-day, dialogs, quiz, share, dates, booking details ---------- */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cur{display:inline-flex;align-items:center;position:relative}
+.cur select{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c87550' stroke-width='1.4'/%3E%3C/svg%3E") right 8px center no-repeat;
+  border:1px solid currentColor;border-color:rgba(245,239,227,.28);color:inherit;border-radius:999px;min-height:36px;padding:0 24px 0 12px;font:500 .78rem var(--sans);letter-spacing:.04em;cursor:pointer;transition:border-color .2s var(--e-out)}
+.cur select:hover,.cur select:focus-visible{border-color:var(--terra-2);outline:none}
+.cur select option{background:var(--forest);color:var(--ivory)}
+header .cur{margin-right:10px}
+@media (max-width:980px){header .cur{display:none}}
+.mn-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.mn-lang{display:flex;gap:4px}
+.mn-lang button{min-width:48px;min-height:44px;border-radius:999px;border:1px solid rgba(245,239,227,.28);background:transparent;color:inherit;font:500 .82rem var(--sans);cursor:pointer}
+.mn-lang button[aria-pressed="true"]{background:var(--ivory);color:var(--forest);border-color:var(--ivory)}
+.mn-tools .cur select{min-height:44px}
+.wz-tools .cur select,.sand .cur select,.cur.on-light select{border-color:var(--line-light);color:var(--ink)}
+.wz-tools .cur select option{background:var(--ivory);color:var(--ink)}
+.cur-note{font:400 .78rem/1.5 var(--sans);color:var(--ink-soft);margin:14px 0 0;opacity:.85}
+.cur-x .cur-note{display:block}
+.cur-note[hidden]{display:none}
+body.cur-x .cur-note[hidden]{display:block}
+.pday,#cp-pday,#wz-pday{display:block;font:400 .8rem/1.4 var(--sans);color:var(--ink-soft);opacity:.9;margin-top:2px;letter-spacing:0;text-transform:none}
+.forest .pday,.dark .pday{color:rgba(245,239,227,.66)}
+s.was{opacity:.55;font-size:.78em;margin-right:.2em;text-decoration-thickness:1px}
+.wz-save{display:block;font:500 .8rem var(--sans);color:var(--terra);margin-top:4px}
+.wz-save[hidden]{display:none}
+.wz-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.share-b{cursor:pointer;background-color:transparent;border:0;color:inherit;padding-inline:0}
+
+/* included / not included */
+details.incx{border-top:1px solid var(--line-light);margin-top:22px;padding-top:6px}
+details.incx>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font:500 .95rem var(--sans)}
+details.incx>summary::-webkit-details-marker{display:none}
+details.incx>summary::after{content:"";width:9px;height:9px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s var(--e-out)}
+details.incx[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.incx-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;padding:6px 0 14px}
+.incx-cols h4{font:600 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.incx-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font:400 .9rem/1.45 var(--sans)}
+.incx-cols li{padding-left:18px;position:relative}
+.incx-cols li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--terra)}
+@media (max-width:640px){.incx-cols{grid-template-columns:1fr}}
+
+/* dialogs / bottom sheets */
+dialog.dlg{border:0;padding:0;background:transparent;max-width:min(560px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 32px);color:var(--ink);overflow:visible}
+dialog.dlg::backdrop{background:rgba(16,22,17,.55);backdrop-filter:blur(3px);animation:dlgFade .24s var(--e-out)}
+.dlg-in{position:relative;background:var(--cream);border-radius:20px;padding:34px 30px 26px;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
+dialog.dlg[open] .dlg-in{animation:dlgIn .32s var(--e-out)}
+dialog.dlg.closing .dlg-in{animation:dlgOut .18s cubic-bezier(.65,0,.35,1) forwards}
+dialog.dlg.closing::backdrop{opacity:0;transition:opacity .18s}
+@keyframes dlgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(8px)}}
+@keyframes dlgFade{from{opacity:0}}
+.dlg h2{font-family:var(--serif,Fraunces,serif);font-weight:400;font-size:clamp(1.5rem,4.6vw,2rem);line-height:1.15;margin:6px 0 8px;color:var(--ink);outline:none}
+.dlg .eyebrow{color:var(--terra);margin:0}
+.dlg-sub{color:var(--ink-soft);font:400 .9rem/1.5 var(--sans);margin:0 0 18px}
+.dlg-sub:empty{display:none}
+.dlg-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.dlg-x::before,.dlg-x::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.4px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.dlg-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.dlg-x:hover{background:rgba(32,38,32,.06)}
+.dlg .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.dlg .fld{display:grid;gap:6px}
+.dlg .fld>span,.dlg label>span{color:var(--ink-soft)}
+.dlg .full{grid-column:1/-1}
+.dlg .field{border-bottom-color:rgba(32,38,32,.3);color:var(--ink);cursor:text;background-image:none;padding-right:0}
+.dlg select.field{cursor:pointer;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b65f3c' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+.dlg .field option{background:var(--cream);color:var(--ink)}
+.dlg textarea.field{resize:vertical;min-height:52px;font:inherit}
+.dlg .fld.err .field{border-bottom-color:#a3361f}
+.dlg .chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.dlg .chk span,.chk.comp span{font:400 .86rem/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:var(--terra)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.f-msg{font:400 .88rem/1.5 var(--sans);margin:14px 0 0;min-height:1.3em}
+.f-msg.good{color:#2f6b3a}
+.f-msg.bad{color:#a3361f}
+.dlg-acts{display:flex;gap:14px;align-items:center;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.btn.busy{pointer-events:none;opacity:.7}
+.btn.busy::after{content:"";width:14px;height:14px;margin-left:10px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sh-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-acts .btn{justify-content:center;min-height:48px}
+.sh-acts .btn.solid{grid-column:1/-1}
+.dlg .btn.ghost{--fg:var(--ink);color:var(--ink);border-color:rgba(32,38,32,.3)}
+@media (max-width:640px){
+  dialog.dlg{max-width:100vw;margin:auto 0 0;max-height:92dvh}
+  .dlg-in{border-radius:20px 20px 0 0;padding:30px 20px calc(22px + env(safe-area-inset-bottom));max-height:92dvh}
+  dialog.dlg[open] .dlg-in{animation:sheetIn .34s var(--e-out)}
+  @keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .dlg .fgrid{grid-template-columns:1fr}
+}
+body.dlg-open,body.menu-open{overflow:hidden}
+
+/* quiz */
+.quiz-l{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--ink-soft);font:400 .92rem var(--sans)}
+.quiz-l .link{cursor:pointer;border:0;background-color:transparent;color:var(--terra);padding-inline:0}
+.qz-prog{height:2px;background:rgba(32,38,32,.1);border-radius:2px;margin:0 44px 22px 0;overflow:hidden}
+.qz-prog i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s var(--e-out)}
+#qz-body.in{animation:qIn .28s var(--e-out)}
+@keyframes qIn{from{opacity:0;transform:translateY(8px)}}
+.qz-opts{display:grid;gap:10px;margin-top:18px}
+.qz-o{min-height:52px;text-align:left;padding:12px 18px;border-radius:14px;border:1px solid rgba(32,38,32,.16);background:transparent;font:400 .98rem var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s var(--e-out),background-color .2s var(--e-out)}
+.qz-o:hover,.qz-o:focus-visible{border-color:var(--terra);outline:none;background:rgba(173,86,54,.05)}
+.qz-o[aria-pressed="true"]{border-color:var(--terra)}
+.qz-acts{justify-content:space-between}
+.qz-acts .link{cursor:pointer;border:0;background-color:transparent;color:var(--ink-soft);padding-inline:0}
+.qz-acts .link[hidden]{display:none}
+.qz-res p{margin:6px 0;font:400 .95rem/1.5 var(--sans);color:var(--ink)}
+.qz-res .qz-dur,.qz-res .qz-note{color:var(--ink-soft);font-size:.88rem}
+.qz-price small{color:var(--ink-soft);font-size:.8rem}
+.qz-price b{font-family:var(--serif,Fraunces,serif);font-weight:400;font-size:1.5rem}
+.qz-when{font-weight:500!important}
+.qz-go{display:flex;flex-direction:column;gap:10px;margin-top:18px;align-items:stretch}
+.qz-go .btn{justify-content:center;min-height:48px;text-align:center}
+.qz-go .link{align-self:flex-start}
+
+/* dates */
+.dfilt .chips-src{display:none}
+.dfilt .grp:has(>label){display:none}
+.dsel{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:flex-end;width:100%}
+.dsel label{display:grid;gap:4px;min-width:150px}
+.dsel select.field{min-height:44px;padding:8px 26px 8px 0}
+.dreset{cursor:pointer;border:0;background-color:transparent;color:var(--terra);padding-inline:0;min-height:44px}
+.dreset[hidden]{display:none}
+@media (max-width:640px){.dsel{display:grid;grid-template-columns:1fr 1fr}.dsel label{min-width:0}.dsel label:nth-child(3){grid-column:1/-1}}
+.date-row .btn.sm{min-height:40px;padding:0 16px;font-size:.78rem}
+.d-empty{padding:26px 0;color:var(--ink-soft);font:400 .95rem var(--sans)}
+
+/* booking form details */
+.tel-w{display:grid;grid-template-columns:88px 1fr;gap:12px}
+.tel-w .cc{padding-right:22px}
+.f-err{display:block;font:400 .78rem/1.4 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:#d9826a!important}
+.sand .f-err,.light .f-err{color:#a3361f!important}
+[aria-invalid="true"].field{border-bottom-color:#d9826a}
+.solo-n{font:400 .84rem/1.5 var(--sans);opacity:.85;margin:6px 0 0;grid-column:1/-1}
+.solo-n[hidden]{display:none}
+.chk.comp{display:flex!important;gap:12px;align-items:flex-start;grid-column:1/-1;margin-top:6px;cursor:pointer}
+.chk.comp span{color:inherit}
+.b-help{margin-top:40px;padding-top:26px;border-top:1px solid var(--line-light)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:min(92vw,480px);background:var(--forest);color:var(--ivory);padding:14px 18px;border-radius:14px;font:400 .88rem/1.45 var(--sans);box-shadow:0 20px 50px -20px rgba(0,0,0,.5);animation:dlgIn .3s var(--e-out)}
+@media (prefers-reduced-motion:reduce){dialog.dlg[open] .dlg-in,#qz-body.in,.toast,dialog.dlg::backdrop{animation:none!important}.qz-prog i{transition:none}}
+details.incx ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:7px;font:400 .92rem/1.45 var(--sans)}
+ul.cp-exc li{padding-left:18px;position:relative}
+ul.cp-exc li::before{content:"";position:absolute;left:0;top:.66em;width:8px;height:1px;background:currentColor;opacity:.5}
+details.incx+details.incx{margin-top:0}
+.ok-sum{margin-top:22px;padding:24px 22px;border-radius:16px;border:1px solid rgba(245,239,227,.22);outline:none}
+.ok-sum h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 6px}
+.ok-sum p{font:400 .9rem/1.55 var(--sans);opacity:.88;margin:6px 0}
+.ok-sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:14px 0;font:400 .9rem/1.45 var(--sans)}
+.ok-sum dt{opacity:.7}.ok-sum dd{margin:0;font-weight:500}
+.consent{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;max-width:560px;margin:auto;background:var(--forest);color:var(--ivory);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 24px 60px -24px rgba(0,0,0,.6)}
+.consent p{flex:1 1 260px;margin:0;font:400 .85rem/1.5 var(--sans)}
+.consent div{display:flex;gap:10px}.consent .btn{min-height:44px}
+/* booking: phone layout — heading, progress, active step, then the compact summary; sticky estimate + continue */
+@media (max-width:980px){
+  .wz-sum{order:2!important;margin-top:28px}
+  .bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(25,37,27,.96);backdrop-filter:blur(10px);color:var(--ivory);border-top:1px solid var(--line-dark);transform:translateY(110%);transition:transform .28s var(--e-out)}
+  .bk-bar.on{transform:none}
+  .bk-bar small{display:block;font:400 .72rem var(--sans);opacity:.7}
+  .bk-bar b{font:400 1.25rem var(--serif)}
+  .bk-bar .btn{min-height:46px;padding:0 22px;white-space:nowrap}
+  body[data-page="book"] main{padding-bottom:84px}
+}
+@media (min-width:981px){.bk-bar{display:none}}
+.wz-pday{margin:6px 0 0;text-align:right}
+.wz-tools .cur select{color:inherit;border-color:rgba(245,239,227,.28)}
+.wz-tools .cur select option{background:var(--forest);color:var(--ivory)}
+/* ===== SUN · SET design system (refinement layer, 2027-01) =====
+   Tokens first; everything below only tunes existing components. */
+:root{
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:40px;--s-8:48px;--s-9:64px;--s-10:80px;--s-11:96px;
+  --fs-xs:clamp(.72rem,.7rem + .1vw,.78rem);--fs-sm:clamp(.84rem,.82rem + .1vw,.9rem);--fs-md:clamp(1rem,.96rem + .2vw,1.06rem);--fs-lg:clamp(1.12rem,1.05rem + .35vw,1.3rem);
+  --fs-h3:clamp(1.3rem,1.15rem + .7vw,1.7rem);--fs-h2:clamp(1.9rem,1.5rem + 2vw,3.2rem);--fs-h1:clamp(2rem,1.4rem + 3.2vw,4.6rem);
+  --lh-tight:1.08;--lh-head:1.15;--lh-body:1.6;
+  --d-xs:120ms;--d-sm:180ms;--d-md:280ms;--d-lg:400ms;
+  --e-out:cubic-bezier(.22,1,.36,1);--e-inout:cubic-bezier(.65,0,.35,1);
+  --r-sm:10px;--r-md:16px;--r-lg:20px;--r-pill:999px;
+}
+/* inner page headings: 32–42px on phones */
+.phero-h{font-size:var(--fs-h1);line-height:var(--lh-tight)}
+@media (max-width:600px){.phero-h{font-size:clamp(2rem,9vw,2.62rem)}}
+/* minimal breadcrumbs */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin:0 0 var(--s-4);font:500 var(--fs-xs)/1.4 var(--sans);letter-spacing:.04em;opacity:.78}
+.crumbs a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--d-md) var(--e-out)}
+.crumbs a:hover{background-size:100% 1px}
+.crumbs i{font-style:normal;opacity:.5}
+.crumbs [aria-current]{opacity:.85}
+/* buttons: three levels, one arrow */
+.btn,.link{--arr-x:0px}
+.btn svg.ar,.link svg.ar{width:16px;height:10px;flex:0 0 auto;transition:transform var(--d-md) var(--e-out);transform:translateX(var(--arr-x))}
+.btn:hover,.link:hover{--arr-x:4px}
+.btn{min-height:44px;transition:background-color var(--d-sm) var(--e-out),color var(--d-sm) var(--e-out),border-color var(--d-sm) var(--e-out),transform var(--d-sm) var(--e-out)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.link{min-height:44px}
+/* Georgian typography: no capitals in Mkhedruli, so no uppercase tracking; a little more air */
+:lang(ka) body{line-height:1.7}
+:lang(ka) .eyebrow,:lang(ka) .link,:lang(ka) .btn,:lang(ka) label span,:lang(ka) .crumbs,:lang(ka) nav.links a{text-transform:none!important;letter-spacing:.01em!important}
+:lang(ka) .phero-h,:lang(ka) h1,:lang(ka) h2{line-height:1.22;letter-spacing:0}
+:lang(ka) .btn{font-size:.9rem}
+:lang(ka) .lead{line-height:1.7}
+@media (max-width:600px){:lang(ka) .phero-h{font-size:clamp(1.75rem,7.6vw,2.3rem)}}
+/* page transitions: quick fade out, gentle rise in */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut 150ms var(--e-inout) both}
+::view-transition-new(root){animation:vtIn 340ms var(--e-out) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+/* image crops keep faces and courts in frame */
+.ph{background-size:cover}
+/* 404 */
+.nf{min-height:62vh;display:grid;align-content:center}
+.nf .nf-acts{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6)}
+.nf .nf-sun{width:64px;height:64px;margin-bottom:var(--s-5);opacity:.9}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.btn svg.ar,.link svg.ar{transition:none}*{scroll-behavior:auto!important}}
+body[data-page="book"] .mbar{display:none!important}
+.btn svg.ar,.link svg.ar{width:16px;height:16px;margin-left:2px}
+@media (max-width:760px){.phero::after{background:linear-gradient(0deg,rgba(18,24,17,.9) 0%,rgba(18,24,17,.62) 55%,rgba(18,24,17,.4) 100%)}}
+.phero .crumbs{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 </style>
 <link rel="canonical" href="https://supra-padel.vercel.app/dates">
 <meta property="og:type" content="website">
@@ -1388,6 +1608,7 @@ nav.links{align-items:center}
 <meta name="twitter:title" content="Dates · Upcoming padel camps in Georgia · SUN · SET">
 <meta name="twitter:description" content="Upcoming SUN · SET padel camp dates in Tbilisi, Kachreti and Batumi, with registration status and prices per person.">
 <meta name="twitter:image" content="https://supra-padel.vercel.app/brand/og.png">
+<style>@media (max-width:760px){.im-resort,.im-resort.vis{background-image:url(/img-m/resort.webp)}.im-resort2,.im-resort2.vis{background-image:url(/img-m/resort2.webp)}.im-resort3,.im-resort3.vis{background-image:url(/img-m/resort3.webp)}.im-court,.im-court.vis{background-image:url(/img-m/court.webp)}.im-golden,.im-golden.vis{background-image:url(/img-m/golden.webp)}.im-courts,.im-courts.vis{background-image:url(/img-m/courts.webp)}.im-tennis,.im-tennis.vis{background-image:url(/img-m/tennis.webp)}.im-gym,.im-gym.vis{background-image:url(/img-m/gym.webp)}.im-pool,.im-pool.vis{background-image:url(/img-m/pool.webp)}.im-spa,.im-spa.vis{background-image:url(/img-m/spa.webp)}.im-opool,.im-opool.vis{background-image:url(/img-m/opool.webp)}.im-cellar,.im-cellar.vis{background-image:url(/img-m/cellar.webp)}.im-cellar2,.im-cellar2.vis{background-image:url(/img-m/cellar2.webp)}.im-resto,.im-resto.vis{background-image:url(/img-m/resto.webp)}.im-lounge,.im-lounge.vis{background-image:url(/img-m/lounge.webp)}.im-std,.im-std.vis{background-image:url(/img-m/std.webp)}.im-dlx,.im-dlx.vis{background-image:url(/img-m/dlx.webp)}.im-fam,.im-fam.vis{background-image:url(/img-m/fam.webp)}.im-group,.im-group.vis{background-image:url(/img-m/group.webp)}.im-rally,.im-rally.vis{background-image:url(/img-m/rally.webp)}.im-highfive,.im-highfive.vis{background-image:url(/img-m/highfive.webp)}.im-krts,.im-krts.vis{background-image:url(/img-m/krts.webp)}.im-ambt,.im-ambt.vis{background-image:url(/img-m/ambt.webp)}.im-ambpool,.im-ambpool.vis{background-image:url(/img-m/ambpool.webp)}.im-ambgym,.im-ambgym.vis{background-image:url(/img-m/ambgym.webp)}.im-tbsview,.im-tbsview.vis{background-image:url(/img-m/tbsview.webp)}.im-ta,.im-ta.vis{background-image:url(/img-m/ta.webp)}.im-te,.im-te.vis{background-image:url(/img-m/te.webp)}.im-tt,.im-tt.vis{background-image:url(/img-m/tt.webp)}.im-blt1,.im-blt1.vis{background-image:url(/img-m/blt1.webp)}.im-coach-ad,.im-coach-ad.vis{background-image:url(/img-m/coach-ad.webp)}.im-coach-nd,.im-coach-nd.vis{background-image:url(/img-m/coach-nd.webp)}.im-ppb,.im-ppb.vis{background-image:url(/img-m/ppb.webp)}.im-eup,.im-eup.vis{background-image:url(/img-m/eup.webp)}}</style>
 </head>
 <body data-page="dates">
 <div class="loader" id="loader" aria-hidden="true"><div class="lw"><p class="mark"><img src="/brand/svg/symbol-on-forest.svg" width="72" height="72" alt=""></p><div class="bar"><i id="ldbar"></i></div></div></div>
@@ -1396,51 +1617,47 @@ nav.links{align-items:center}
 <header class="top" id="nav">
   <div class="wrap">
     <a class="logo" href="/" aria-label="SUN · SET Padel Retreat, home"><img class="lg-h" src="/brand/svg/header-on-forest.svg" width="194" height="42" alt=""><img class="lg-y" src="/brand/svg/symbol-on-forest.svg" width="40" height="40" alt=""></a>
-    <nav class="links" aria-label="Main"><div class="nv-dd"><a href="/destinations" class="nv-top" data-ka="ლოკაციები" data-nav="destinations">Destinations</a><button type="button" class="nv-tg" aria-expanded="false" aria-label="Destinations menu" data-ka-aria="ლოკაციების მენიუ"><i></i></button><div class="nv-menu" role="menu"><a role="menuitem" href="/destinations/kachreti" data-ka="კაჭრეთი">Kachreti</a><a role="menuitem" href="/destinations/tbilisi" data-ka="თბილისი">Tbilisi</a><a role="menuitem" href="/destinations/batumi" data-ka="ბათუმი">Batumi</a></div></div><a href="/camps" data-ka="ქემფები" data-nav="camps">Camps</a><div class="nv-dd"><a href="/experience" class="nv-top" data-ka="გამოცდილება" data-nav="experience">Experience</a><button type="button" class="nv-tg" aria-expanded="false" aria-label="Experience menu" data-ka-aria="გამოცდილების მენიუ"><i></i></button><div class="nv-menu" role="menu"><a role="menuitem" href="/experience#play" data-ka="ვარჯიში">Training</a><a role="menuitem" href="/experience#recover-x" data-ka="აღდგენა">Recovery</a><a role="menuitem" href="/experience#stay" data-ka="საცხოვრებელი">Accommodation</a><a role="menuitem" href="/experience#explore" data-ka="აღმოაჩინე საქართველო">Explore Georgia</a><a role="menuitem" href="/experience#day" data-ka="დღე SUN · SET-ზე">A Day at SUN · SET</a></div></div><a href="/coaches" data-ka="მწვრთნელები" data-nav="coaches">Coaches</a><a href="/dates" data-ka="თარიღები" data-nav="dates">Dates</a><a href="/about" data-ka="ჩვენ შესახებ" data-nav="about">About</a></nav>
+    <nav class="links" aria-label="Main"><div class="nv-dd"><a href="/destinations" class="nv-top" data-ka="ლოკაციები" data-nav="destinations">Destinations</a><button type="button" class="nv-tg" aria-expanded="false" aria-label="Destinations menu" data-ka-aria="ლოკაციების მენიუ"><i></i></button><div class="nv-menu" role="menu"><a role="menuitem" href="/destinations/kachreti" data-ka="კაჭრეთი">Kachreti</a><a role="menuitem" href="/destinations/tbilisi" data-ka="თბილისი">Tbilisi</a><a role="menuitem" href="/destinations/batumi" data-ka="ბათუმი">Batumi</a></div></div><a href="/camps" data-ka="კემპები" data-nav="camps">Camps</a><div class="nv-dd"><a href="/experience" class="nv-top" data-ka="გამოცდილება" data-nav="experience">Experience</a><button type="button" class="nv-tg" aria-expanded="false" aria-label="Experience menu" data-ka-aria="გამოცდილების მენიუ"><i></i></button><div class="nv-menu" role="menu"><a role="menuitem" href="/experience#play" data-ka="ვარჯიში">Training</a><a role="menuitem" href="/experience#recover-x" data-ka="აღდგენა">Recovery</a><a role="menuitem" href="/experience#stay" data-ka="საცხოვრებელი">Accommodation</a><a role="menuitem" href="/experience#explore" data-ka="აღმოაჩინე საქართველო">Explore Georgia</a><a role="menuitem" href="/experience#day" data-ka="დღე SUN · SET-ზე">A Day at SUN · SET</a></div></div><a href="/coaches" data-ka="მწვრთნელები" data-nav="coaches">Coaches</a><a href="/dates" data-ka="თარიღები" data-nav="dates">Dates</a><a href="/about" data-ka="ჩვენ შესახებ" data-nav="about">About</a></nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="lang-en" aria-pressed="true">EN</button>
       <button type="button" id="lang-ka" aria-pressed="false">ქარ</button>
     </div>
+    <label class="cur"><span class="vh" data-ka="ვალუტა">Currency</span><select data-cur-sel aria-label="Currency"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="GEL">GEL ₾</option></select></label>
     <a class="btn solid cta mag" href="/book" data-ka="დაჯავშნა">Reserve</a>
     <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav"><i></i><span data-ka="მენიუ">Menu</span></button>
   </div>
 </header>
-<nav class="mnav" id="mnav" aria-label="Mobile"><a href="/destinations" data-ka="ლოკაციები">Destinations</a><div class="mn-sub"><a href="/destinations/kachreti" data-ka="კაჭრეთი">Kachreti</a><a href="/destinations/tbilisi" data-ka="თბილისი">Tbilisi</a><a href="/destinations/batumi" data-ka="ბათუმი">Batumi</a></div><a href="/camps" data-ka="ქემფები">Camps</a><a href="/experience" data-ka="გამოცდილება">Experience</a><a href="/coaches" data-ka="მწვრთნელები">Coaches</a><a href="/dates" data-ka="თარიღები">Dates</a><a href="/about" data-ka="ჩვენ შესახებ">About</a><div class="mn-sub"><a href="/faq" data-ka="კითხვები">FAQ</a><a href="/partners" data-ka="პარტნიორები">Partners</a></div>
+<nav class="mnav" id="mnav" aria-label="Mobile"><a href="/destinations" data-ka="ლოკაციები">Destinations</a><div class="mn-sub"><a href="/destinations/kachreti" data-ka="კაჭრეთი">Kachreti</a><a href="/destinations/tbilisi" data-ka="თბილისი">Tbilisi</a><a href="/destinations/batumi" data-ka="ბათუმი">Batumi</a></div><a href="/camps" data-ka="კემპები">Camps</a><a href="/experience" data-ka="გამოცდილება">Experience</a><a href="/coaches" data-ka="მწვრთნელები">Coaches</a><a href="/dates" data-ka="თარიღები">Dates</a><a href="/about" data-ka="ჩვენ შესახებ">About</a><div class="mn-sub"><a href="/faq" data-ka="კითხვები">FAQ</a><a href="/partners" data-ka="პარტნიორები">Partners</a></div>
+  <div class="mn-tools"><div class="lang mn-lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="ka">ქარ</button></div><label class="cur"><span class="vh" data-ka="ვალუტა">Currency</span><select data-cur-sel aria-label="Currency"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="GEL">GEL ₾</option></select></label></div>
   <a class="btn solid" href="/book" data-ka="დაჯავშნა">Reserve</a>
 </nav>
 
 <main id="top">
-<section class="phero ph-short" id="phero">
-  <div class="phero-img ph im-court" style="background-position:50% 50%" role="img" aria-label="Dates and availability"></div>
-  <div class="wrap phero-in">
-    <p class="eyebrow"><span data-ka="მომავალი ქემფები">Upcoming camps</span></p>
+<section class="phero ph-solid" id="phero">
+    <div class="wrap phero-in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/"><span data-ka="მთავარი">Home</span></a><i aria-hidden="true">/</i><span aria-current="page"><span data-ka="თარიღები">Dates</span></span></nav>
+    <p class="eyebrow"><span data-ka="მომავალი კემპები">Upcoming camps</span></p>
     <h1 class="phero-h"><span data-ka="თარიღები">Dates and availability</span></h1>
-    <p class="lead" data-ka="ამჟამად ღიაა მხოლოდ თებერვლის თბილისის ქემფი. დანარჩენ თარიღებზე რეგისტრაცია მოგვიანებით გაიხსნება.">Registration is currently open for the February Tbilisi camp. The other dates open later.</p>
+    <p class="lead" data-ka="ამჟამად ღიაა მხოლოდ თებერვლის თბილისის კემპი. დანარჩენ თარიღებზე რეგისტრაცია მოგვიანებით გაიხსნება.">Registration is currently open for the February Tbilisi camp. The other dates open later.</p>
     
   </div>
 </section>
 <section class="sheet sand grain" id="dates">
   <div class="wrap">
-    <div class="camps-head" style="margin-bottom:44px">
-      <div>
-        <p class="eyebrow" data-ka="ახლო ქემფები">Upcoming camps</p>
-        <h2 data-reveal style="margin-top:18px" data-ka="აირჩიე თარიღი">Choose your dates</h2>
-      </div>
-      <p class="lead" data-ka="თითო ჯგუფში 10 ადგილია. როცა ადგილები ივსება, თარიღი იხურება.">Each camp takes 10 players. When the places are gone, the dates close.</p>
-    </div>
+    
     <p class="date-filter" id="date-filter" hidden><span data-ka="ნაჩვენებია შენი პაკეტის თარიღები.">Showing dates for your camp.</span><button type="button" id="date-all" data-ka="ყველა თარიღი">Show all dates</button></p>
     <div class="dfilt" id="dfilt" role="group" aria-label="Filter dates" data-ka-aria="თარიღების ფილტრი"></div>
     <div class="dates">
-      <div class="date-row open-row" data-dest="tbs"><p class="when">21 – 27 February 2027</p><p class="what" data-ka="7-დღიანი ქემფი · თბილისი">The Seven-Day Camp · Tbilisi</p><div class="seatbar"><small class="open" data-ka="რეგისტრაცია ღიაა">Registration open</small></div><a class="btn solid mag" href="/book" id="feb-res" data-pkg="week" data-date="21 – 27 February 2027" data-ka="დაჯავშნა">Reserve</a></div>
-            <div class="date-row closed" data-dest=""><p class="when">12 – 16 April 2027</p><p class="what" data-ka="5-დღიანი ქემფი">The Five-Day Camp</p><div class="seatbar"><small data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</small></div><span class="soon" data-ka="მალე">Soon</span><i hidden data-pkg="weekend"></i></div>
-      <div class="date-row closed" data-dest=""><p class="when">3 – 9 May 2027</p><p class="what" data-ka="7-დღიანი ქემფი">The Seven-Day Camp</p><div class="seatbar"><small data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</small></div><span class="soon" data-ka="მალე">Soon</span><i hidden data-pkg="week"></i></div>
-      <div class="date-row closed" data-dest=""><p class="when">7 – 13 June 2027</p><p class="what" data-ka="7-დღიანი ქემფი">The Seven-Day Camp</p><div class="seatbar"><small data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</small></div><span class="soon" data-ka="მალე">Soon</span><i hidden data-pkg="week"></i></div>
-      <div class="date-row closed" data-dest="bat"><p class="when" data-ka="10 – 16 ივლისი 2027">10 – 16 July 2027</p><p class="what" data-ka="7-დღიანი ქემფი · ბათუმი">The Seven-Day Camp · Batumi</p><div class="seatbar"><small data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</small></div><span class="soon" data-ka="მალე">Soon</span><i hidden data-pkg="week"></i></div>
-      <div class="date-row closed" data-dest="bat"><p class="when" data-ka="12 – 18 აგვისტო 2027">12 – 18 August 2027</p><p class="what" data-ka="7-დღიანი ქემფი · ბათუმი">The Seven-Day Camp · Batumi</p><div class="seatbar"><small data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</small></div><span class="soon" data-ka="მალე">Soon</span><i hidden data-pkg="week"></i></div>
-      <div class="date-row closed" data-dest=""><p class="when">13 – 22 September 2027</p><p class="what" data-ka="10-დღიანი პერფორმანს ქემფი">The Ten-Day Performance Camp</p><div class="seatbar"><small data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</small></div><span class="soon" data-ka="მალე">Soon</span><i hidden data-pkg="block"></i></div>
-      <div class="date-row closed" data-dest=""><p class="when">4 – 10 October 2027</p><p class="what" data-ka="7-დღიანი ქემფი">The Seven-Day Camp</p><div class="seatbar"><small data-ka="რეგისტრაცია ჯერ არ გახსნილა">Registration not open yet</small></div><span class="soon" data-ka="მალე">Soon</span><i hidden data-pkg="week"></i></div>
+      <div data-start="2027-02-21" data-end="2027-02-27" data-pkg-row="week" class="date-row open-row" data-dest="tbs"><p class="when">21 – 27 February 2027</p><p class="what" data-ka="7-დღიანი კემპი · თბილისი">The Seven-Day Camp · Tbilisi</p><div class="seatbar"><small class="open" data-ka="რეგისტრაცია ღიაა">Registration open</small></div><a class="btn solid mag" href="/book" id="feb-res" data-pkg="week" data-date="21 – 27 February 2027" data-ka="დაჯავშნა">Reserve</a></div>
+            <div data-start="2027-04-12" data-end="2027-04-16" data-pkg-row="weekend" class="date-row closed" data-dest=""><p class="when">12 – 16 April 2027</p><p class="what" data-ka="5-დღიანი კემპი · ლოკაცია დასაზუსტებელია">The Five-Day Camp · Destination to be confirmed</p><div class="seatbar"><small class="soon-l" data-ka="მალე">Coming soon</small></div><button type="button" class="btn ghost sm" data-waitlist><span data-ka="მოლოდინის სიაში ჩაწერა">Join the waitlist</span></button><i hidden data-pkg="weekend"></i></div>
+      <div data-start="2027-05-03" data-end="2027-05-09" data-pkg-row="week" class="date-row closed" data-dest=""><p class="when">3 – 9 May 2027</p><p class="what" data-ka="7-დღიანი კემპი · ლოკაცია დასაზუსტებელია">The Seven-Day Camp · Destination to be confirmed</p><div class="seatbar"><small class="soon-l" data-ka="მალე">Coming soon</small></div><button type="button" class="btn ghost sm" data-waitlist><span data-ka="მოლოდინის სიაში ჩაწერა">Join the waitlist</span></button><i hidden data-pkg="week"></i></div>
+      <div data-start="2027-06-07" data-end="2027-06-13" data-pkg-row="week" class="date-row closed" data-dest=""><p class="when">7 – 13 June 2027</p><p class="what" data-ka="7-დღიანი კემპი · ლოკაცია დასაზუსტებელია">The Seven-Day Camp · Destination to be confirmed</p><div class="seatbar"><small class="soon-l" data-ka="მალე">Coming soon</small></div><button type="button" class="btn ghost sm" data-waitlist><span data-ka="მოლოდინის სიაში ჩაწერა">Join the waitlist</span></button><i hidden data-pkg="week"></i></div>
+      <div data-start="2027-07-10" data-end="2027-07-16" data-pkg-row="week" class="date-row closed" data-dest="bat"><p class="when" data-ka="10 – 16 ივლისი 2027">10 – 16 July 2027</p><p class="what" data-ka="7-დღიანი კემპი · ბათუმი">The Seven-Day Camp · Batumi</p><div class="seatbar"><small class="soon-l" data-ka="მალე">Coming soon</small></div><button type="button" class="btn ghost sm" data-waitlist><span data-ka="მოლოდინის სიაში ჩაწერა">Join the waitlist</span></button><i hidden data-pkg="week"></i></div>
+      <div data-start="2027-08-12" data-end="2027-08-18" data-pkg-row="week" class="date-row closed" data-dest="bat"><p class="when" data-ka="12 – 18 აგვისტო 2027">12 – 18 August 2027</p><p class="what" data-ka="7-დღიანი კემპი · ბათუმი">The Seven-Day Camp · Batumi</p><div class="seatbar"><small class="soon-l" data-ka="მალე">Coming soon</small></div><button type="button" class="btn ghost sm" data-waitlist><span data-ka="მოლოდინის სიაში ჩაწერა">Join the waitlist</span></button><i hidden data-pkg="week"></i></div>
+      <div data-start="2027-09-13" data-end="2027-09-22" data-pkg-row="block" class="date-row closed" data-dest=""><p class="when">13 – 22 September 2027</p><p class="what" data-ka="10-დღიანი ინტენსიური კემპი · ლოკაცია დასაზუსტებელია">The Ten-Day Performance Camp · Destination to be confirmed</p><div class="seatbar"><small class="soon-l" data-ka="მალე">Coming soon</small></div><button type="button" class="btn ghost sm" data-waitlist><span data-ka="მოლოდინის სიაში ჩაწერა">Join the waitlist</span></button><i hidden data-pkg="block"></i></div>
+      <div data-start="2027-10-04" data-end="2027-10-10" data-pkg-row="week" class="date-row closed" data-dest=""><p class="when">4 – 10 October 2027</p><p class="what" data-ka="7-დღიანი კემპი · ლოკაცია დასაზუსტებელია">The Seven-Day Camp · Destination to be confirmed</p><div class="seatbar"><small class="soon-l" data-ka="მალე">Coming soon</small></div><button type="button" class="btn ghost sm" data-waitlist><span data-ka="მოლოდინის სიაში ჩაწერა">Join the waitlist</span></button><i hidden data-pkg="week"></i></div>
     </div>
-    <p class="sample-note" data-ka="ჯერჯერობით რეგისტრაცია ღიაა მხოლოდ თებერვლის ქემფზე თბილისში. დანარჩენ თარიღებზე რეგისტრაცია მალე გაიხსნება.">For now, registration is open only for the February camp in Tbilisi. Registration for the other dates opens later.</p>
+    <p class="sample-note" data-ka="ჯერჯერობით რეგისტრაცია ღიაა მხოლოდ თებერვლის კემპზე თბილისში. დანარჩენ თარიღებზე რეგისტრაცია მალე გაიხსნება.">For now, registration is open only for the February camp in Tbilisi. Registration for the other dates opens later.</p>
   </div>
 </section><section class="sheet sand grain compact" id="flights">
 <style>
@@ -1491,7 +1708,7 @@ nav.links{align-items:center}
       <div class="fl-card" data-dest="TBS"><p class="eyebrow" data-ka="თბილისი · TBS">Tbilisi · TBS</p><h3 data-ka="თბილისის აეროპორტი">Tbilisi airport</h3><p class="fl-sub" data-ka="ყველა ჩვენი ლოკაციის უახლოესი აეროპორტი">Closest airport to all our locations</p><div class="fl-body"></div><a class="btn" target="_blank" rel="noopener" data-ka="ნახე Aviasales-ზე">See on Aviasales</a></div>
       <div class="fl-card" data-dest="KUT"><p class="eyebrow" data-ka="ქუთაისი · KUT">Kutaisi · KUT</p><h3 data-ka="ქუთაისის აეროპორტი">Kutaisi airport</h3><p class="fl-sub" data-ka="ხშირად იაფი ფრენები (Wizz Air); თბილისამდე დაახლოებით 3½ საათია მანქანით">Often low-cost (Wizz Air); about 3½ hours by road to Tbilisi</p><div class="fl-body"></div><a class="btn" target="_blank" rel="noopener" data-ka="ნახე Aviasales-ზე">See on Aviasales</a></div>
     </div>
-    <p class="fl-extra" data-ka-html="ერთი დღით ადრე ან გვიან ფრენა უფრო იაფია? <a href=&quot;#f-extra&quot;>დაამატე სასტუმროს ღამეები ქემფამდე ან ქემფის შემდეგ.</a>">Cheaper flight a day earlier or later? <a href="#f-extra">Add extra hotel nights before or after the camp.</a></p>
+    <p class="fl-extra" data-ka-html="ერთი დღით ადრე ან გვიან ფრენა უფრო იაფია? <a href=&quot;#f-extra&quot;>დაამატე სასტუმროს ღამეები კემპამდე ან კემპის შემდეგ.</a>">Cheaper flight a day earlier or later? <a href="#f-extra">Add extra hotel nights before or after the camp.</a></p>
     <p class="sample-note" data-ka="ფასები ქეშირებულია, არა ლაივ: ეს არის ბოლო 48 საათში სხვა მომხმარებლების ნაპოვნი ყველაზე დაბალი ფასი ორივე მიმართულებით, ერთ მგზავრზე. ზუსტ ფასს და ბილეთის ყიდვას Aviasales-ზე ნახავ.">Fares are cached, not live: the lowest return price per traveller that others found in the last 48 hours. You'll see the exact price and can book on Aviasales.</p>
     </details>
   </div>
@@ -1542,26 +1759,26 @@ $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.
         <fieldset class="wz-step" data-step="1"><legend class="wz-t"><small data-ka="ნაბიჯი 1 / 4">Step 1 of 4</small><span data-ka="ლოკაცია და თარიღები">Destination &amp; dates</span></legend>
         <label for="f-loc"><span data-ka="ლოკაცია და სასტუმრო">Location and hotel</span><select id="f-loc" class="field"><option value="kac">Kachreti · Ambassadori Kachreti</option><option value="amb">Tbilisi · Hotel Ambassadori</option><option value="blt">Tbilisi · Artizan Design Hotel</option><option value="eup">Batumi · Euphoria Hotel (registration not open yet)</option></select></label>
         <div class="full wz-dates" id="wz-dates" aria-live="polite"></div>
-        <label for="f-dates"><span data-ka="ქემფის თარიღები">Camp dates</span><input id="f-dates" class="field" placeholder="21–27 February"></label>
+        <label for="f-dates"><span data-ka="კემპის თარიღები">Camp dates</span><input id="f-dates" class="field" placeholder="21–27 February"></label>
         <p class="full wz-msg" id="wz-bat" hidden data-ka="ბათუმში რეგისტრაცია ჯერ არ გახსნილა: ჯავშანი ამ ეტაპზე შეუძლებელია. აირჩიე სხვა ლოკაცია ან მოგვწერე.">Registration for Batumi is not open yet, so it can't be booked for now. Choose another destination or write to us.</p>
-        <div class="full wz-nav"><button type="button" class="btn solid" data-wz-next><span data-ka="გაგრძელება">Continue</span><span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="full wz-nav"><button type="button" class="btn solid" data-wz-next><span data-ka="გაგრძელება">Continue</span><svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         </fieldset>
-        <fieldset class="wz-step" data-step="2" hidden><legend class="wz-t"><small data-ka="ნაბიჯი 2 / 4">Step 2 of 4</small><span data-ka="ქემფი და მოთამაშეები">Camp &amp; players</span></legend>
+        <fieldset class="wz-step" data-step="2" hidden><legend class="wz-t"><small data-ka="ნაბიჯი 2 / 4">Step 2 of 4</small><span data-ka="კემპი და მოთამაშეები">Camp &amp; players</span></legend>
         <label for="f-pkg"><span data-ka="პაკეტი">Camp</span>
           <select id="f-pkg" class="field"><option value="weekend">Five-Day Camp</option><option value="week" selected>Seven-Day Camp</option><option value="block">Ten-Day Performance Camp</option><option value="custom">Private / company group</option></select></label>
-        <label for="f-size"><span data-ka="ადამიანების რაოდენობა (მაქს. 10)">Players (max 10)</span><input id="f-size" class="field" type="number" min="1" max="10" value="2"></label>
+        <label for="f-size"><span data-ka="ადამიანების რაოდენობა (მაქს. 10)">Players (max 10)</span><input id="f-size" class="field" type="number" min="1" max="10" value="1"></label>
         <p class="full wz-hint" data-ka="კერძო ან კორპორატიული ჯგუფისთვის აირჩიე „Private / company group“ — ფასს ცალკე შეგითანხმებთ.">For a private or company group, choose “Private / company group”: we quote it separately.</p>
-        <div class="full wz-nav"><button type="button" class="btn ghost" data-wz-back data-ka="უკან">Back</button><button type="button" class="btn solid" data-wz-next><span data-ka="გაგრძელება">Continue</span><span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="full wz-nav"><button type="button" class="btn ghost" data-wz-back data-ka="უკან">Back</button><button type="button" class="btn solid" data-wz-next><span data-ka="გაგრძელება">Continue</span><svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         </fieldset>
         <fieldset class="wz-step" data-step="3" hidden><legend class="wz-t"><small data-ka="ნაბიჯი 3 / 4">Step 3 of 4</small><span data-ka="სასტუმრო, ნომერი და დამატებითი ღამეები">Hotel, room &amp; extra nights</span></legend>
         <label for="f-room"><span data-ka="ნომერი">Room</span><select id="f-room" class="field"><option value="own">Own accommodation</option><option value="std2" selected>Deluxe Twin, shared (twin beds)</option><option value="std1">Deluxe Twin, solo</option><option value="dlx2">Premier King, shared</option><option value="dlx1">Premier King, solo</option><option value="fam3">Family Suite, shared by three</option><option value="ta2" data-grp="amb">Premier Twin, shared (twin beds)</option><option value="ta1" data-grp="amb">Premier, solo</option><option value="te2" data-grp="amb">Executive King, shared</option><option value="te1" data-grp="amb">Executive King, solo</option><option value="tt3" data-grp="amb">Executive Triple, shared by three</option><option value="tb2" data-grp="blt">Standard Twin, shared</option><option value="tc2" data-grp="blt">Standard King, shared</option><option value="tb1" data-grp="blt">Standard King, solo</option><option value="bs2" data-grp="eup">Standard Room, shared</option><option value="bs1" data-grp="eup">Standard Room, solo</option><option value="bp2" data-grp="eup">Superior Room, shared</option><option value="bt3" data-grp="eup">Superior Triple, shared by three</option></select></label>
         <fieldset class="full xn" id="f-extra"><legend data-ka="დამატებითი ღამეები სასტუმროში">Extra hotel nights</legend>
-          <p class="xn-note" data-ka="ფრენა ქემფის დღეებს არ ემთხვევა? დაამატე იმდენი ღამე, რამდენიც გჭირდება, ქემფამდე ან მის შემდეგ. იმავე სასტუმროში და ნომერში, სასტუმროს საკუთარი ფასით ღამეში, საუზმით. ამ დღეებში ვარჯიში არ შედის.">Flight doesn't match the camp dates? Add as many nights as you need before or after the camp, in the same hotel and room, at the hotel's own nightly price with breakfast. No training on these days.</p>
-          <label for="f-xb"><span data-ka="ღამეები ქემფამდე">Nights before the camp</span><input id="f-xb" class="field" type="number" min="0" max="14" value="0" inputmode="numeric"></label>
-          <label for="f-xa"><span data-ka="ღამეები ქემფის შემდეგ">Nights after the camp</span><input id="f-xa" class="field" type="number" min="0" max="14" value="0" inputmode="numeric"></label>
+          <p class="xn-note" data-ka="ფრენა კემპის დღეებს არ ემთხვევა? დაამატე იმდენი ღამე, რამდენიც გჭირდება, კემპამდე ან მის შემდეგ. იმავე სასტუმროში და ნომერში, სასტუმროს საკუთარი ფასით ღამეში, საუზმით. ამ დღეებში ვარჯიში არ შედის.">Flight doesn't match the camp dates? Add as many nights as you need before or after the camp, in the same hotel and room, at the hotel's own nightly price with breakfast. No training on these days.</p>
+          <label for="f-xb"><span data-ka="ღამეები კემპამდე">Nights before the camp</span><input id="f-xb" class="field" type="number" min="0" max="14" value="0" inputmode="numeric"></label>
+          <label for="f-xa"><span data-ka="ღამეები კემპის შემდეგ">Nights after the camp</span><input id="f-xa" class="field" type="number" min="0" max="14" value="0" inputmode="numeric"></label>
         </fieldset>
         <div class="full xn-sum" id="xn-sum" aria-live="polite"></div>
-        <div class="full wz-nav"><button type="button" class="btn ghost" data-wz-back data-ka="უკან">Back</button><button type="button" class="btn solid" data-wz-next><span data-ka="გაგრძელება">Continue</span><span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="full wz-nav"><button type="button" class="btn ghost" data-wz-back data-ka="უკან">Back</button><button type="button" class="btn solid" data-wz-next><span data-ka="გაგრძელება">Continue</span><svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         </fieldset>
         <fieldset class="wz-step" data-step="4" hidden><legend class="wz-t"><small data-ka="ნაბიჯი 4 / 4">Step 4 of 4</small><span data-ka="შეჯამება და კონტაქტი">Summary &amp; contact details</span></legend>
         <label for="f-name"><span data-ka="სახელი, გვარი">Full name</span><input id="f-name" class="field" required placeholder="Anna Müller"></label>
@@ -1574,7 +1791,7 @@ $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.
         </fieldset>
       </form></div>
 </main>
-<div class="mbar" id="mbar" aria-hidden="true"><div><small data-ka="7-დღიანი ქემფი, დან">7-day camp from</small><b id="mbar-p">$2,974</b></div><a class="btn solid" href="/book" tabindex="-1"><span data-ka="დაგეგმე ქემფი">Plan your camp</span><span class="arr" aria-hidden="true">→</span></a></div>
+<div class="mbar" id="mbar" aria-hidden="true"><div><small data-ka="7-დღიანი კემპი, დან">7-day camp from</small><b id="mbar-p">$2,974</b></div><a class="btn solid" href="/book" tabindex="-1"><span data-ka="დაგეგმე შენი კემპი">Plan your camp</span><svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 
 <dialog class="pm" id="pm" aria-labelledby="pm-title">
   <div class="pm-head"><div><p class="dur" id="pm-dur"></p><h3 id="pm-title"></h3></div><button type="button" class="pm-x" id="pm-x" aria-label="Close">×</button></div>
@@ -1597,13 +1814,13 @@ $("fl-form").addEventListener("submit",e=>{e.preventDefault();if(!origin&&items.
 <footer class="foot">
   <div class="wrap">
     <div class="foot-cta">
-      <h2 data-ka-html="ითამაშე. აღიდგინე ძალა. <em>იგრძენი კავშირი.</em>">Play. Recover. <em>Reconnect.</em></h2>
-      <div class="foot-acts"><a class="btn solid" href="/book"><span data-ka="ააწყე შენი ქემფი">Build your retreat</span><span class="arr" aria-hidden="true">→</span></a><a class="btn ghost light" href="/camps" data-ka="ქემფები">View the camps</a></div>
+      <h2 data-ka-html="ითამაშე. აღიდგინე ძალა. <em>შეიძინე ახალი მეგობრები.</em>">Play. Recover. <em>Reconnect.</em></h2>
+      <div class="foot-acts"><a class="btn solid" href="/book"><span data-ka="დაგეგმე შენი კემპი">Build your retreat</span><svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost light" href="/camps" data-ka="კემპები">View the camps</a></div>
     </div>
-    <nav class="foot-cols" aria-label="Footer"><div><b data-ka="ქემფები">Camps</b><a href="/camps" data-ka="5, 7 და 10 დღე">5, 7 and 10 days</a><a href="#dates" data-ka="თარიღები">Dates</a><a href="/book" data-ka="დაჯავშნა">Reserve</a></div><div><b data-ka="ლოკაციები">Destinations</b><a href="/destinations/kachreti" data-ka="კაჭრეთი">Kachreti</a><a href="/destinations/tbilisi" data-ka="თბილისი">Tbilisi</a><a href="/destinations/batumi" data-ka="ბათუმი">Batumi</a></div><div><b data-ka="გამოცდილება">Experience</b><a href="/experience" data-ka="SUN · SET-ის გამოცდილება">The SUN · SET experience</a><a href="/coaches" data-ka="მწვრთნელები">Coaches</a><a href="/experience#stay" data-ka="ნომრები">Stay</a><a href="/experience#explore" data-ka="ტურები">Tours</a><a href="/about" data-ka="ჩვენ შესახებ">About</a><a href="/faq" data-ka="კითხვები">FAQ</a><a href="/partners" data-ka="პარტნიორები">Partners</a></div></nav>
+    <nav class="foot-cols" aria-label="Footer"><div><b data-ka="კემპები">Camps</b><a href="/camps" data-ka="5, 7 და 10 დღე">5, 7 and 10 days</a><a href="#dates" data-ka="თარიღები">Dates</a><a href="/book" data-ka="დაჯავშნა">Reserve</a></div><div><b data-ka="ლოკაციები">Destinations</b><a href="/destinations/kachreti" data-ka="კაჭრეთი">Kachreti</a><a href="/destinations/tbilisi" data-ka="თბილისი">Tbilisi</a><a href="/destinations/batumi" data-ka="ბათუმი">Batumi</a></div><div><b data-ka="გამოცდილება">Experience</b><a href="/experience" data-ka="SUN · SET-ის გამოცდილება">The SUN · SET experience</a><a href="/coaches" data-ka="მწვრთნელები">Coaches</a><a href="/experience#stay" data-ka="ნომრები">Stay</a><a href="/experience#explore" data-ka="ტურები">Tours</a><a href="/about" data-ka="ჩვენ შესახებ">About</a><a href="/faq" data-ka="კითხვები">FAQ</a><a href="/partners" data-ka="პარტნიორები">Partners</a></div></nav>
     <div class="foot-row">
       <span class="logo foot-logo"><img src="/brand/svg/header-on-forest.svg" width="222" height="48" alt="SUN · SET Padel Retreat" loading="lazy"></span>
-      <span data-ka="პადელის ქემფები · კახეთი და თბილისი">Padel camps · Kakheti and Tbilisi</span>
+      <span data-ka="პადელის კემპები · კახეთი და თბილისი">Padel camps · Kakheti and Tbilisi</span>
       <span>Instagram · Facebook · WhatsApp</span>
       <span style="flex-basis:100%;font-size:.75rem;opacity:.7">Photos: Ambassadori Kachreti Golf Resort · Hotel Ambassadori Tbilisi · Padelbade</span>
       <details class="credits"><summary data-ka="ფოტოების ავტორები (Wikimedia Commons)">Photo credits (Wikimedia Commons)</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Sighnaghi,_Kakheti,_Georgia.jpg" rel="noopener" target="_blank">Sighnaghi, Kakheti, Georgia</a> · 自由馴鹿 (ZiYouXunLu) · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Bodbe_Monastery.JPG" rel="noopener" target="_blank">Bodbe Monastery</a> · Kober · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Sighnaghi_VI_(13929568065).jpg" rel="noopener" target="_blank">Sighnaghi VI (13929568065)</a> · Roberto Strauss from Frankfurt am Main, Deutschland · CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tsinandali-04-Palast-2019-gje.jpg" rel="noopener" target="_blank">Tsinandali-04-Palast-2019-gje</a> · Gerd Eichmann · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Alaverdi_Cathedral_near_Telavi_(Georgia).jpg" rel="noopener" target="_blank">Alaverdi Cathedral near Telavi (Georgia)</a> · Sergey Sebelev · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Alaverdi_Monastery_(35252528364).jpg" rel="noopener" target="_blank">Alaverdi Monastery (35252528364)</a> · Arian Zwegers from Brussels, Belgium · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Nekresi_monastery_03.jpg" rel="noopener" target="_blank">Nekresi monastery 03</a> · Bernard Gagnon · CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Gremi_(village)_03.jpg" rel="noopener" target="_blank">Gremi (village) 03</a> · Jonathan Cardy · CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Old_City_Tbilisi,_Narikala_Fortress.jpg" rel="noopener" target="_blank">Old City Tbilisi, Narikala Fortress</a> · Expats in Tbilisi · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Old_Town_and_Narikala,_Tbilisi.jpg" rel="noopener" target="_blank">Old Town and Narikala, Tbilisi</a> · Saskia Heijltjes · CC BY-SA 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tbilisi._Old_Town_with_the_Narikali_Fortress_in_the_background.jpg" rel="noopener" target="_blank">Tbilisi. Old Town with the Narikali Fortress in the background</a> · Aleksander Dragnes from Oslo, Norway · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Roofs_of_the_sulfur_baths_in_Tbilisi.jpg" rel="noopener" target="_blank">Roofs of the sulfur baths in Tbilisi</a> · Wowan1978 · CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Abanotubani,_Tbilisi_20230921.jpg" rel="noopener" target="_blank">Abanotubani, Tbilisi 20230921</a> · This Photo was taken by Supanut Arunoprayote.
@@ -1621,6 +1838,31 @@ Please do not upload an updated image here without consultation with the Author.
 
 <script>/* pages without a section still run the shared pricing script: missing elements get detached stand-ins */
 (function(){var g=Document.prototype.getElementById,T={"b-pkg":"select","date-all":"a","date-filter":"div","feb-res":"a","to-book":"a"},S={};Document.prototype.getElementById=function(id){var e=g.call(this,id);if(e||!T[id])return e;return S[id]||(S[id]=document.createElement(T[id]))}})();</script>
+<script>/* SUN · SET display currency (runs before the price script). USD stays the source of truth:
+   every price is calculated in USD and only converted for display, with a live rate or not at all. */
+(function () {
+  var C = { USD: ["$", 1], EUR: ["€", 1], GBP: ["£", 1], GEL: ["₾", 0] }, cur = "USD", rates = null;
+  try {
+    var r = JSON.parse(localStorage.getItem("sp-rates") || "null");
+    if (r && r.rates && Date.now() - r.t < 12 * 3600e3) rates = r.rates;
+    var c = localStorage.getItem("sp-cur"); if (C[c]) cur = c;
+  } catch (e) {}
+  function active() { return cur !== "USD" && rates && rates[cur] > 0 ? cur : "USD"; }
+  function money(n, code) {
+    code = code || active();
+    if (code === "USD" || !rates || !(rates[code] > 0)) return "$" + n.toLocaleString("en-US"); // unchanged USD output
+    var v = Math.round(n * rates[code]), s = v.toLocaleString("en-US");
+    return C[code][1] ? C[code][0] + s : s + " " + C[code][0];
+  }
+  window.SP_CUR = {
+    moneyMul: function (n, k) { var c = active(); if (c === "USD") return money(n * k); var v = Math.round(n * rates[c]) * k, s = v.toLocaleString("en-US"); return C[c][1] ? C[c][0] + s : s + " " + C[c][0]; },
+    get code() { return active(); }, get chosen() { return cur; }, get rates() { return rates; }, C: C, money: money,
+    set: function (c) { if (!C[c]) return; cur = c; try { localStorage.setItem("sp-cur", c); } catch (e) {} },
+    setRates: function (r) { rates = r; },
+  };
+  window.SP_MONEY = function (n) { return money(n); };
+})();
+</script>
 <script>
 (function(){
   /* Real photos: set PHOTOS[key] = "url" to fill the matching data-photo slot. */
@@ -1637,7 +1879,7 @@ Please do not upload an updated image here without consultation with the Author.
   const nightPP=k=>{const r=ROOMS[k];if(r.pub)return Math.round(r.pub/r.occ);if(!r.cost)return 0;return Math.round((r.cost/r.occ+HOTEL.breakfast)/HOTEL.divisor)};
   const STAYS=Object.fromEntries(Object.keys(ROOMS).map(k=>[k,nightPP(k)]));
   let lang="en";
-  const fmt=n=>"$"+n.toLocaleString("en-US");
+  const fmt=n=>window.SP_MONEY?SP_MONEY(n):"$"+n.toLocaleString("en-US");
   const pkgSel=document.getElementById("b-pkg");
   let st="std2";
   document.querySelectorAll('input[name="stay"]').forEach(r=>r.addEventListener("change",()=>{st=r.value;calc()}));
@@ -1669,7 +1911,7 @@ Please do not upload an updated image here without consultation with the Author.
    function xsum(){const p=PKGS[fPkg.value],k=fRoom.value,own=k==="own";fx.hidden=own;
      if(!p){box.innerHTML="";return}
      const per=STAYS[k]||0,camp=p.price+per*p.nights,x=own?0:n(xb)+n(xa),extra=per*x;
-     let h=`<div><span>${T("Camp, per person","ქემფი, ერთ ადამიანზე")}</span><b>${fmt(camp)}</b></div>`;
+     let h=`<div><span>${T("Camp, per person","კემპი, ერთ ადამიანზე")}</span><b>${fmt(camp)}</b></div>`;
      if(x)h+=`<div><span>${T("Extra nights","დამატებითი ღამეები")}: ${x} × ${fmt(per)}</span><b>${fmt(extra)}</b></div><div class="t"><span>${T("Total per person","სულ, ერთ ადამიანზე")}</span><b>${fmt(camp+extra)}</b></div>`;
      box.innerHTML=h}
    [xb,xa,fPkg,fRoom].forEach(el=>{el.addEventListener("input",xsum);el.addEventListener("change",xsum)});
@@ -1696,31 +1938,31 @@ Please do not upload an updated image here without consultation with the Author.
   }
   /* package detail card */
   const PD={
-    weekend:{dur:["5 days · 4 nights · 4 training days","5 დღე · 4 ღამე · 4 სავარჯიშო დღე"],title:["The Five-Day Camp","5-დღიანი ქემფი"],
-      intro:["A short, focused camp: four days on court, four in the gym, and two long Georgian dinners. Ideal for a long weekend.","მოკლე და ინტენსიური ქემფი: ოთხი დღე კორტზე, ოთხი დარბაზში და ორი ქართული სუფრა. იდეალურია გრძელი შაბათ-კვირისთვის."],
-      inc:[["4 nights at Ambassadori Kachreti Golf Resort, breakfast included","4 ღამე Ambassadori Kachreti Golf Resort-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Courts, gym, pools and spa on the resort, no daily commute","კორტები, დარბაზი, აუზები და სპა კურორტზე, ყოველდღიური გადაადგილების გარეშე"],["12 h group coaching on the resort's padel courts, max 4 players per coach","12 სთ ჯგუფური ქოუჩინგი კურორტის პადელის კორტებზე, მაქს. 4 მოთამაშე ქოუჩზე"],["4 gym sessions in the resort gym","4 ვარჯიში კურორტის დარბაზში"],["Sighnaghi and Bodbe Monastery tour with a guide","სიღნაღისა და ბოდბის მონასტრის ტური გიდით"],["2 Georgian supra dinners","2 ქართული სუფრა"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
-    week:{dur:["7 days · 6 nights · 5 training days","7 დღე · 6 ღამე · 5 სავარჯიშო დღე"],title:["The Seven-Day Camp","7-დღიანი ქემფი"],
-      intro:["Our signature week: five training days, a rest day in wine country, a spa afternoon and a camp tournament to finish.","ჩვენი მთავარი კვირა: ხუთი სავარჯიშო დღე, დასვენების დღე ღვინის მხარეში, სპა და ბოლოს ქემფის ტურნირი."],
-      inc:[["6 nights at Ambassadori Kachreti Golf Resort, breakfast included","6 ღამე Ambassadori Kachreti Golf Resort-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Courts, gym, pools and spa on the resort, no daily commute","კორტები, დარბაზი, აუზები და სპა კურორტზე, ყოველდღიური გადაადგილების გარეშე"],["18 h coaching on the resort's padel courts, max 4 players per coach","18 სთ ქოუჩინგი კურორტის პადელის კორტებზე, მაქს. 4 მოთამაშე ქოუჩზე"],["6 strength and mobility sessions in the resort gym","6 ძალისა და მობილობის ვარჯიში კურორტის დარბაზში"],["Sighnaghi and Bodbe Monastery tour with a guide","სიღნაღისა და ბოდბის მონასტრის ტური გიდით"],["Tsinandali and Telavi wine day, with dinner at a winery","წინანდლისა და თელავის ღვინის დღე, ვახშმით მარანში"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private spa session at the resort","კერძო სპა სეანსი კურორტზე"],["Camp tournament with awards","ქემფის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
-    block:{dur:["10 days · 9 nights · 8 training days","10 დღე · 9 ღამე · 8 სავარჯიშო დღე"],title:["The Ten-Day Performance Camp","10-დღიანი პერფორმანს ქემფი"],
+    weekend:{dur:["5 days · 4 nights · 4 training days","5 დღე · 4 ღამე · 4 სავარჯიშო დღე"],title:["The Five-Day Camp","5-დღიანი კემპი"],
+      intro:["A short, focused camp: four days on court, four in the gym, and two long Georgian dinners. Ideal for a long weekend.","მოკლე და ინტენსიური კემპი: ოთხი დღე კორტზე, ოთხი დარბაზში და ორი ქართული სუფრა. იდეალურია გრძელი შაბათ-კვირისთვის."],
+      inc:[["4 nights at Ambassadori Kachreti Golf Resort, breakfast included","4 ღამე Ambassadori Kachreti Golf Resort-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Courts, gym, pools and spa on the resort, no daily commute","კორტები, დარბაზი, აუზები და სპა კურორტზე, ყოველდღიური გადაადგილების გარეშე"],["12 h group coaching on the resort's padel courts, max 4 players per coach","12 სთ ჯგუფური მწვრთნელინგი კურორტის პადელის კორტებზე, მაქს. 4 მოთამაშე მწვრთნელზე"],["4 gym sessions in the resort gym","4 ვარჯიში კურორტის დარბაზში"],["Sighnaghi and Bodbe Monastery tour with a guide","სიღნაღისა და ბოდბის მონასტრის ტური გიდით"],["2 Georgian supra dinners","2 ქართული სუფრა"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
+    week:{dur:["7 days · 6 nights · 5 training days","7 დღე · 6 ღამე · 5 სავარჯიშო დღე"],title:["The Seven-Day Camp","7-დღიანი კემპი"],
+      intro:["Our signature week: five training days, a rest day in wine country, a spa afternoon and a camp tournament to finish.","ჩვენი მთავარი კვირა: ხუთი სავარჯიშო დღე, დასვენების დღე ღვინის მხარეში, სპა და ბოლოს კემპის ტურნირი."],
+      inc:[["6 nights at Ambassadori Kachreti Golf Resort, breakfast included","6 ღამე Ambassadori Kachreti Golf Resort-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Courts, gym, pools and spa on the resort, no daily commute","კორტები, დარბაზი, აუზები და სპა კურორტზე, ყოველდღიური გადაადგილების გარეშე"],["18 h coaching on the resort's padel courts, max 4 players per coach","18 სთ მწვრთნელინგი კურორტის პადელის კორტებზე, მაქს. 4 მოთამაშე მწვრთნელზე"],["6 strength and mobility sessions in the resort gym","6 ძალისა და მობილობის ვარჯიში კურორტის დარბაზში"],["Sighnaghi and Bodbe Monastery tour with a guide","სიღნაღისა და ბოდბის მონასტრის ტური გიდით"],["Tsinandali and Telavi wine day, with dinner at a winery","წინანდლისა და თელავის ღვინის დღე, ვახშმით მარანში"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private spa session at the resort","კერძო სპა სეანსი კურორტზე"],["Camp tournament with awards","კემპის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
+    block:{dur:["10 days · 9 nights · 8 training days","10 დღე · 9 ღამე · 8 სავარჯიშო დღე"],title:["The Ten-Day Performance Camp","10-დღიანი ინტენსიური კემპი"],
       intro:["For players who want real progress: fitness testing, a personal plan, private lessons, sports massage and a day among the monasteries of Kakheti.","მოთამაშეებისთვის, ვისაც რეალური პროგრესი უნდა: ფიზიკური ტესტირება, პერსონალური გეგმა, ინდივიდუალური გაკვეთილები, სპორტული მასაჟი და დღე კახეთის მონასტრებში."],
-      inc:[["9 nights at Ambassadori Kachreti Golf Resort, breakfast included","9 ღამე Ambassadori Kachreti Golf Resort-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Courts, gym, pools and spa on the resort, no daily commute","კორტები, დარბაზი, აუზები და სპა კურორტზე, ყოველდღიური გადაადგილების გარეშე"],["24 h coaching on the resort's padel courts, including 2 private lessons","24 სთ ქოუჩინგი კურორტის პადელის კორტებზე, 2 ინდივიდუალური გაკვეთილის ჩათვლით"],["8 gym sessions in the resort gym, with fitness testing and a personal plan","8 ვარჯიში კურორტის დარბაზში, ფიზიკური ტესტირებით და პერსონალური გეგმით"],["2 sports massages with a physiotherapist","2 სპორტული მასაჟი ფიზიოთერაპევტთან"],["Sighnaghi and Bodbe Monastery tour with a guide","სიღნაღისა და ბოდბის მონასტრის ტური გიდით"],["Tsinandali and Telavi wine day, with dinner at a winery","წინანდლისა და თელავის ღვინის დღე, ვახშმით მარანში"],["Alaverdi, Gremi and Nekresi day","ალავერდის, გრემისა და ნეკრესის დღე"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private spa session at the resort","კერძო სპა სეანსი კურორტზე"],["Camp tournament with awards","ქემფის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]}
+      inc:[["9 nights at Ambassadori Kachreti Golf Resort, breakfast included","9 ღამე Ambassadori Kachreti Golf Resort-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Courts, gym, pools and spa on the resort, no daily commute","კორტები, დარბაზი, აუზები და სპა კურორტზე, ყოველდღიური გადაადგილების გარეშე"],["24 h coaching on the resort's padel courts, including 2 private lessons","24 სთ მწვრთნელინგი კურორტის პადელის კორტებზე, 2 ინდივიდუალური გაკვეთილის ჩათვლით"],["8 gym sessions in the resort gym, with fitness testing and a personal plan","8 ვარჯიში კურორტის დარბაზში, ფიზიკური ტესტირებით და პერსონალური გეგმით"],["2 sports massages with a physiotherapist","2 სპორტული მასაჟი ფიზიოთერაპევტთან"],["Sighnaghi and Bodbe Monastery tour with a guide","სიღნაღისა და ბოდბის მონასტრის ტური გიდით"],["Tsinandali and Telavi wine day, with dinner at a winery","წინანდლისა და თელავის ღვინის დღე, ვახშმით მარანში"],["Alaverdi, Gremi and Nekresi day","ალავერდის, გრემისა და ნეკრესის დღე"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private spa session at the resort","კერძო სპა სეანსი კურორტზე"],["Camp tournament with awards","კემპის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]}
   };
   const TPD={
-    weekend:{dur:["5 days · 4 nights · 4 training days","5 დღე · 4 ღამე · 4 სავარჯიშო დღე"],title:["The Five-Day Camp","5-დღიანი ქემფი"],
-      intro:["A short, focused camp: four days on court, four in the gym, and two long Georgian dinners. Ideal for a long weekend.","მოკლე და ინტენსიური ქემფი: ოთხი დღე კორტზე, ოთხი დარბაზში და ორი ქართული სუფრა. იდეალურია გრძელი შაბათ-კვირისთვის."],
-      inc:[["4 nights at {H}, breakfast included","4 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["12 h group coaching at Padelbade Krtsanisi, max 4 players per coach","12 სთ ჯგუფური ქოუჩინგი Padelbade Krtsanisi-ზე, მაქს. 4 მოთამაშე ქოუჩზე"],["4 gym sessions in the hotel gym","4 ვარჯიში სასტუმროს დარბაზში"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["2 Georgian supra dinners","2 ქართული სუფრა"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
-    week:{dur:["7 days · 6 nights · 5 training days","7 დღე · 6 ღამე · 5 სავარჯიშო დღე"],title:["The Seven-Day Camp","7-დღიანი ქემფი"],
-      intro:["Our signature week: five training days, a rest day in wine country, sulfur baths and a camp tournament to finish.","ჩვენი მთავარი კვირა: ხუთი სავარჯიშო დღე, დასვენების დღე ღვინის მხარეში, გოგირდის აბანო და ბოლოს ქემფის ტურნირი."],
-      inc:[["6 nights at {H}, breakfast included","6 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["18 h coaching at Padelbade Krtsanisi, max 4 players per coach","18 სთ ქოუჩინგი Padelbade Krtsanisi-ზე, მაქს. 4 მოთამაშე ქოუჩზე"],["6 strength and mobility sessions in the hotel gym","6 ძალისა და მობილობის ვარჯიში სასტუმროს დარბაზში"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["Mtskheta and Kakheti wine day, with dinner at a winery","მცხეთისა და კახეთის ღვინის დღე, ვახშმით მარანში"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private sulfur bath session in Abanotubani","გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"],["Camp tournament with awards","ქემფის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
-    block:{dur:["10 days · 9 nights · 8 training days","10 დღე · 9 ღამე · 8 სავარჯიშო დღე"],title:["The Ten-Day Performance Camp","10-დღიანი პერფორმანს ქემფი"],
+    weekend:{dur:["5 days · 4 nights · 4 training days","5 დღე · 4 ღამე · 4 სავარჯიშო დღე"],title:["The Five-Day Camp","5-დღიანი კემპი"],
+      intro:["A short, focused camp: four days on court, four in the gym, and two long Georgian dinners. Ideal for a long weekend.","მოკლე და ინტენსიური კემპი: ოთხი დღე კორტზე, ოთხი დარბაზში და ორი ქართული სუფრა. იდეალურია გრძელი შაბათ-კვირისთვის."],
+      inc:[["4 nights at {H}, breakfast included","4 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["12 h group coaching at Padelbade Krtsanisi, max 4 players per coach","12 სთ ჯგუფური მწვრთნელინგი Padelbade Krtsanisi-ზე, მაქს. 4 მოთამაშე მწვრთნელზე"],["4 gym sessions in the hotel gym","4 ვარჯიში სასტუმროს დარბაზში"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["2 Georgian supra dinners","2 ქართული სუფრა"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
+    week:{dur:["7 days · 6 nights · 5 training days","7 დღე · 6 ღამე · 5 სავარჯიშო დღე"],title:["The Seven-Day Camp","7-დღიანი კემპი"],
+      intro:["Our signature week: five training days, a rest day in wine country, sulfur baths and a camp tournament to finish.","ჩვენი მთავარი კვირა: ხუთი სავარჯიშო დღე, დასვენების დღე ღვინის მხარეში, გოგირდის აბანო და ბოლოს კემპის ტურნირი."],
+      inc:[["6 nights at {H}, breakfast included","6 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["18 h coaching at Padelbade Krtsanisi, max 4 players per coach","18 სთ მწვრთნელინგი Padelbade Krtsanisi-ზე, მაქს. 4 მოთამაშე მწვრთნელზე"],["6 strength and mobility sessions in the hotel gym","6 ძალისა და მობილობის ვარჯიში სასტუმროს დარბაზში"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["Mtskheta and Kakheti wine day, with dinner at a winery","მცხეთისა და კახეთის ღვინის დღე, ვახშმით მარანში"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private sulfur bath session in Abanotubani","გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"],["Camp tournament with awards","კემპის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]},
+    block:{dur:["10 days · 9 nights · 8 training days","10 დღე · 9 ღამე · 8 სავარჯიშო დღე"],title:["The Ten-Day Performance Camp","10-დღიანი ინტენსიური კემპი"],
       intro:["For players who want real progress: fitness testing, a personal plan, private lessons, sports massage and the mountains of Kazbegi.","მოთამაშეებისთვის, ვისაც რეალური პროგრესი უნდა: ფიზიკური ტესტირება, პერსონალური გეგმა, ინდივიდუალური გაკვეთილები, სპორტული მასაჟი და ყაზბეგის მთები."],
-      inc:[["9 nights at {H}, breakfast included","9 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["24 h coaching at Padelbade Krtsanisi, including 2 private lessons","24 სთ ქოუჩინგი Padelbade Krtsanisi-ზე, 2 ინდივიდუალური გაკვეთილის ჩათვლით"],["8 gym sessions in the hotel gym, with fitness testing and a personal plan","8 ვარჯიში სასტუმროს დარბაზში, ფიზიკური ტესტირებით და პერსონალური გეგმით"],["2 sports massages with a physiotherapist","2 სპორტული მასაჟი ფიზიოთერაპევტთან"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["Mtskheta and Kakheti wine day, with dinner at a winery","მცხეთისა და კახეთის ღვინის დღე, ვახშმით მარანში"],["Kazbegi mountain day: Gergeti Trinity and the Military Road","ყაზბეგის დღე: გერგეტის სამება და სამხედრო გზა"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private sulfur bath session in Abanotubani","გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"],["Camp tournament with awards","ქემფის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]}
+      inc:[["9 nights at {H}, breakfast included","9 ღამე {H}-ში, საუზმით"],["Private airport transfers both ways","კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"],["Daily private transport from the hotel to the courts in Krtsanisi","ყოველდღიური კერძო ტრანსპორტი სასტუმროდან კრწანისის კორტებზე"],["24 h coaching at Padelbade Krtsanisi, including 2 private lessons","24 სთ მწვრთნელინგი Padelbade Krtsanisi-ზე, 2 ინდივიდუალური გაკვეთილის ჩათვლით"],["8 gym sessions in the hotel gym, with fitness testing and a personal plan","8 ვარჯიში სასტუმროს დარბაზში, ფიზიკური ტესტირებით და პერსონალური გეგმით"],["2 sports massages with a physiotherapist","2 სპორტული მასაჟი ფიზიოთერაპევტთან"],["Private Old Tbilisi tour with a guide","ძველი თბილისის კერძო ტური გიდით"],["Mtskheta and Kakheti wine day, with dinner at a winery","მცხეთისა და კახეთის ღვინის დღე, ვახშმით მარანში"],["Kazbegi mountain day: Gergeti Trinity and the Military Road","ყაზბეგის დღე: გერგეტის სამება და სამხედრო გზა"],["Welcome dinner and 3 Georgian supra dinners","მისასალმებელი ვახშამი და 3 ქართული სუფრა"],["Private sulfur bath session in Abanotubani","გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"],["Camp tournament with awards","კემპის ტურნირი დაჯილდოებით"],["Welcome pack and a camp photo session","მისასალმებელი ნაკრები და ფოტოსესია"]]}
   };
   const TPM_ROOMS={amb:[["ta2","Premier Twin, shared (twin beds)","Premier Twin, ორზე (ცალ-ცალკე საწოლები)"],["ta1","Premier, room to myself","Premier, მხოლოდ ჩემთვის"],["te2","Executive King, shared","Executive King, ორზე"],["te1","Executive King, room to myself","Executive King, მხოლოდ ჩემთვის"],["tt3","Executive Triple, shared by three","Executive Triple, სამზე"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]],blt:[["tb2","Standard Twin, shared","Standard Twin, ორზე"],["tc2","Standard King, shared","Standard King, ორზე"],["tb1","Standard King, room to myself","Standard King, მხოლოდ ჩემთვის"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]]};
   const PM_EXC=[["Flights","ფრენები"],["Travel insurance","სამოგზაურო დაზღვევა"],["Lunches, drinks and meals outside the program","სადილები, სასმელი და პროგრამის გარეთ კვება"]];
   const PM_ROOMS=[["std2","Deluxe Twin, shared (twin beds)","Deluxe Twin, ორზე (ცალ-ცალკე საწოლები)"],["std1","Deluxe Twin, room to myself","Deluxe Twin, მხოლოდ ჩემთვის"],["dlx2","Premier King, shared","Premier King, ორზე"],["dlx1","Premier King, room to myself","Premier King, მხოლოდ ჩემთვის"],["fam3","Family Suite, shared by three","Family Suite, სამზე"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]];
-  const PM_T={inc:["What's included","რა შედის"],exc:["Not included","რა არ შედის"],pr:["Price per person","ფასი ერთ ადამიანზე"],day:["Day by day","დღიდან დღემდე"],note:["Max 10 players per group. Payment is arranged after we confirm your dates.","მაქს. 10 მოთამაშე ჯგუფში. გადახდა თარიღების დადასტურების შემდეგ ხდება."],close:["Close","დახურვა"],go:["Book now: choose your room","დაჯავშნა: აირჩიე ნომერი"],per:["for the whole camp","მთელ ქემფზე"]};
+  const PM_T={inc:["What's included","რა შედის"],exc:["Not included","რა არ შედის"],pr:["Price per person","ფასი ერთ ადამიანზე"],day:["Day by day","დღიდან დღემდე"],note:["Max 10 players per group. Payment is arranged after we confirm your dates.","მაქს. 10 მოთამაშე ჯგუფში. გადახდა თარიღების დადასტურების შემდეგ ხდება."],close:["Close","დახურვა"],go:["Book now: choose your room","დაჯავშნა: აირჩიე ნომერი"],per:["for the whole camp","მთელ კემპზე"]};
   const pm=document.getElementById("pm");let pmKey=null;
   function renderPM(){
     if(!pmKey)return;const d=LOC==="tbs"?tpd(pmKey):LOC==="bat"?bpd(pmKey):PD[pmKey],i=lang==="ka"?1:0,q=PKGS[pmKey],$=id=>document.getElementById(id);
@@ -1748,7 +1990,7 @@ Please do not upload an updated image here without consultation with the Author.
 
   /* Kachreti / Tbilisi */
   const HN={amb:"Hotel Ambassadori Tbilisi",blt:"Artizan Design Hotel"},fLoc=document.getElementById("f-loc");
-  const BPD={"weekend": {"dur": ["5 days · 4 nights · 3 padel days", "5 დღე · 4 ღამე · 3 პადელის დღე"], "intro": ["A short camp by the sea: two coaching mornings and a camp tournament, Old Batumi, the Botanical Garden and Petra Fortress, and a spa afternoon.", "მოკლე ქემფი ზღვასთან: ვარჯიშის ორი დილა და ქემფის ტურნირი, ძველი ბათუმი, ბოტანიკური ბაღი და პეტრას ციხე, ბოლოს სპა."], "inc": [["4 nights at Euphoria Hotel Batumi, breakfast included", "4 ღამე Euphoria Hotel Batumi-ში, საუზმით"], ["Private airport transfers both ways", "კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"], ["Transport between the hotel and Padel Port Batumi", "ტრანსპორტი სასტუმროსა და Padel Port Batumi-ს შორის"], ["2 coaching mornings and a camp tournament at Padel Port Batumi", "ვარჯიშის 2 დილა და ქემფის ტურნირი Padel Port Batumi-ზე"], ["Old Batumi city tour", "ძველი ბათუმის ტური"], ["Botanical Garden and Petra Fortress", "ბოტანიკური ბაღი და პეტრას ციხე"], ["Spa afternoon", "სპა"], ["Welcome dinner and farewell dinner", "მისასალმებელი და გამოსამშვიდობებელი ვახშამი"]]}, "week": {"dur": ["7 days · 6 nights · 4 padel days", "7 დღე · 6 ღამე · 4 პადელის დღე"], "intro": ["A week by the sea: three coaching mornings and a tournament, Mountainous Adjara, Gonio and Kvariati on the coast, and a Georgian cooking experience.", "ერთი კვირა ზღვასთან: ვარჯიშის სამი დილა და ტურნირი, მთიანი აჭარა, გონიო და კვარიათი და ქართული სამზარეულოს მასტერკლასი."], "inc": [["6 nights at Euphoria Hotel Batumi, breakfast included", "6 ღამე Euphoria Hotel Batumi-ში, საუზმით"], ["Private airport transfers both ways", "კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"], ["Transport between the hotel and Padel Port Batumi", "ტრანსპორტი სასტუმროსა და Padel Port Batumi-ს შორის"], ["3 coaching mornings and a camp tournament at Padel Port Batumi", "ვარჯიშის 3 დილა და ქემფის ტურნირი Padel Port Batumi-ზე"], ["Old Batumi, Botanical Garden and Petra Fortress", "ძველი ბათუმი, ბოტანიკური ბაღი და პეტრას ციხე"], ["Mountainous Adjara excursion", "ექსკურსია მთიან აჭარაში"], ["Gonio and Kvariati coastal escape", "გონიო და კვარიათი"], ["Georgian cooking experience", "ქართული სამზარეულოს მასტერკლასი"], ["Welcome dinner, wellness and awards dinner", "მისასალმებელი ვახშამი, ველნესი და დაჯილდოების ვახშამი"]]}, "block": {"dur": ["10 days · 9 nights · 6 padel days", "10 დღე · 9 ღამე · 6 პადელის დღე"], "intro": ["The full Batumi camp: four coaching mornings, friendly matches and a final tournament, with Adjara's mountains, Mtirala National Park and Shekvetili.", "ბათუმის სრული ქემფი: ვარჯიშის ოთხი დილა, ამხანაგური მატჩები და ფინალური ტურნირი, მთიანი აჭარა, მტირალას ეროვნული პარკი და შეკვეთილი."], "inc": [["9 nights at Euphoria Hotel Batumi, breakfast included", "9 ღამე Euphoria Hotel Batumi-ში, საუზმით"], ["Private airport transfers both ways", "კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"], ["Transport between the hotel and Padel Port Batumi", "ტრანსპორტი სასტუმროსა და Padel Port Batumi-ს შორის"], ["4 coaching mornings, friendly matches and a final tournament at Padel Port Batumi", "ვარჯიშის 4 დილა, ამხანაგური მატჩები და ფინალური ტურნირი Padel Port Batumi-ზე"], ["Old Batumi, Botanical Garden and Petra Fortress", "ძველი ბათუმი, ბოტანიკური ბაღი და პეტრას ციხე"], ["Mountainous Adjara, Gonio and Kvariati", "მთიანი აჭარა, გონიო და კვარიათი"], ["Mtirala National Park and Shekvetili excursions", "ექსკურსიები მტირალას ეროვნულ პარკსა და შეკვეთილში"], ["Traditional Georgian cooking, wellness and spa", "ტრადიციული ქართული სამზარეულო, ველნესი და სპა"], ["Welcome dinner and awards dinner", "მისასალმებელი და დაჯილდოების ვახშამი"]]}},BPM_ROOMS=[["bs2","Standard Room, shared","სტანდარტული ნომერი, ორზე"],["bs1","Standard Room, room to myself","სტანდარტული ნომერი, მხოლოდ ჩემთვის"],["bp2","Superior Room, shared","სუპერიორ ნომერი, ორზე"],["bt3","Superior Triple, shared by three","სუპერიორ სამადგილიანი, სამზე"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]];
+  const BPD={"weekend": {"dur": ["5 days · 4 nights · 3 padel days", "5 დღე · 4 ღამე · 3 პადელის დღე"], "intro": ["A short camp by the sea: two coaching mornings and a camp tournament, Old Batumi, the Botanical Garden and Petra Fortress, and a spa afternoon.", "მოკლე კემპი ზღვასთან: ვარჯიშის ორი დილა და კემპის ტურნირი, ძველი ბათუმი, ბოტანიკური ბაღი და პეტრას ციხე, ბოლოს სპა."], "inc": [["4 nights at Euphoria Hotel Batumi, breakfast included", "4 ღამე Euphoria Hotel Batumi-ში, საუზმით"], ["Private airport transfers both ways", "კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"], ["Transport between the hotel and Padel Port Batumi", "ტრანსპორტი სასტუმროსა და Padel Port Batumi-ს შორის"], ["2 coaching mornings and a camp tournament at Padel Port Batumi", "ვარჯიშის 2 დილა და კემპის ტურნირი Padel Port Batumi-ზე"], ["Old Batumi city tour", "ძველი ბათუმის ტური"], ["Botanical Garden and Petra Fortress", "ბოტანიკური ბაღი და პეტრას ციხე"], ["Spa afternoon", "სპა"], ["Welcome dinner and farewell dinner", "მისასალმებელი და გამოსამშვიდობებელი ვახშამი"]]}, "week": {"dur": ["7 days · 6 nights · 4 padel days", "7 დღე · 6 ღამე · 4 პადელის დღე"], "intro": ["A week by the sea: three coaching mornings and a tournament, Mountainous Adjara, Gonio and Kvariati on the coast, and a Georgian cooking experience.", "ერთი კვირა ზღვასთან: ვარჯიშის სამი დილა და ტურნირი, მთიანი აჭარა, გონიო და კვარიათი და ქართული სამზარეულოს მასტერკლასი."], "inc": [["6 nights at Euphoria Hotel Batumi, breakfast included", "6 ღამე Euphoria Hotel Batumi-ში, საუზმით"], ["Private airport transfers both ways", "კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"], ["Transport between the hotel and Padel Port Batumi", "ტრანსპორტი სასტუმროსა და Padel Port Batumi-ს შორის"], ["3 coaching mornings and a camp tournament at Padel Port Batumi", "ვარჯიშის 3 დილა და კემპის ტურნირი Padel Port Batumi-ზე"], ["Old Batumi, Botanical Garden and Petra Fortress", "ძველი ბათუმი, ბოტანიკური ბაღი და პეტრას ციხე"], ["Mountainous Adjara excursion", "ექსკურსია მთიან აჭარაში"], ["Gonio and Kvariati coastal escape", "გონიო და კვარიათი"], ["Georgian cooking experience", "ქართული სამზარეულოს მასტერკლასი"], ["Welcome dinner, wellness and awards dinner", "მისასალმებელი ვახშამი, ველნესი და დაჯილდოების ვახშამი"]]}, "block": {"dur": ["10 days · 9 nights · 6 padel days", "10 დღე · 9 ღამე · 6 პადელის დღე"], "intro": ["The full Batumi camp: four coaching mornings, friendly matches and a final tournament, with Adjara's mountains, Mtirala National Park and Shekvetili.", "ბათუმის სრული კემპი: ვარჯიშის ოთხი დილა, ამხანაგური მატჩები და ფინალური ტურნირი, მთიანი აჭარა, მტირალას ეროვნული პარკი და შეკვეთილი."], "inc": [["9 nights at Euphoria Hotel Batumi, breakfast included", "9 ღამე Euphoria Hotel Batumi-ში, საუზმით"], ["Private airport transfers both ways", "კერძო ტრანსფერი აეროპორტიდან და აეროპორტში"], ["Transport between the hotel and Padel Port Batumi", "ტრანსპორტი სასტუმროსა და Padel Port Batumi-ს შორის"], ["4 coaching mornings, friendly matches and a final tournament at Padel Port Batumi", "ვარჯიშის 4 დილა, ამხანაგური მატჩები და ფინალური ტურნირი Padel Port Batumi-ზე"], ["Old Batumi, Botanical Garden and Petra Fortress", "ძველი ბათუმი, ბოტანიკური ბაღი და პეტრას ციხე"], ["Mountainous Adjara, Gonio and Kvariati", "მთიანი აჭარა, გონიო და კვარიათი"], ["Mtirala National Park and Shekvetili excursions", "ექსკურსიები მტირალას ეროვნულ პარკსა და შეკვეთილში"], ["Traditional Georgian cooking, wellness and spa", "ტრადიციული ქართული სამზარეულო, ველნესი და სპა"], ["Welcome dinner and awards dinner", "მისასალმებელი და დაჯილდოების ვახშამი"]]}},BPM_ROOMS=[["bs2","Standard Room, shared","სტანდარტული ნომერი, ორზე"],["bs1","Standard Room, room to myself","სტანდარტული ნომერი, მხოლოდ ჩემთვის"],["bp2","Superior Room, shared","სუპერიორ ნომერი, ორზე"],["bt3","Superior Triple, shared by three","სუპერიორ სამადგილიანი, სამზე"],["own","Program only, no hotel","მხოლოდ პროგრამა, სასტუმროს გარეშე"]];
   function bpd(k){const d=BPD[k];return {dur:d.dur,title:PD[k].title,intro:d.intro,inc:d.inc}}
   function tpd(k){const H=HN[HOT],m=a=>a.map(s=>s.replace("{H}",H));const d=TPD[k];return {dur:PD[k].dur,title:PD[k].title,intro:d.intro,inc:d.inc.map(m)}}
   function setLoc(l,h){
@@ -1767,7 +2009,7 @@ Please do not upload an updated image here without consultation with the Author.
   if(fLoc)fLoc.addEventListener("change",()=>{const v=fLoc.value;setLoc(v==="kac"?"kac":v==="eup"?"bat":"tbs",v==="kac"||v==="eup"?null:v)});
   setLoc("tbs","amb");
   {const fr=document.getElementById("feb-res");if(fr)fr.addEventListener("click",()=>{if(LOC!=="tbs")setLoc("tbs",HOT)})}
-  window.SP={PKGS,STAYS,fmt,BASE,get LOC(){return LOC},get HOT(){return HOT},get lang(){return lang},grp:GRP,pd:k=>LOC==="tbs"?tpd(k):LOC==="bat"?bpd(k):PD[k],setLoc,calc};
+  window.SP={EXC:PM_EXC,PKGS,STAYS,fmt,BASE,get LOC(){return LOC},get HOT(){return HOT},get lang(){return lang},grp:GRP,pd:k=>LOC==="tbs"?tpd(k):LOC==="bat"?bpd(k):PD[k],setLoc,calc};
   document.getElementById("lang-en").addEventListener("click",()=>setLang("en"));
   document.getElementById("lang-ka").addEventListener("click",()=>setLang("ka"));
   try{if(localStorage.getItem("sp-lang")==="ka")setLang("ka")}catch(e){}
@@ -1851,7 +2093,7 @@ const secIO = new IntersectionObserver((ents) => {
 ["discover", "bases", "venues", "coaches", "explore", "tbilisi", "camps", "stay", "dates", "faq"].forEach((id) => { const el = document.getElementById(id); if (el) secIO.observe(el); });
 
 /* ---------- destinations explorer ---------- */
-const CAMP = { weekend: ["Five-Day Camp", "5-დღიანი ქემფი"], week: ["Seven-Day Camp", "7-დღიანი ქემფი"], block: ["Ten-Day Performance Camp", "10-დღიანი პერფორმანს ქემფი"] };
+const CAMP = { weekend: ["Five-Day Camp", "5-დღიანი კემპი"], week: ["Seven-Day Camp", "7-დღიანი კემპი"], block: ["Ten-Day Performance Camp", "10-დღიანი ინტენსიური კემპი"] };
 const DEST_T = [
   { n: "i", name: ["Old Tbilisi", "ძველი თბილისი"], what: ["Private Old Tbilisi tour with a guide", "ძველი თბილისის კერძო ტური გიდით"], camps: [["weekend", 2], ["week", 2], ["block", 2]] },
   { n: "ii", name: ["Abanotubani", "აბანოთუბანი"], what: ["Private sulfur bath session in Abanotubani", "გოგირდის აბანოს კერძო სეანსი აბანოთუბანში"], camps: [["week", 4], ["block", 4]] },
@@ -1864,7 +2106,7 @@ const DEST_K = [
   { n: "iii", name: ["Alaverdi, Gremi & Nekresi", "ალავერდი, გრემი და ნეკრესი"], what: ["Alaverdi, Gremi and Nekresi Monastery day", "ალავერდის, გრემისა და ნეკრესის მონასტრის დღე"], camps: [["block", 7]] },
 ];
 let DEST = DEST_K;
-const DL = { inc: ["Included in", "შედის პაკეტებში"], day: ["day", "დღე"], camps: ["camps", "ქემფი"], camp: ["camp", "ქემფი"] };
+const DL = { inc: ["Included in", "შედის პაკეტებში"], day: ["day", "დღე"], camps: ["camps", "კემპი"], camp: ["camp", "კემპი"] };
 const dList = $("#dest-list") || document.createElement("ul"), dCard = $("#dest-card") || document.createElement("div"); /* tour list removed from the page (Giviko 2026-12-21) */
 let dSel = 0;
 function renderDestList() {
@@ -1898,7 +2140,7 @@ dCard.addEventListener("click", (e) => {
 renderDestList(); renderDestCard(false);
 
 /* ---------- next date per camp (read from the dates list) ---------- */
-const NX = ["Next camp", "შემდეგი ქემფი"];
+const NX = ["Next camp", "შემდეგი კემპი"];
 function renderNext() {
   $$("[data-next]").forEach((p) => {
     const row = $$(".date-row").find((r) => { const a = r.querySelector("[data-pkg]"); return a && a.dataset.pkg === p.dataset.next; });
@@ -2198,7 +2440,7 @@ document.addEventListener("sp:lang", () => {
       $(".pr small", d).textContent = T("From, per person, shared room", "დან, ერთ ადამიანზე, ორადგილიანში"); $(".pr span", d).textContent = txt(fromEls[ix]);
       $(".po", d).textContent = txt($(".alt-price", card));
       lis.forEach((li) => { const x = document.createElement("li"); x.textContent = txt(li); $("ul", d).appendChild(x); });
-      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = T("Show this camp", "ამ ქემფის ნახვა");
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = T("Show this camp", "ამ კემპის ნახვა");
       b.addEventListener("click", () => { const tab = $('.pkg-tabs [data-camp="' + k + '"]'); if (tab) tab.click(); card.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); });
       d.appendChild(b); cmpGrid.appendChild(d);
     });
@@ -2235,7 +2477,7 @@ document.addEventListener("sp:lang", () => {
     const f = document.createElement("div"); f.className = "trip-filt"; f.setAttribute("role", "group");
     const opts = [["all", "All camps", "ყველა"], ["5", "5 days", "5 დღე"], ["7", "7 days", "7 დღე"], ["10", "10 days", "10 დღე"]];
     let cur = "all";
-    const draw = () => { f.innerHTML = ""; f.setAttribute("aria-label", T("Filter tours by camp length", "ტურები ქემფის ხანგრძლივობით")); opts.forEach(([v, en, k]) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = T(en, k); b.setAttribute("aria-pressed", String(v === cur)); b.addEventListener("click", () => { cur = v; draw(); apply(); }); f.appendChild(b); }); };
+    const draw = () => { f.innerHTML = ""; f.setAttribute("aria-label", T("Filter tours by camp length", "ტურები კემპის ხანგრძლივობით")); opts.forEach(([v, en, k]) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = T(en, k); b.setAttribute("aria-pressed", String(v === cur)); b.addEventListener("click", () => { cur = v; draw(); apply(); }); f.appendChild(b); }); };
     const apply = () => { $$(".trip, .trip-list li", trips).forEach((t) => { const d = ($("small", t) || {}).textContent || "", nums = d.match(/\d+/g) || []; t.hidden = cur !== "all" && !nums.includes(cur); }); refresh(); };
     const first = $(".trip-h", trips); if (first) first.before(f); draw(); onLang(() => { draw(); });
   }
@@ -2307,7 +2549,7 @@ document.addEventListener("sp:lang", () => {
 
   function drawWzDates() {
     const box = $("#wz-dates"); if (!box) return; const loc = GRPLOC[fLoc.value]; box.innerHTML = "";
-    const list = rows.filter((r) => r.dataset.dest === loc);
+    const list = rows.filter((r) => r.isConnected && r.dataset.dest === loc);
     if (!list.length) { const p = document.createElement("p"); p.className = "wz-hint"; p.textContent = T("No dates announced for this destination yet. Tell us your preferred dates below.", "ამ ლოკაციაზე თარიღები ჯერ არ გამოცხადებულა. ქვემოთ მიუთითე სასურველი თარიღები."); box.appendChild(p); return; }
     list.forEach((r) => {
       const open = r.classList.contains("open-row"), when = r.querySelector(".when").textContent.trim(), what = r.querySelector(".what").textContent.trim();
@@ -2318,11 +2560,13 @@ document.addEventListener("sp:lang", () => {
     });
   }
 
+  // a total in another currency = players × the converted per-person price, so the figures always add up
+  const SP_MUL = (v, k) => (window.SP_CUR && SP_CUR.code !== "USD" ? SP_CUR.moneyMul(v, k) : SP.fmt(v * k));
   function summary() {
     const dl = $("#wz-dl"); if (!dl) return; const i = ka() ? 1 : 0, g = fLoc.value, loc = GRPLOC[g], pk = fPkg.value, q = SP.PKGS[pk], room = fRoom.value;
     const n = Math.max(0, Math.min(14, num(fxb) || 0)) + Math.max(0, Math.min(14, num(fxa) || 0)), players = num(fSize) || 0;
     const opt = (sel) => (sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "—");
-    const rowsD = [[T("Destination", "ლოკაცია"), LOCNAME[loc][i] + (g === "eup" ? T(" (registration not open yet)", " (რეგისტრაცია ჯერ არ გახსნილა)") : "")], [T("Dates", "თარიღები"), fDates.value.trim() || "—"], [T("Camp", "ქემფი"), opt(fPkg) + (PKN[pk] ? " · " + PKN[pk][i] : "")], [T("Players", "მოთამაშეები"), players ? String(players) : "—"], [T("Hotel", "სასტუმრო"), room === "own" ? T("Own accommodation", "საკუთარი საცხოვრებელი") : HOTEL[g]], [T("Room", "ნომერი"), room === "own" ? "—" : opt(fRoom)]];
+    const rowsD = [[T("Destination", "ლოკაცია"), LOCNAME[loc][i] + (g === "eup" ? T(" (registration not open yet)", " (რეგისტრაცია ჯერ არ გახსნილა)") : "")], [T("Dates", "თარიღები"), fDates.value.trim() || "—"], [T("Camp", "კემპი"), opt(fPkg) + (PKN[pk] ? " · " + PKN[pk][i] : "")], [T("Players", "მოთამაშეები"), players ? String(players) : "—"], [T("Hotel", "სასტუმრო"), room === "own" ? T("Own accommodation", "საკუთარი საცხოვრებელი") : HOTEL[g]], [T("Room", "ნომერი"), room === "own" ? "—" : opt(fRoom)]];
     let pp = null;
     if (q) {
       const night = room === "own" ? 0 : SP.STAYS[room] || 0, acc = night * q.nights, extra = room === "own" ? 0 : night * n;
@@ -2337,10 +2581,13 @@ document.addEventListener("sp:lang", () => {
     else if (PROMO) {
       const d = Math.round(pp * (100 - PROMO.pct) / 100);
       ppEl.innerHTML = ""; const sEl = document.createElement("s"); sEl.textContent = SP.fmt(pp); ppEl.append(sEl, SP.fmt(d));
-      set(tot, players ? SP.fmt(d * players) : "—");
-    } else { set(ppEl, SP.fmt(pp)); set(tot, players ? SP.fmt(pp * players) : "—"); }
+      set(tot, players ? SP_MUL(d, players) : "—");
+    } else { set(ppEl, SP.fmt(pp)); set(tot, players ? SP_MUL(pp, players) : "—"); }
     if (pl) { pl.hidden = !PROMO; if (PROMO) pl.textContent = T("Promo code " + PROMO.code + " · −" + PROMO.pct + "%", "პრომოკოდი " + PROMO.code + " · −" + PROMO.pct + "%"); }
     if (PROMO) rowsD.push([T("Promo code", "პრომოკოდი"), PROMO.code + " (−" + PROMO.pct + "%)"]);
+    let sv = $("#wz-save"); if (!sv && ppEl) { sv = document.createElement("small"); sv.id = "wz-save"; sv.className = "wz-save"; ppEl.after(sv); }
+    if (sv) { const on = !!(PROMO && pp != null); sv.hidden = !on; if (on) { const d = Math.round(pp * (100 - PROMO.pct) / 100), k = players > 1 ? players : 1; sv.textContent = T("You save ", "დაზოგავ ") + SP.fmt((pp - d) * k) + (players > 1 ? T(" in total", " ჯამში") : T(" per person", " ერთ ადამიანზე")); } }
+    window.SP_PROMO = PROMO; document.dispatchEvent(new Event("sp:promo"));
     dl.innerHTML = ""; rowsD.forEach(([a, b]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = a; dd.textContent = b; dl.append(dt, dd); });
     if (totL) totL.textContent = T("Estimated total", "სავარაუდო ჯამი") + (players ? " · " + players + " × " : "");
     const inc = $("#wz-inc"); if (inc) { inc.innerHTML = ""; if (q) { const d = SP.pd(pk); (d && d.inc || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t[i]; inc.appendChild(li); }); } }
@@ -2478,32 +2725,36 @@ document.addEventListener("sp:lang", () => {
     const hp = document.createElement("input"); hp.type = "text"; hp.name = "website"; hp.className = "hp"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true"); form.appendChild(hp);
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); e.stopImmediatePropagation();
+      if (sub.hidden || sub.disabled) return; // already sent or sending
       const name = F("f-name").value.trim(), email = F("f-email").value.trim();
       const msg = (t, cls) => { ok.textContent = t; ok.className = "ok-msg " + (cls || ""); ok.hidden = false; };
+      if (window.SP_VALIDATE && !window.SP_VALIDATE()) { msg(T("Please check the highlighted fields.", "შეამოწმე მონიშნული ველები."), "bad"); return; }
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg(T("Please add your name and a valid email address.", "მიუთითე სახელი და სწორი ელ-ფოსტა."), "bad"); return; }
       if (F("f-loc").value === "eup") { msg(T("Registration for Batumi is not open yet.", "ბათუმზე რეგისტრაცია ჯერ არ გახსნილა."), "bad"); return; }
-      sub.disabled = true; msg(T("Sending your request…", "მოთხოვნა იგზავნება…"));
+      sub.disabled = true; sub.classList.add("busy"); msg(T("Sending your request…", "მოთხოვნა იგზავნება…"));
       const body = { idem, t: Date.now() - t0, website: hp.value, lang: SP.lang, loc: SP.LOC, hotelGroup: F("f-loc").value, pkg: F("f-pkg").value, room: F("f-room").value,
-        dates: F("f-dates").value, players: F("f-size").value, xb: F("f-xb").value, xa: F("f-xa").value, name, email, phone: F("f-phone").value, message: F("f-msg").value,
+        dates: F("f-dates").value, players: F("f-size").value, xb: F("f-xb").value, xa: F("f-xa").value, name, email, phone: F("f-phone").value, phoneCc: (F("f-cc") || {}).value || "", companion: Boolean((F("f-comp") || {}).checked), message: F("f-msg").value,
         promo: fPromo ? fPromo.value.trim() : "", ref: (get(RKEY, {}) || {}).code || "", shownTotal: (F("wz-tot") || {}).textContent || "" };
       try {
         const r = await fetch("/api/reserve", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
         const j = await r.json().catch(() => ({}));
+        sub.classList.remove("busy");
         if (r.ok && j.ok) {
           sessionStorage.removeItem("sp-idem");
           msg(T("Thank you, " + name.split(" ")[0] + ". Your request " + j.ref + " has been received. It is not a confirmed booking yet: we reply within 24 hours with availability and an exact quote.",
                 "გმადლობთ, " + name.split(" ")[0] + ". შენი მოთხოვნა " + j.ref + " მიღებულია. ეს ჯერ დადასტურებული ჯავშანი არ არის: 24 საათში გიპასუხებთ ადგილებით და ზუსტი ფასით."), "good");
           if (j.guestEmail) ok.textContent += " " + T("A copy of your request was sent to " + email + ".", "მოთხოვნის ასლი გაიგზავნა მისამართზე " + email + ".");
           sub.hidden = true;
+          if (window.SP_SUCCESS) window.SP_SUCCESS(j, { name, email });
         } else {
           sub.disabled = false;
           msg(j.error === "not_configured" ? T("Online requests aren't switched on yet. Please write to us by email or WhatsApp; nothing was sent.", "ონლაინ მოთხოვნები ჯერ ჩართული არ არის. მოგვწერე ელ-ფოსტით ან WhatsApp-ით; არაფერი გაგზავნილა.")
             : j.error === "closed" ? T("Registration for this destination is not open yet.", "ამ ლოკაციაზე რეგისტრაცია ჯერ არ გახსნილა.")
-            : j.error === "invalid" ? T("Some details look incomplete. Please check the camp, room, number of players, name and email.", "ზოგიერთი ველი შეუვსებელია. შეამოწმე ქემფი, ნომერი, მოთამაშეების რაოდენობა, სახელი და ელ-ფოსტა.")
+            : j.error === "invalid" ? T("Some details look incomplete. Please check the camp, room, number of players, name and email.", "ზოგიერთი ველი შეუვსებელია. შეამოწმე კემპი, ნომერი, მოთამაშეების რაოდენობა, სახელი და ელ-ფოსტა.")
             : j.error === "rate" ? T("Too many requests. Please try again in a few minutes.", "ძალიან ბევრი მცდელობა. სცადე რამდენიმე წუთში.")
             : T("Your request couldn't be sent. Please check the details and try again, or write to us.", "მოთხოვნა ვერ გაიგზავნა. შეამოწმე მონაცემები და სცადე თავიდან, ან მოგვწერე."), "bad");
         }
-      } catch (err) { sub.disabled = false; msg(T("No connection. Nothing was sent; please try again.", "კავშირი ვერ დამყარდა. არაფერი გაგზავნილა; სცადე თავიდან."), "bad"); }
+      } catch (err) { sub.disabled = false; sub.classList.remove("busy"); msg(T("No connection. Nothing was sent; please try again.", "კავშირი ვერ დამყარდა. არაფერი გაგზავნილა; სცადე თავიდან."), "bad"); }
     }, true);
   }
 
@@ -2531,6 +2782,603 @@ document.addEventListener("sp:lang", () => {
       } catch (err) { out.textContent = T("No connection. Nothing was sent.", "კავშირი ვერ დამყარდა. არაფერი გაგზავნილა."); }
     });
   }
+})();
+
+</script>
+
+<dialog class="dlg" id="wl-dlg" aria-labelledby="wl-h">
+  <form class="dlg-in" id="wl-form" novalidate>
+    <button type="button" class="dlg-x" data-close aria-label="Close" data-ka-aria="დახურვა"></button>
+    <p class="eyebrow" data-ka="მოლოდინის სია">Waitlist</p>
+    <h2 id="wl-h" data-ka="შეგატყობინებთ, როცა რეგისტრაცია გაიხსნება">We’ll tell you when registration opens</h2>
+    <p class="dlg-sub" id="wl-sub"></p>
+    <div class="fgrid">
+      <label class="fld"><span data-ka="სახელი და გვარი">Full name</span><input class="field" id="wl-name" name="name" autocomplete="name" required maxlength="120"></label>
+      <label class="fld"><span data-ka="ელ-ფოსტა">Email</span><input class="field" id="wl-email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label class="fld"><span data-ka="ლოკაცია">Destination</span><select class="field" id="wl-dest"><option value="any" data-ka="ნებისმიერი">Any</option><option value="kac" data-ka="კაჭრეთი">Kachreti</option><option value="tbs" data-ka="თბილისი">Tbilisi</option><option value="bat" data-ka="ბათუმი">Batumi</option></select></label>
+      <label class="fld"><span data-ka="თარიღები">Dates</span><input class="field" id="wl-dates" maxlength="80"></label>
+      <label class="fld"><span data-ka="მოთამაშეები">Players</span><input class="field" id="wl-n" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+      <label class="fld full"><span data-ka="შეტყობინება (არასავალდებულო)">Message (optional)</span><textarea class="field" id="wl-msg" rows="2" maxlength="1000"></textarea></label>
+      <input type="text" class="hp" id="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk full"><input type="checkbox" id="wl-ok" required><span data-ka="დიახ, მომწერეთ ელ-ფოსტაზე, როცა ამ კემპზე რეგისტრაცია გაიხსნება.">Yes, email me when registration opens for this camp.</span></label>
+      <label class="chk full"><input type="checkbox" id="wl-mkt"><span data-ka="მსურს სხვა სიახლეების და შეთავაზებების მიღებაც (არასავალდებულო).">I’d also like other SUN · SET news and offers (optional).</span></label>
+    </div>
+    <p class="f-msg" id="wl-out" role="status" aria-live="polite"></p>
+    <div class="dlg-acts"><button type="submit" class="btn solid" id="wl-go"><span data-ka="სიაში ჩაწერა">Join the waitlist</span></button></div>
+  </form>
+</dialog>
+<dialog class="dlg" id="quiz-dlg" aria-labelledby="qz-h">
+  <div class="dlg-in qz">
+    <button type="button" class="dlg-x" data-close aria-label="Close" data-ka-aria="დახურვა"></button>
+    <div class="qz-prog" aria-hidden="true"><i id="qz-bar"></i></div>
+    <div id="qz-body" aria-live="polite"></div>
+    <div class="dlg-acts qz-acts"><button type="button" class="link" id="qz-back" data-ka="უკან">Back</button><button type="button" class="link" id="qz-restart" hidden data-ka="თავიდან">Start again</button></div>
+  </div>
+</dialog>
+<dialog class="dlg" id="share-dlg" aria-labelledby="sh-h">
+  <div class="dlg-in">
+    <button type="button" class="dlg-x" data-close aria-label="Close" data-ka-aria="დახურვა"></button>
+    <p class="eyebrow" data-ka="გაზიარება">Share</p>
+    <h2 id="sh-h" data-ka="გაუზიარე შენი კემპი">Share your retreat</h2>
+    <p class="dlg-sub" id="sh-sum"></p>
+    <div class="sh-acts">
+      <button type="button" class="btn ghost" id="sh-copy"><span data-ka="ბმულის კოპირება">Copy link</span></button>
+      <a class="btn ghost" id="sh-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" class="btn ghost" id="sh-native" hidden><span data-ka="გაზიარება">Share…</span></button>
+      <button type="button" class="btn solid" id="sh-pdf"><span data-ka="მარშრუტი PDF-ად">Download itinerary (PDF)</span></button>
+    </div>
+    <p class="f-msg" id="sh-out" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+<script>/* SUN · SET features layer (2027-01-01): currency, price per day, dates, waitlist, quiz, sharing,
+   itinerary PDF, booking form details, analytics hooks. Prices always come from window.SP (USD). */
+(() => {
+  const SP = window.SP, CUR = window.SP_CUR; if (!SP || !CUR) return;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const F = (id) => document.getElementById(id), B = document.body, PAGE = B.dataset.page || "";
+  const ka = () => SP.lang === "ka", T = (e, k) => (ka() ? k : e);
+  const HOT0 = { kac: "kac", tbs: "amb", bat: "eup" }, GRPLOC = { kac: "kac", amb: "tbs", blt: "tbs", eup: "bat" };
+  const LOCN = { kac: ["Kachreti", "კაჭრეთი"], tbs: ["Tbilisi", "თბილისი"], bat: ["Batumi", "ბათუმი"] };
+  const PK = ["weekend", "week", "block"], SLUG = { weekend: "5-days", week: "7-days", block: "10-days" };
+  const days = (k) => SP.PKGS[k].nights + 1;
+  const ev = (el, t) => el && el.dispatchEvent(new Event(t, { bubbles: true }));
+  const getJ = (k, d) => { try { return JSON.parse(sessionStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- analytics: one entry point, no personal data ---------- */
+  const track = (name, params = {}) => {
+    const p = { ...params, currency: CUR.code, lang: SP.lang, page: PAGE || "home" };
+    (window.dataLayer = window.dataLayer || []).push({ event: name, ...p });
+    if (window.gtag) window.gtag("event", name, p);
+    if (window.fbq) window.fbq("trackCustom", name, p);
+  };
+  window.spTrack = track;
+
+  /* ---------- currency ---------- */
+  const sels = $$("[data-cur-sel]");
+  const rerender = () => {
+    B.classList.toggle("cur-x", CUR.code !== "USD");
+    sels.forEach((s) => { s.value = CUR.chosen; });
+    try { SP.setLoc(SP.LOC, SP.HOT); } catch (e) {}
+    ev(F("f-room"), "change");
+    convertText(); perDay(); refPrices(); mbar();
+  };
+  sels.forEach((s) => s.addEventListener("change", () => {
+    CUR.set(s.value); track("change_currency", { to: s.value });
+    if (s.value !== "USD" && !(CUR.rates && CUR.rates[s.value] > 0)) loadRates(true); else rerender();
+  }));
+  async function loadRates(force) {
+    let cached = null; try { cached = JSON.parse(localStorage.getItem("sp-rates") || "null"); } catch (e) {}
+    if (!force && cached && Date.now() - cached.t < 6 * 3600e3) { CUR.setRates(cached.rates); rerender(); return; }
+    try {
+      const r = await fetch("/api/rates", { headers: { accept: "application/json" } });
+      const j = await r.json();
+      if (r.ok && j && j.rates) {
+        const ok = {}; ["EUR", "GBP", "GEL"].forEach((c) => { if (j.rates[c] > 0) ok[c] = j.rates[c]; });
+        CUR.setRates(ok); try { localStorage.setItem("sp-rates", JSON.stringify({ t: Date.now(), rates: ok, date: j.date })); } catch (e) {}
+      }
+    } catch (e) { /* no rate: prices stay in USD */ }
+    rerender();
+  }
+  // text that was written into the page in USD (static copy, translations) follows the display currency
+  const ORIG = new WeakMap(), RX = /\$([\d,]+(?:\.\d+)?)/g;
+  function convertText(root = B) {
+    const code = CUR.code, w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+    const todo = [];
+    while ((n = w.nextNode())) {
+      const p = n.parentElement; if (!p || p.closest("script,style,#flights,.no-cur")) continue;
+      const rec = ORIG.get(n), v = n.nodeValue;
+      if (rec && v === rec.shown) { if (code === "USD") todo.push([n, rec.orig]); else if (rec.code !== code) todo.push([n, conv(rec.orig, code), rec]); continue; }
+      if (v.indexOf("$") < 0 || !RX.test(v)) continue; RX.lastIndex = 0;
+      if (code === "USD") continue;
+      const out = conv(v, code); ORIG.set(n, { orig: v, shown: out, code }); todo.push([n, out]);
+    }
+    todo.forEach(([node, val, rec]) => { if (rec) { rec.shown = val; rec.code = code; } node.nodeValue = val; });
+  }
+  const conv = (s, code) => s.replace(RX, (m, x) => CUR.money(parseFloat(x.replace(/,/g, "")), code));
+  let moPending = false;
+  new MutationObserver(() => { if (moPending || CUR.code === "USD") return; moPending = true; requestAnimationFrame(() => { moPending = false; convertText(); }); })
+    .observe(B, { childList: true, subtree: true, characterData: true });
+
+  /* ---------- price per day + referral prices + sticky bar ---------- */
+  const ref = () => getJ("sp-ref", null);
+  const baseRoom = () => SP.STAYS[SP.BASE[SP.grp()]] || 0;
+  const ppOf = (k) => SP.PKGS[k].price + baseRoom() * SP.PKGS[k].nights;
+  const perDayTxt = (usd, k) => T("approx. " + SP.fmt(Math.round(usd / days(k))) + " per day", "დაახლ. " + SP.fmt(Math.round(usd / days(k))) + " დღეში");
+  function perDay() {
+    const r = ref(), pct = r ? r.pct : 0, off = (v) => Math.round((v * (100 - pct)) / 100);
+    $$("[data-pday]").forEach((el) => { const k = el.dataset.pday; if (SP.PKGS[k]) el.textContent = perDayTxt(off(ppOf(k)), k); });
+    const pk = B.dataset.pkg; if (pk && F("cp-pday")) F("cp-pday").textContent = perDayTxt(off(ppOf(pk)), pk);
+    const wz = F("wz-pday");
+    if (wz) {
+      const k = F("f-pkg").value, q = SP.PKGS[k], room = F("f-room").value;
+      if (!q) { wz.textContent = ""; return; }
+      const camp = q.price + (room === "own" ? 0 : SP.STAYS[room] || 0) * q.nights, P = window.SP_PROMO;
+      wz.textContent = perDayTxt(P ? Math.round((camp * (100 - P.pct)) / 100) : camp, k) + T(" · camp only, before extra nights", " · მხოლოდ კემპი, დამატებითი ღამეების გარეშე");
+    }
+  }
+  function refPrices() {
+    const r = ref(); if (!r) return;
+    $$("[data-from]").forEach((el, ix) => {
+      const k = PK[ix % 3]; if (!SP.PKGS[k]) return;
+      const v = ppOf(k), d = Math.round((v * (100 - r.pct)) / 100);
+      el.innerHTML = ""; const s = document.createElement("s"); s.textContent = SP.fmt(v); s.className = "was";
+      el.append(s, " ", SP.fmt(d)); el.title = T("With code " + r.code, "კოდით " + r.code);
+    });
+  }
+  function mbar() {
+    const lab = $("#mbar small"), pr = F("mbar-p"); if (!lab || !pr) return;
+    const st = getJ("sp-state", {}), k = B.dataset.pkg || (st.f && st.f["f-pkg"]) || "week"; if (!SP.PKGS[k]) return;
+    const en = { weekend: "5-day camp from", week: "7-day camp from", block: "10-day camp from" }[k], kk = { weekend: "5-დღიანი კემპი, დან", week: "7-დღიანი კემპი, დან", block: "10-დღიანი კემპი, დან" }[k];
+    lab.dataset.en = en; lab.dataset.ka = kk; lab.textContent = T(en, kk);
+    const r = ref(), v = ppOf(k); pr.textContent = SP.fmt(r ? Math.round((v * (100 - r.pct)) / 100) : v);
+  }
+  document.addEventListener("sp:loc", () => setTimeout(() => { perDay(); refPrices(); mbar(); }, 0));
+  document.addEventListener("sp:lang", () => setTimeout(() => { perDay(); refPrices(); mbar(); fillExc(); }, 0));
+  ["f-pkg", "f-room", "f-xb", "f-xa", "f-size", "f-loc"].forEach((id) => { const el = F(id); if (el) { el.addEventListener("change", () => setTimeout(perDay, 0)); el.addEventListener("input", () => setTimeout(perDay, 0)); } });
+  document.addEventListener("sp:promo", () => setTimeout(() => { perDay(); }, 0));
+
+  /* ---------- included / not included ---------- */
+  function fillExc() {
+    const ex = SP.EXC || [];
+    const put = (ul, own) => { if (!ul) return; ul.innerHTML = ""; const list = ex.slice(); if (own) list.unshift(["Hotel accommodation (program only)", "სასტუმრო (მხოლოდ პროგრამა)"]);
+      list.forEach((t) => { const li = document.createElement("li"); li.textContent = t[ka() ? 1 : 0]; ul.appendChild(li); }); };
+    put(F("cp-exc"), false); put(F("wz-exc"), F("f-room") && F("f-room").value === "own");
+  }
+  fillExc(); const fr = F("f-room"); if (fr) fr.addEventListener("change", fillExc);
+
+  /* ---------- dialogs ---------- */
+  let lastFocus = null;
+  const openDlg = (d) => { lastFocus = document.activeElement; if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); B.classList.add("dlg-open"); };
+  const closeDlg = (d) => { if (d.open) { d.classList.add("closing"); setTimeout(() => { d.classList.remove("closing"); d.close ? d.close() : d.removeAttribute("open"); B.classList.remove("dlg-open"); if (lastFocus) lastFocus.focus(); }, RM ? 0 : 200); } };
+  $$("dialog.dlg").forEach((d) => {
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) closeDlg(d); });
+    d.addEventListener("cancel", (e) => { e.preventDefault(); closeDlg(d); });
+  });
+
+  /* ---------- waitlist ---------- */
+  const wl = F("wl-dlg"); let wlCtx = {}, wlT0 = 0;
+  function openWaitlist(ctx) {
+    if (!wl) return; wlCtx = ctx || {}; wlT0 = Date.now();
+    const st = getJ("sp-state", {}), f = st.f || {};
+    F("wl-dest").value = ctx.dest || "any"; F("wl-dates").value = ctx.dates || ""; F("wl-n").value = "1";
+    if (f["f-name"] && !F("wl-name").value) F("wl-name").value = f["f-name"];
+    if (f["f-email"] && !F("wl-email").value) F("wl-email").value = f["f-email"];
+    F("wl-sub").textContent = [ctx.what, ctx.dates].filter(Boolean).join(" · ");
+    F("wl-out").textContent = ""; F("wl-out").className = "f-msg"; F("wl-form").hidden = false; F("wl-go").disabled = false;
+    $$(".fld.err", wl).forEach((x) => x.classList.remove("err"));
+    openDlg(wl); setTimeout(() => F("wl-name").focus(), 60);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-waitlist]"); if (!b) return; e.preventDefault();
+    const row = b.closest(".date-row") || {}, ds = row.dataset || {};
+    openWaitlist({ dest: ds.dest || b.dataset.dest || "any", dates: row.querySelector ? row.querySelector(".when").textContent.trim() : (b.dataset.dates || ""),
+      what: row.querySelector ? row.querySelector(".what").textContent.trim() : (b.dataset.what || ""), pkg: ds.pkgRow || b.dataset.pkg || "", start: ds.start || "" });
+  });
+  if (wl) F("wl-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = F("wl-name").value.trim(), email = F("wl-email").value.trim(), ok = F("wl-ok").checked, out = F("wl-out");
+    const bad = []; if (name.length < 2) bad.push("wl-name"); if (!EMAIL.test(email)) bad.push("wl-email");
+    $$(".fld", wl).forEach((x) => x.classList.toggle("err", bad.includes((x.querySelector("input,select,textarea") || {}).id)));
+    if (bad.length) { out.className = "f-msg bad"; out.textContent = T("Please add your name and a valid email address.", "მიუთითე სახელი და სწორი ელ-ფოსტა."); F(bad[0]).focus(); return; }
+    if (!ok) { out.className = "f-msg bad"; out.textContent = T("Please tick the box so we may email you when registration opens.", "მონიშნე ველი, რომ რეგისტრაციის გახსნისას მოგწეროთ."); return; }
+    const go = F("wl-go"); go.disabled = true; go.classList.add("busy"); out.className = "f-msg"; out.textContent = T("Saving…", "ინახება…");
+    try {
+      const r = await fetch("/api/waitlist", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+        name, email, dest: F("wl-dest").value, dates: F("wl-dates").value, start: wlCtx.start || "", pkg: wlCtx.pkg || "", players: F("wl-n").value,
+        message: F("wl-msg").value, consent: true, marketing: F("wl-mkt").checked, website: F("wl-hp").value, t: Date.now() - wlT0,
+        ref: (ref() || {}).code || "", lang: SP.lang }) });
+      const j = await r.json().catch(() => ({}));
+      go.classList.remove("busy");
+      if (r.ok && j.ok) {
+        out.className = "f-msg good"; out.textContent = T("You’re on the list. We’ll let you know when registration opens.", "სიაში ხარ. რეგისტრაციის გახსნისას შეგატყობინებთ.");
+        go.hidden = true; track("join_waitlist", { destination: F("wl-dest").value, package: wlCtx.pkg || "" });
+      } else {
+        go.disabled = false; out.className = "f-msg bad";
+        out.textContent = j.error === "not_configured" ? T("The waitlist isn’t switched on yet. Nothing was saved; please write to us instead.", "მოლოდინის სია ჯერ ჩართული არ არის. არაფერი შენახულა; მოგვწერე პირდაპირ.")
+          : j.error === "rate" ? T("Too many attempts. Please try again in a few minutes.", "ძალიან ბევრი მცდელობა. სცადე რამდენიმე წუთში.")
+          : T("We couldn’t save this. Please check the details and try again.", "ვერ შევინახეთ. შეამოწმე მონაცემები და სცადე თავიდან.");
+      }
+    } catch (err) { go.disabled = false; go.classList.remove("busy"); out.className = "f-msg bad"; out.textContent = T("No connection. Nothing was saved; please try again.", "კავშირი ვერ დამყარდა. არაფერი შენახულა; სცადე თავიდან."); }
+  });
+  if (wl) F("wl-form").addEventListener("reset", () => { F("wl-go").hidden = false; });
+  if (wl) wl.addEventListener("close", () => { F("wl-go").hidden = false; });
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* ---------- dates that have ended disappear by themselves (Tbilisi time) ---------- */
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tbilisi" }).format(new Date()); // YYYY-MM-DD
+  const past = $$(".date-row[data-end]").filter((r) => r.dataset.end < today);
+  if (past.length) {
+    past.forEach((r) => r.remove());
+    $$(".dates").forEach((d) => { if (!d.querySelector(".date-row")) { const p = document.createElement("p"); p.className = "d-empty"; p.textContent = T("New dates will be announced soon. Join the waitlist to hear first.", "ახალი თარიღები მალე გამოცხადდება. ჩაეწერე მოლოდინის სიაში, რომ პირველმა გაიგო."); d.appendChild(p); } });
+    try { SP.setLoc(SP.LOC, SP.HOT); } catch (e) {}
+  }
+
+  /* ---------- dates: compact filters, destination names, reset ---------- */
+  const dfilt = F("dfilt");
+  if (dfilt && !dfilt.dataset.sel) {
+    dfilt.dataset.sel = "1";
+    const bar = document.createElement("div"); bar.className = "dsel";
+    $$(".grp", dfilt).forEach((g) => {
+      const chips = $$(".chip", g); if (!chips.length) return;
+      const lab = document.createElement("label"), sp = document.createElement("span"), s = document.createElement("select");
+      sp.textContent = g.querySelector("span").textContent; lab.append(sp, s); s.className = "field";
+      chips.forEach((c, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = c.textContent; if (c.getAttribute("aria-pressed") === "true") o.selected = true; s.appendChild(o); });
+      s.addEventListener("change", () => { chips[+s.value].click(); sync(); });
+      bar.appendChild(lab); g.classList.add("chips-src");
+    });
+    const mon = $(".grp select", dfilt); if (mon) { mon.classList.add("field"); bar.appendChild(mon.closest("label")); }
+    const reset = document.createElement("button"); reset.type = "button"; reset.className = "link dreset"; reset.hidden = true;
+    reset.dataset.en = "Reset filters"; reset.dataset.ka = "ფილტრის გასუფთავება"; reset.textContent = T("Reset filters", "ფილტრის გასუფთავება");
+    reset.addEventListener("click", () => { $$(".grp", dfilt).forEach((g) => { const c = $(".chip", g); if (c) c.click(); }); if (mon) { mon.value = "all"; ev(mon, "change"); } $$("select", bar).forEach((s) => { if (s !== mon) s.value = "0"; }); sync(); });
+    bar.appendChild(reset); dfilt.appendChild(bar);
+    const sync = () => { reset.hidden = ![...$$("select", bar)].some((s) => s.value !== "0" && s.value !== "all"); track("select_dates_filter", {}); };
+    $$("select", bar).forEach((s) => s.addEventListener("change", sync));
+  }
+  // rows without a reserve/waitlist action still get the right one (e.g. rows drawn by older code)
+  $$(".date-row.closed").forEach((r) => { if (!r.querySelector("[data-waitlist]")) { const s = r.querySelector(".soon"); if (s) { const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost sm"; b.dataset.waitlist = ""; b.textContent = T("Join the waitlist", "მოლოდინის სიაში ჩაწერა"); s.replaceWith(b); } } });
+
+  /* ---------- quiz: find your perfect retreat ---------- */
+  const qz = F("quiz-dlg");
+  const Q = [
+    ["What kind of escape are you looking for?", "როგორ დასვენებას ეძებ?", [["kac", "Nature and a luxury resort", "ბუნება და კურორტი"], ["tbs", "City life and culture", "ქალაქი და კულტურა"], ["bat", "Sea and sunshine", "ზღვა და მზე"], ["", "I’m open to anything", "ყველაფერი მაინტერესებს"]]],
+    ["How long would you like to stay?", "რამდენი ხნით გინდა ჩამოსვლა?", [["weekend", "5 days", "5 დღე"], ["week", "7 days", "7 დღე"], ["block", "10 days", "10 დღე"], ["", "I’m flexible", "არ აქვს მნიშვნელობა"]]],
+    ["What’s your main goal?", "რა არის შენი მთავარი მიზანი?", [["improve", "Improve my padel", "პადელის გაუმჯობესება"], ["balance", "Balance training and relaxation", "ვარჯიშისა და დასვენების ბალანსი"], ["discover", "Discover Georgia", "საქართველოს აღმოჩენა"], ["meet", "Meet new people", "ახალი ხალხის გაცნობა"]]],
+    ["What’s your current padel level?", "რა დონეზე თამაშობ?", [["beginner", "Beginner", "დამწყები"], ["intermediate", "Intermediate", "საშუალო"], ["advanced", "Advanced", "მოწინავე"], ["competitive", "Competitive", "ტურნირის დონე"]]],
+    ["Who are you travelling with?", "ვისთან ერთად მოგზაურობ?", [["solo", "On my own", "მარტო"], ["partner", "With a partner", "პარტნიორთან ერთად"], ["friends", "With friends", "მეგობრებთან ერთად"], ["group", "With a private group", "კერძო ჯგუფით"]]],
+  ];
+  let qi = 0, qa = [];
+  function qDraw() {
+    const body = F("qz-body"); body.innerHTML = ""; F("qz-bar").style.width = ((qi / Q.length) * 100) + "%";
+    F("qz-back").hidden = qi === 0 && qa.length === 0; F("qz-restart").hidden = qi < Q.length;
+    if (qi >= Q.length) return qResult(body);
+    const [en, kk, opts] = Q[qi];
+    const step = document.createElement("p"); step.className = "eyebrow"; step.textContent = T("Question " + (qi + 1) + " of " + Q.length, "კითხვა " + (qi + 1) + " / " + Q.length);
+    const h = document.createElement("h2"); h.textContent = T(en, kk); h.id = "qz-h"; h.tabIndex = -1;
+    const ul = document.createElement("div"); ul.className = "qz-opts"; ul.setAttribute("role", "group");
+    opts.forEach(([v, e2, k2]) => { const b = document.createElement("button"); b.type = "button"; b.className = "qz-o"; b.textContent = T(e2, k2); if (qa[qi] === v) b.setAttribute("aria-pressed", "true");
+      b.addEventListener("click", () => { qa[qi] = v; qi++; qDraw(); }); ul.appendChild(b); });
+    body.append(step, h, ul); body.classList.remove("in"); void body.offsetWidth; body.classList.add("in"); setTimeout(() => h.focus({ preventScroll: true }), 30);
+  }
+  function rowsInfo() {
+    const seen = new Set();
+    return $$(".date-row").filter((r) => { const k = r.dataset.start + (r.dataset.dest || ""); if (!r.dataset.start || seen.has(k)) return false; seen.add(k); return true; })
+      .map((r) => ({ dest: r.dataset.dest || "", pkg: r.dataset.pkgRow || ((r.querySelector("[data-pkg]") || {}).dataset || {}).pkg || "", open: r.classList.contains("open-row"),
+        when: r.querySelector(".when").textContent.trim(), date: ((r.querySelector("[data-date]") || {}).dataset || {}).date || r.querySelector(".when").textContent.trim(), what: r.querySelector(".what").textContent.trim(), start: r.dataset.start }));
+  }
+  function qResult(body) {
+    const [loc0, len0, goal, level, who] = qa;
+    const pkg = len0 || (goal === "improve" ? "block" : goal === "balance" || goal === "discover" || goal === "meet" ? "week" : "week");
+    const rows = rowsInfo(), openRows = rows.filter((r) => r.open);
+    const fits = (r) => (!loc0 || r.dest === loc0) && (!len0 || r.pkg === len0);
+    let best = rows.find((r) => r.open && fits(r)) || null, loc = loc0 || (best && best.dest) || (openRows[0] && openRows[0].dest) || "tbs";
+    if (!best && !loc0 && !len0 && openRows[0]) best = openRows[0];
+    const k = best ? best.pkg || pkg : pkg, soon = !best ? rows.find((r) => fits(r) && r.dest === loc && r.pkg === k) : null;
+    const alt = !best ? openRows[0] : null;
+    const prevLoc = SP.LOC, prevHot = SP.HOT; SP.setLoc(loc, HOT0[loc]); const d = SP.pd(k) || {}; const price = SP.PKGS[k].price + (SP.STAYS[SP.BASE[HOT0[loc]]] || 0) * SP.PKGS[k].nights; SP.setLoc(prevLoc, prevHot);
+    const why = [];
+    if (loc0) why.push(T({ kac: "a resort with courts, gym, pools and spa in one place", tbs: "city life and culture around the court", bat: "the sea and the Black Sea coast" }[loc0], { kac: "კურორტი, სადაც კორტები, დარბაზი, აუზები და სპა ერთადაა", tbs: "ქალაქი და კულტურა კორტის გარშემო", bat: "ზღვა და შავი ზღვის სანაპირო" }[loc0]));
+    if (goal === "improve" && k === "block") why.push(T("the most coaching hours", "ყველაზე მეტი ვარჯიშის საათი"));
+    if (goal === "improve" && k !== "block") why.push(T("at most 4 players per coach on court", "კორტზე ერთ მწვრთნელზე მაქსიმუმ 4 მოთამაშე"));
+    if (goal === "discover") why.push(T("guided tours built into the week", "კვირაში ჩაშენებული ტურები"));
+    const notes = [];
+    notes.push(T("Players are grouped by level on day one, from first-timers to tournament players.", "პირველ დღეს მოთამაშეებს დონის მიხედვით ვყოფთ, დამწყებიდან ტურნირის დონემდე."));
+    if (who === "solo") notes.push(T("Travelling alone: choose a single room, or we can pair you with another player.", "მარტო მოდიხარ? აირჩიე ერთადგილიანი ნომერი, ან სხვა მოთამაშესთან ერთად დაგაბინავებთ."));
+    if (who === "group") notes.push(T("Private dates can be arranged for groups: mention it in your request.", "ჯგუფისთვის შესაძლებელია კერძო თარიღები: მიუთითე მოთხოვნაში."));
+    const el = (t, c, txt) => { const x = document.createElement(t); if (c) x.className = c; if (txt != null) x.textContent = txt; return x; };
+    const wrap = el("div", "qz-res");
+    wrap.append(el("p", "eyebrow", T("Your recommendation", "შენი რეკომენდაცია")));
+    const h = el("h2", "", (d.title ? d.title[ka() ? 1 : 0] : "") + " · " + LOCN[loc][ka() ? 1 : 0]); h.id = "qz-h"; h.tabIndex = -1; wrap.append(h);
+    if (d.dur) wrap.append(el("p", "qz-dur", d.dur[ka() ? 1 : 0]));
+    if (why.length) wrap.append(el("p", "qz-why", T("Why: ", "რატომ: ") + why.join(", ") + "."));
+    const pr = el("p", "qz-price"); pr.append(el("small", "", T("From, per person", "დან, ერთ ადამიანზე") + " "), el("b", "", SP.fmt(price))); wrap.append(pr);
+    const when = best ? best.when : soon ? soon.when : "";
+    wrap.append(el("p", "qz-when", best ? T("Next date: ", "უახლოესი თარიღი: ") + when + " · " + T("Registration open", "რეგისტრაცია ღიაა")
+      : soon ? T("Next date: ", "უახლოესი თარიღი: ") + when + " · " + T("Coming soon", "მალე") : T("No dates announced for this combination yet.", "ამ არჩევანზე თარიღები ჯერ გამოცხადებული არ არის.")));
+    notes.forEach((n) => wrap.append(el("p", "qz-note", n)));
+    const acts = el("div", "qz-go");
+    const reserve = (r) => { const st = getJ("sp-state", { f: {} }); st.loc = r.dest || loc; st.hot = HOT0[st.loc]; st.f = st.f || {}; st.f["f-pkg"] = r.pkg || k; st.f["f-dates"] = r.date; delete st.f["f-loc"]; delete st.f["f-room"];
+      try { sessionStorage.setItem("sp-state", JSON.stringify(st)); } catch (e) {} track("complete_quiz", { destination: st.loc, package: st.f["f-pkg"] }); location.href = "/book"; };
+    if (best) { const b = el("button", "btn solid", T("Reserve this camp", "დაჯავშნე ეს კემპი")); b.type = "button"; b.onclick = () => reserve(best); acts.append(b); }
+    else {
+      const w = el("button", "btn solid", T("Join the waitlist", "მოლოდინის სიაში ჩაწერა")); w.type = "button";
+      w.onclick = () => { track("complete_quiz", { destination: loc, package: k, status: "waitlist" }); closeDlg(qz); setTimeout(() => openWaitlist({ dest: loc, dates: soon ? soon.when : "", what: (d.title ? d.title[ka() ? 1 : 0] : ""), pkg: k, start: soon ? soon.start : "" }), 260); };
+      acts.append(w);
+      if (alt) { const a = el("button", "btn ghost", T("View the open alternative", "ნახე ღია ალტერნატივა") + ": " + alt.what + ", " + alt.when); a.type = "button"; a.onclick = () => reserve(alt); acts.append(a); }
+    }
+    const more = el("a", "link", T("See the full program", "სრული პროგრამა")); more.href = "/camps/" + SLUG[k]; acts.append(more);
+    wrap.append(acts); body.append(wrap); F("qz-bar").style.width = "100%"; setTimeout(() => h.focus({ preventScroll: true }), 30);
+  }
+  document.addEventListener("click", (e) => { if (!e.target.closest("[data-quiz]") || !qz) return; e.preventDefault(); qi = 0; qa = []; qDraw(); openDlg(qz); track("start_quiz"); });
+  if (qz) { F("qz-back").addEventListener("click", () => { if (qi > 0) { qi--; qDraw(); } }); F("qz-restart").addEventListener("click", () => { qi = 0; qa = []; qDraw(); }); }
+
+  /* ---------- share your retreat ---------- */
+  function config() {
+    const st = getJ("sp-state", { f: {} }), f = st.f || {}, v = (id) => (F(id) ? F(id).value : f[id]) || "";
+    const loc = SP.LOC, pkg = B.dataset.pkg || v("f-pkg") || "week";
+    return { loc, hot: SP.HOT, pkg, room: v("f-room"), n: v("f-size") || "1", xb: v("f-xb") || "0", xa: v("f-xa") || "0", dates: v("f-dates"), cur: CUR.chosen };
+  }
+  function shareURL(c) {
+    const u = new URL("/book", location.origin), p = u.searchParams;
+    p.set("loc", c.loc); p.set("hot", c.hot); p.set("pkg", c.pkg); if (c.room) p.set("room", c.room); p.set("n", c.n);
+    if (+c.xb) p.set("xb", c.xb); if (+c.xa) p.set("xa", c.xa); if (c.dates) p.set("dates", c.dates); if (c.cur !== "USD") p.set("cur", c.cur);
+    return u.toString();
+  }
+  function quoteOf(c) {
+    const q = SP.PKGS[c.pkg]; if (!q) return null;
+    const night = !c.room || c.room === "own" ? (c.room === "own" ? 0 : SP.STAYS[SP.BASE[SP.grp()]]) : SP.STAYS[c.room] || 0;
+    const extra = (+c.xb || 0) + (+c.xa || 0), pp = q.price + night * q.nights + (c.room === "own" ? 0 : night * extra), P = window.SP_PROMO;
+    const paid = P ? Math.round((pp * (100 - P.pct)) / 100) : pp;
+    return { program: q.price, night, nights: q.nights, extra, pp, paid, promo: P, n: Math.max(1, +c.n || 1), total: paid * Math.max(1, +c.n || 1) };
+  }
+  const sh = F("share-dlg");
+  function shareText(c) {
+    const d = SP.pd(c.pkg) || {}, qq = quoteOf(c), i = ka() ? 1 : 0;
+    return [T("I’m thinking about joining this padel retreat in Georgia. Check it out!", "ვფიქრობ, შევუერთდე ამ პადელის კემპს საქართველოში. ნახე!"),
+      [LOCN[c.loc][i], c.dates, d.dur ? d.dur[i].split(" · ").slice(0, 2).join(" · ") : "", qq ? T("approx. ", "დაახლ. ") + SP.fmt(qq.paid) + T(" per person", " ერთ ადამიანზე") : ""].filter(Boolean).join(" · ")].join("\n");
+  }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-share]") || !sh) return; e.preventDefault();
+    const c = config(), url = shareURL(c), txt = shareText(c);
+    F("sh-sum").textContent = txt.split("\n")[1] || ""; F("sh-out").textContent = "";
+    F("sh-wa").href = "https://wa.me/?text=" + encodeURIComponent(txt + "\n" + url);
+    F("sh-native").hidden = !navigator.share;
+    sh.dataset.url = url; sh.dataset.txt = txt; openDlg(sh); track("share_retreat", { destination: c.loc, package: c.pkg, method: "open" });
+  });
+  if (sh) {
+    F("sh-copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(sh.dataset.url); F("sh-out").className = "f-msg good"; F("sh-out").textContent = T("Link copied.", "ბმული დაკოპირდა."); }
+      catch (e) { F("sh-out").className = "f-msg"; F("sh-out").textContent = sh.dataset.url; }
+      track("share_retreat", { method: "copy" });
+    });
+    F("sh-wa").addEventListener("click", () => track("share_retreat", { method: "whatsapp" }));
+    F("sh-native").addEventListener("click", async () => { try { await navigator.share({ title: "SUN · SET Padel Retreat", text: sh.dataset.txt, url: sh.dataset.url }); track("share_retreat", { method: "native" }); } catch (e) {} });
+    F("sh-pdf").addEventListener("click", () => pdf(config()));
+  }
+  // a shared link restores the configuration; every value is checked and prices are recalculated here
+  (function applyShared() {
+    const q = new URLSearchParams(location.search); if (!q.has("pkg") && !q.has("loc")) return;
+    const notes = [], st = getJ("sp-state", { f: {} }); st.f = st.f || {};
+    const loc = q.get("loc"); if (HOT0[loc]) { st.loc = loc; const h = q.get("hot"); st.hot = (loc === "tbs" ? ["amb", "blt"].includes(h) : h === HOT0[loc]) ? h : HOT0[loc]; } else if (loc) notes.push("loc");
+    const pkg = q.get("pkg"); if (SP.PKGS[pkg]) st.f["f-pkg"] = pkg; else if (pkg) notes.push("pkg");
+    const grp = st.hot || SP.HOT, room = q.get("room");
+    const opt = room && F("f-room") ? [...F("f-room").options].find((o) => o.value === room) : null;
+    if (opt && (room === "own" || (opt.dataset.grp || "kac") === grp)) st.f["f-room"] = room; else if (room) notes.push("room");
+    const n = parseInt(q.get("n"), 10); if (n >= 1 && n <= 10) st.f["f-size"] = String(n);
+    ["xb", "xa"].forEach((k) => { const v = parseInt(q.get(k), 10); if (v >= 0 && v <= 14) st.f["f-" + k] = String(v); });
+    const dates = q.get("dates"); if (dates) { const ok = $$(".date-row [data-date]").some((a) => a.dataset.date === dates) || $$(".date-row .when").some((w) => w.textContent.trim() === dates); if (ok) st.f["f-dates"] = dates; else notes.push("dates"); }
+    const cur = q.get("cur"); if (cur && CUR.C[cur]) CUR.set(cur);
+    delete st.f["f-loc"];
+    try { sessionStorage.setItem("sp-state", JSON.stringify(st)); } catch (e) {}
+    ["loc", "hot", "pkg", "room", "n", "xb", "xa", "dates", "cur"].forEach((k) => q.delete(k));
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    if (notes.length) { const m = document.createElement("p"); m.className = "toast"; m.setAttribute("role", "status");
+      m.textContent = T("Some options from the shared link are no longer available, so we kept the closest available ones.", "გაზიარებული ბმულის ზოგიერთი არჩევანი აღარ არის ხელმისაწვდომი, ამიტომ უახლოესი ვარიანტი შევინარჩუნეთ."); B.appendChild(m); setTimeout(() => m.remove(), 7000); }
+    window.__spSharedApplied = true;
+  })();
+
+  /* ---------- itinerary PDF (loaded only when asked for) ---------- */
+  const load = (src) => new Promise((ok, no) => { if ([...document.scripts].some((s) => s.src.endsWith(src))) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  async function weekDays(c) {
+    const own = $('.week[data-week="' + c.pkg + '"]');
+    // the plan for this destination only (Kachreti plans carry no data-loc)
+    const read = (doc) => [...doc.querySelectorAll('.week[data-week="' + c.pkg + '"]')].filter((w) => (w.dataset.loc || "kac") === c.loc).slice(0, 1)
+      .flatMap((w) => [...w.querySelectorAll(".day")]).map((d) => ({ d: ((d.querySelector(".d") || {}).textContent || "").trim(),
+        s: [...d.querySelectorAll(".slot")].map((x) => [((x.querySelector("em") || {}).textContent || "").trim(), ((x.querySelector("span") || {}).textContent || "").trim()]).filter((x) => x[0] || x[1]) }));
+    if (own) { const r = read(document); if (r.length) return r; }
+    return new Promise((ok) => {
+      const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:10px;height:10px;opacity:0;pointer-events:none;left:-20px";
+      f.src = "/camps/" + SLUG[c.pkg] + "?pdf=1"; let done = false;
+      const fin = (v) => { if (done) return; done = true; ok(v); setTimeout(() => f.remove(), 50); };
+      f.onload = () => { try { const w = f.contentWindow; if (w.SP) { w.SP.setLoc(c.loc, c.hot); if (ka() && w.SP.lang !== "ka") w.document.getElementById("lang-ka").click(); } setTimeout(() => fin(read(w.document)), 400); } catch (e) { fin([]); } };
+      setTimeout(() => fin([]), 8000); document.body.appendChild(f);
+    });
+  }
+  async function pdf(c) {
+    const out = F("sh-out"), btn = F("sh-pdf");
+    if (out) { out.className = "f-msg"; out.textContent = T("Preparing your itinerary…", "მარშრუტი მზადდება…"); } if (btn) { btn.disabled = true; btn.classList.add("busy"); }
+    try {
+      await load("/vendor/pdf-lib.min.js"); await load("/vendor/fontkit.umd.min.js");
+      const { PDFDocument, rgb } = window.PDFLib; const doc = await PDFDocument.create(); doc.registerFontkit(window.fontkit);
+      const bin = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); });
+      const [fi, fb, fg, fgb, fs, fsi, logo] = await Promise.all(["/vendor/fonts/inter-400.woff", "/vendor/fonts/inter-600.woff", "/vendor/fonts/geo-400.woff", "/vendor/fonts/geo-600.woff", "/vendor/fonts/fraunces-400.woff", "/vendor/fonts/fraunces-italic.woff", "/brand/png/header-on-ivory.png"].map(bin));
+      const FN = { r: await doc.embedFont(fi, { subset: true }), b: await doc.embedFont(fb, { subset: true }), g: await doc.embedFont(fg, { subset: true }), gb: await doc.embedFont(fgb, { subset: true }), s: await doc.embedFont(fs, { subset: true }), si: await doc.embedFont(fsi, { subset: true }) };
+      const img = await doc.embedPng(logo);
+      const INK = rgb(0.11, 0.14, 0.11), SOFT = rgb(0.36, 0.39, 0.35), TER = rgb(0.71, 0.33, 0.18), BG = rgb(0.96, 0.94, 0.89), LINE = rgb(0.86, 0.83, 0.75);
+      const W = 595.28, H = 841.89, M = 48; let page, y;
+      const GEO = /[\u10A0-\u10FF\u1C90-\u1CBF\u2D00-\u2D2F]/;
+      const clean = (s) => String(s || "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/≈/g, "~").replace(/₾/g, "GEL").replace(/[^\u0000-\u024F\u10A0-\u10FF\u1C90-\u1CBF\u2013\u2014\u2022\u00B7\u20AC\u00A3\u2026]/g, "");
+      const runs = (s, bold, serif) => { const out2 = []; let cur2 = "", g = null; for (const ch of clean(s)) { const isG = GEO.test(ch); const gg = ch === " " ? g : isG; if (g !== null && gg !== g) { out2.push([cur2, g]); cur2 = ""; } cur2 += ch; g = gg; } if (cur2) out2.push([cur2, g]); return out2.map(([t, isG]) => [t, isG ? (bold ? FN.gb : FN.g) : serif ? serif : bold ? FN.b : FN.r]); };
+      const width = (s, size, bold, serif) => runs(s, bold, serif).reduce((a, [t, f]) => a + f.widthOfTextAtSize(t, size), 0);
+      const draw = (s, x, yy, size, color, bold, serif) => { let xx = x; runs(s, bold, serif).forEach(([t, f]) => { page.drawText(t, { x: xx, y: yy, size, font: f, color }); xx += f.widthOfTextAtSize(t, size); }); };
+      const newPage = () => { page = doc.addPage([W, H]); page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: BG }); y = H - M; };
+      const need = (h) => { if (y - h < M + 20) { foot(); newPage(); } };
+      const wrap = (s, size, maxW, bold, serif) => { const words = clean(s).split(/\s+/), lines = []; let l = ""; words.forEach((w) => { const t = l ? l + " " + w : w; if (width(t, size, bold, serif) > maxW && l) { lines.push(l); l = w; } else l = t; }); if (l) lines.push(l); return lines; };
+      const para = (s, size = 10, color = INK, opt = {}) => { const lh = size * (opt.lh || 1.45), lines = wrap(s, size, opt.w || W - 2 * M - (opt.x || 0), opt.bold, opt.serif); lines.forEach((ln) => { need(lh); draw(ln, M + (opt.x || 0), y - size, size, color, opt.bold, opt.serif); y -= lh; }); };
+      const head = (s) => { need(40); y -= 14; draw(s, M, y - 15, 15, INK, false, ka() ? null : FN.s); y -= 24; page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 0.6, color: LINE }); y -= 10; };
+      const row = (a, b, bold) => { need(18); draw(a, M, y - 10, 10, SOFT); const wb = width(b, 10, bold); draw(b, W - M - wb, y - 10, 10, INK, bold); y -= 18; };
+      const foot = () => { const t = T("Estimated itinerary and quote, not a confirmed reservation.", "სავარაუდო მარშრუტი და ფასი, არა დადასტურებული ჯავშანი."); draw(t, M, 26, 8, SOFT); const u = "supra-padel.vercel.app"; draw(u, W - M - width(u, 8), 26, 8, SOFT); };
+      newPage();
+      const lw = 170, lh2 = (img.height / img.width) * lw; page.drawImage(img, { x: M, y: y - lh2, width: lw, height: lh2 }); y -= lh2 + 26;
+      const d = SP.pd(c.pkg) || {}, i = ka() ? 1 : 0, qq = quoteOf(c);
+      draw(T("Your retreat", "შენი კემპი"), M, y - 26, 26, INK, false, ka() ? null : FN.si); y -= 40;
+      para(T("Estimated itinerary and quote, not a confirmed reservation. Prices are calculated in USD.", "სავარაუდო მარშრუტი და ფასი, არა დადასტურებული ჯავშანი. ფასები დოლარშია."), 9.5, SOFT);
+      head(T("Your selection", "შენი არჩევანი"));
+      const roomOpt = c.room && F("f-room") ? [...F("f-room").options].find((o) => o.value === c.room) : null;
+      const hotelName = ($('#f-loc option[value="' + c.hot + '"]') || {}).textContent || LOCN[c.loc][i];
+      row(T("Destination", "ლოკაცია"), LOCN[c.loc][i]); row(T("Dates", "თარიღები"), c.dates || T("To be chosen", "ასარჩევია"));
+      row(T("Camp", "კემპი"), (d.title ? d.title[i] : "") + (d.dur ? " · " + d.dur[i] : ""));
+      row(T("Hotel", "სასტუმრო"), clean(hotelName).replace(/\s*\(.*\)\s*$/, "")); row(T("Room", "ნომერი"), roomOpt ? roomOpt.textContent.trim() : T("Shared twin room (example)", "ორადგილიანი ნომერი (მაგალითი)"));
+      row(T("Players", "მოთამაშეები"), String(qq ? qq.n : c.n)); if (qq && qq.extra) row(T("Extra nights", "დამატებითი ღამეები"), String(qq.extra));
+      if (qq) {
+        head(T("Estimated price (USD)", "სავარაუდო ფასი (USD)"));
+        const usd = (n) => "$" + n.toLocaleString("en-US");
+        row(T("Program", "პროგრამა"), usd(qq.program)); if (qq.night) row(T("Accommodation", "საცხოვრებელი") + " (" + qq.nights + " × " + usd(qq.night) + ")", usd(qq.night * qq.nights));
+        if (qq.extra && qq.night) row(T("Extra nights", "დამატებითი ღამეები") + " (" + qq.extra + " × " + usd(qq.night) + ")", usd(qq.night * qq.extra));
+        row(T("Per person", "ერთ ადამიანზე"), usd(qq.pp), !qq.promo);
+        if (qq.promo) { row(T("Code ", "კოდი ") + qq.promo.code + " (−" + qq.promo.pct + "%)", "−" + usd(qq.pp - qq.paid)); row(T("Per person with code", "ერთ ადამიანზე კოდით"), usd(qq.paid), true); }
+        row(T("Estimated total", "სავარაუდო ჯამი") + " · " + qq.n + " × " + usd(qq.paid), usd(qq.total), true);
+        if (CUR.code !== "USD") para(T("Approx. ", "დაახლ. ") + CUR.code + " " + Math.round(qq.total * CUR.rates[CUR.code]).toLocaleString("en-US") + T(" (indicative; the final quote is in USD)", " (სავარაუდო; საბოლოო ფასი დოლარშია)"), 9, SOFT);
+      }
+      head(T("What’s included", "რა შედის")); (d.inc || []).forEach((t) => para("• " + t[i], 10, INK));
+      head(T("What’s not included", "რა არ შედის")); (c.room === "own" ? [["Hotel accommodation (program only)", "სასტუმრო (მხოლოდ პროგრამა)"]] : []).concat(SP.EXC || []).forEach((t) => para("• " + t[i], 10, INK));
+      const wk = await weekDays(c);
+      if (wk.length) { head(T("Day by day (sample schedule)", "დღიდან დღემდე (სანიმუშო განრიგი)")); wk.forEach((dd) => { need(30); para(dd.d.replace(/([a-z0-9])([A-Z]{2,})/, "$1 · $2"), 10.5, TER, { bold: true, lh: 1.6 }); dd.s.forEach(([a, b]) => para(a && b ? a + ": " + b : a || b, 9.5, INK, { x: 10 })); y -= 4; }); }
+      head(T("Contact", "კონტაქტი")); para("hello@suprapadel.ge", 10); para(T("Your configuration: ", "შენი არჩევანი: ") + shareURL(c), 8.5, SOFT);
+      foot();
+      const bytes = await doc.save(), blob = new Blob([bytes], { type: "application/pdf" }), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "SUN-SET-retreat-" + c.loc + "-" + SLUG[c.pkg] + ".pdf"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+      if (out) { out.className = "f-msg good"; out.textContent = T("Your itinerary was downloaded.", "მარშრუტი ჩამოიტვირთა."); }
+      track("download_itinerary", { destination: c.loc, package: c.pkg });
+    } catch (e) { if (out) { out.className = "f-msg bad"; out.textContent = T("The PDF couldn’t be created. Please try again.", "PDF ვერ შეიქმნა. სცადე თავიდან."); } }
+    if (btn) { btn.disabled = false; btn.classList.remove("busy"); }
+  }
+  window.__spPdf = pdf;
+
+  /* ---------- booking form details ---------- */
+  const form = F("req");
+  if (form && PAGE === "book") {
+    // new visitors start with one player (per-person view); a saved choice is kept
+    // calling code next to the phone field (sent together with the number)
+    const ph = F("f-phone");
+    if (ph && !F("f-cc")) {
+      const CC = ["+995", "+44", "+49", "+33", "+34", "+39", "+31", "+32", "+41", "+43", "+45", "+46", "+47", "+358", "+48", "+420", "+351", "+353", "+30", "+1", "+7", "+380", "+374", "+994", "+90", "+972", "+971", "+61"];
+      const s = document.createElement("select"); s.id = "f-cc"; s.className = "field cc"; s.setAttribute("aria-label", T("Country calling code", "ქვეყნის კოდი"));
+      const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "+"; s.appendChild(o0);
+      CC.forEach((c) => { const o = document.createElement("option"); o.value = c; o.textContent = c; s.appendChild(o); });
+      const w = document.createElement("span"); w.className = "tel-w"; ph.parentNode.insertBefore(w, ph); w.append(s, ph); ph.autocomplete = "tel-national";
+      try { const saved = sessionStorage.getItem("sp-cc"); if (saved) s.value = saved; } catch (e) {}
+      s.addEventListener("change", () => { try { sessionStorage.setItem("sp-cc", s.value); } catch (e) {} });
+    }
+    // inline validation after the visitor has used a field
+    const rules = { "f-name": (v) => v.trim().length >= 2 || T("Please add your name.", "მიუთითე სახელი."), "f-email": (v) => EMAIL.test(v.trim()) || T("Please check your email address.", "შეამოწმე ელ-ფოსტა."),
+      "f-phone": (v) => !v.trim() || /^[\d\s()+-]{5,20}$/.test(v.trim()) || T("Use digits only, e.g. 555 12 34 56.", "გამოიყენე მხოლოდ ციფრები, მაგ. 555 12 34 56.") };
+    const showErr = (id) => { const el = F(id), r = rules[id](el.value), lab = el.closest("label"); if (!lab) return true; let m = lab.querySelector(".f-err");
+      if (r === true) { el.removeAttribute("aria-invalid"); if (m) m.remove(); return true; }
+      el.setAttribute("aria-invalid", "true"); if (!m) { m = document.createElement("small"); m.className = "f-err"; m.id = id + "-err"; lab.appendChild(m); el.setAttribute("aria-describedby", m.id); } m.textContent = r; return false; };
+    Object.keys(rules).forEach((id) => { const el = F(id); if (!el) return; el.addEventListener("blur", () => { if (el.value || el.dataset.touched) showErr(id); el.dataset.touched = "1"; }); el.addEventListener("input", () => { if (el.getAttribute("aria-invalid")) showErr(id); }); });
+    window.SP_VALIDATE = () => { const bad = ["f-name", "f-email", "f-phone"].filter((id) => F(id) && !showErr(id)); if (bad.length) F(bad[0]).focus(); return !bad.length; };
+    // success screen: only what the server stored
+    window.SP_SUCCESS = (j) => {
+      const s = j.summary; track("submit_reservation", { package: s ? s.pkg : "", destination: s ? GRPLOC[s.group] : "", promo: Boolean(s && s.code) });
+      if (!s) return;
+      const usd = (n) => "$" + Number(n).toLocaleString("en-US");
+      const box = document.createElement("div"); box.className = "ok-sum"; box.tabIndex = -1;
+      const h = document.createElement("h3"); h.textContent = T("Request received", "მოთხოვნა მიღებულია"); box.appendChild(h);
+      const p0 = document.createElement("p"); p0.textContent = T("This is a request, not a confirmed booking. No payment has been taken.", "ეს მოთხოვნაა და არა დადასტურებული ჯავშანი. თანხა არ გადაგიხდია."); box.appendChild(p0);
+      const dl = document.createElement("dl");
+      const rows = [[T("Reference", "მოთხოვნის ნომერი"), s.ref], [T("Camp", "კემპი"), s.pkgLabel], [T("Destination and hotel", "ლოკაცია და სასტუმრო"), s.hotelLabel], [T("Room", "ნომერი"), s.roomLabel],
+        [T("Dates", "თარიღები"), s.dates || "—"], [T("Players", "მოთამაშეები"), String(s.players)]];
+      if (s.extraNightsBefore || s.extraNightsAfter) rows.push([T("Extra nights", "დამატებითი ღამეები"), s.extraNightsBefore + T(" before, ", " ადრე, ") + s.extraNightsAfter + T(" after", " შემდეგ")]);
+      if (s.code && s.price) rows.push([T("Code", "კოდი"), s.code + " (−" + s.price.pctOff + "%)"]);
+      if (s.companionInquiry) rows.push([T("Non-playing companion", "არამოთამაშე თანმხლები"), T("Options requested", "ვარიანტები მოთხოვნილია")]);
+      if (s.price) { if (s.price.discount) rows.push([T("Before discount", "ფასდაკლებამდე"), usd(s.price.subtotal)]); rows.push([T("Estimated total (USD)", "სავარაუდო ჯამი (USD)"), usd(s.price.total)]); }
+      rows.forEach(([a2, b2]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = a2; dd.textContent = b2; dl.append(dt, dd); }); box.appendChild(dl);
+      const nx = document.createElement("p"); nx.textContent = T("Next: we check availability and reply within 24 hours with a final quote. Payment is arranged only after you confirm.", "შემდეგი ნაბიჯი: ვამოწმებთ ადგილებს და 24 საათში გიპასუხებთ საბოლოო ფასით. გადახდა მხოლოდ შენი დადასტურების შემდეგ ხდება."); box.appendChild(nx);
+      const ok = F("ok"); $$(".ok-sum").forEach((x) => x.remove()); ok.after(box); box.focus();
+    };
+    // solo travellers: how shared-room prices work (existing rules, no new charges)
+    const size = F("f-size"), room = F("f-room");
+    const solo = document.createElement("p"); solo.className = "wz-hint solo-n"; solo.hidden = true; room.closest("label").after(solo);
+    const soloSync = () => { const one = +size.value === 1, shared = room.value !== "own" && /shared|ორზე|სამზე|three|twin beds/i.test(room.selectedOptions[0] ? room.selectedOptions[0].textContent : "");
+      solo.hidden = !(one && shared); solo.textContent = T("Shared-room prices are per person, for two guests in a room. Travelling alone? Choose a single room, or keep the shared room and we can pair you with another player.", "ორადგილიანი ნომრის ფასი ერთ ადამიანზეა, ოთახში ორი სტუმრით. მარტო მოდიხარ? აირჩიე ერთადგილიანი ნომერი, ან დატოვე ორადგილიანი და სხვა მოთამაშესთან ერთად დაგაბინავებთ."); };
+    [size, room].forEach((el) => { el.addEventListener("input", soloSync); el.addEventListener("change", soloSync); }); document.addEventListener("sp:lang", () => setTimeout(soloSync, 0)); soloSync();
+    // non-playing companions: priced option is off until prices exist; visitors can still ask
+    const comp = document.createElement("label"); comp.className = "chk full comp"; comp.innerHTML = '<input type="checkbox" id="f-comp"><span></span>';
+    const compTxt = () => { comp.querySelector("span").textContent = T("I’d like to bring a non-playing companion. Please send me options (no price is added now).", "მსურს არამოთამაშე თანმხლები პირის წამოყვანა. გამომიგზავნეთ ვარიანტები (ფასი ახლა არ ემატება)."); };
+    compTxt(); document.addEventListener("sp:lang", () => setTimeout(compTxt, 0)); size.closest("label").after(comp);
+    // phones: the estimate and the next step stay at hand while filling the form
+    const bar = document.createElement("div"); bar.className = "bk-bar"; bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = '<div><small></small><b></b></div><button type="button" class="btn solid" tabindex="-1"></button>';
+    B.appendChild(bar);
+    const curStep = () => $$(".wz-step", form).find((s) => !s.hidden && s.offsetParent !== null);
+    const barSync = () => {
+      const st2 = curStep(), last = st2 && !st2.querySelector("[data-wz-next]"), tot = F("wz-tot").textContent.trim(), n = +F("f-size").value || 0;
+      bar.querySelector("small").textContent = n > 1 ? T("Estimated total · " + n + " players", "სავარაუდო ჯამი · " + n + " მოთამაშე") : T("Estimate, per person", "სავარაუდო ფასი, ერთ ადამიანზე");
+      bar.querySelector("b").textContent = tot && tot !== "—" ? tot : F("wz-pp").textContent.replace(/\s+/g, " ");
+      bar.querySelector("button").textContent = last ? T("Review and send", "გადახედე და გაგზავნე") : T("Continue", "გაგრძელება");
+    };
+    bar.querySelector("button").addEventListener("click", () => {
+      const st2 = curStep(); if (!st2) return; const nx = st2.querySelector("[data-wz-next]");
+      if (nx) { nx.click(); setTimeout(() => { const s3 = curStep(); if (s3) s3.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); }, 60); }
+      else { const sb = form.querySelector('button[type="submit"]'); if (sb) sb.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" }); }
+    });
+    ["input", "change", "click"].forEach((t) => form.addEventListener(t, () => setTimeout(barSync, 30)));
+    document.addEventListener("sp:promo", () => setTimeout(barSync, 30)); document.addEventListener("sp:lang", () => setTimeout(barSync, 30));
+    new MutationObserver(() => barSync()).observe(F("wz-tot"), { childList: true, characterData: true, subtree: true });
+    // hidden while typing (keyboard open), after the request was sent, and over the footer
+    let typing = false, foot = false;
+    const vis = () => bar.classList.toggle("on", !typing && !foot && !form.querySelector('button[type="submit"]').hidden);
+    form.addEventListener("focusin", (e) => { if (e.target.matches("input:not([type=checkbox]):not([type=radio]),textarea")) { typing = true; vis(); } });
+    form.addEventListener("focusout", () => { typing = false; setTimeout(vis, 120); });
+    const ft = $("footer"); if (ft) new IntersectionObserver((es) => { foot = es[0].isIntersecting; vis(); }).observe(ft);
+    barSync(); vis();
+
+    // booking progress and promo for analytics
+    $$("[data-wz-next]", form).forEach((b) => b.addEventListener("click", () => track("complete_booking_step", { step: [...$$(".wz-step")].findIndex((s) => !s.hidden) + 1, package: F("f-pkg").value, destination: GRPLOC[F("f-loc").value] })));
+    track("start_booking", { package: F("f-pkg").value, destination: GRPLOC[F("f-loc").value] });
+  }
+  if (F("f-loc")) F("f-loc").addEventListener("change", () => track("select_hotel", { hotel: F("f-loc").value }));
+  if (F("f-room")) F("f-room").addEventListener("change", () => track("select_room", { room: F("f-room").value }));
+  if (F("f-dates")) F("f-dates").addEventListener("change", () => track("select_dates", {}));
+  $$("[data-camp],[data-plan]").forEach((b) => b.addEventListener("click", () => track("select_duration", { package: b.dataset.camp || b.dataset.plan })));
+  if (PAGE.startsWith("dest")) track("view_destination", { destination: B.dataset.loc });
+  if (PAGE.startsWith("camp ")) track("view_camp", { package: B.dataset.pkg });
+  const cmp = F("cmp-prog"); if (cmp) cmp.addEventListener("toggle", () => { if (cmp.open) track("compare_camps"); });
+  document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (!a) return; const h = a.getAttribute("href");
+    if (/wa\.me|whatsapp/i.test(h)) track("click_whatsapp"); else if (/^mailto:|^tel:/.test(h)) track("click_contact"); });
+
+  /* ---------- mobile menu: language + focus ---------- */
+  $$("[data-lang-btn]").forEach((b) => b.addEventListener("click", () => { const t = F("lang-" + b.dataset.langBtn); if (t) t.click(); syncLangBtns(); }));
+  const syncLangBtns = () => $$("[data-lang-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langBtn === SP.lang)));
+  document.addEventListener("sp:lang", syncLangBtns); syncLangBtns();
+  const mb = F("menu-btn"), mn = F("mnav");
+  if (mb && mn) new MutationObserver(() => { const open = mb.getAttribute("aria-expanded") === "true"; B.classList.toggle("menu-open", open); if (!open && document.activeElement && mn.contains(document.activeElement)) mb.focus(); }).observe(mb, { attributes: true, attributeFilter: ["aria-expanded"] });
+
+  /* ---------- analytics services: only when configured in Vercel and the visitor agrees ---------- */
+  (async () => {
+    let cfg = null; try { const r = await fetch("/api/config"); if (r.ok) cfg = await r.json(); } catch (e) {}
+    if (!cfg || (!cfg.ga4 && !cfg.metaPixel)) return;
+    const load2 = () => {
+      if (cfg.ga4 && !window.gtag) { const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga4); document.head.appendChild(s);
+        window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag("js", new Date()); window.gtag("config", cfg.ga4, { anonymize_ip: true }); }
+      if (cfg.metaPixel && !window.fbq) { const n = (window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }); n.queue = []; n.loaded = true; n.version = "2.0";
+        const s = document.createElement("script"); s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js"; document.head.appendChild(s); window.fbq("init", cfg.metaPixel); window.fbq("track", "PageView"); }
+    };
+    let c = null; try { c = localStorage.getItem("sp-consent"); } catch (e) {}
+    if (c === "yes") return load2(); if (c === "no") return;
+    const bar = document.createElement("div"); bar.className = "consent"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", T("Cookie choice", "ქუქი-ფაილები"));
+    const p = document.createElement("p"); p.textContent = T("We’d like to use analytics cookies to understand how the site is used. No personal details are shared.", "გვსურს ანალიტიკის ქუქი-ფაილების გამოყენება, რომ გავიგოთ, როგორ იყენებენ საიტს. პირადი მონაცემები არ გადაეცემა."); bar.appendChild(p);
+    const yes = document.createElement("button"), no = document.createElement("button"); yes.type = no.type = "button"; yes.className = "btn solid sm"; no.className = "btn ghost sm";
+    yes.textContent = T("Accept", "თანხმობა"); no.textContent = T("Decline", "უარი");
+    const set = (v) => { try { localStorage.setItem("sp-consent", v); } catch (e) {} bar.remove(); if (v === "yes") load2(); };
+    yes.onclick = () => set("yes"); no.onclick = () => set("no"); const w = document.createElement("div"); w.append(no, yes); bar.appendChild(w); B.appendChild(bar);
+  })();
+
+  /* ---------- start ---------- */
+  sels.forEach((s) => { s.value = CUR.chosen; });
+  B.classList.toggle("cur-x", CUR.code !== "USD");
+  if (CUR.chosen !== "USD") loadRates(false); else { perDay(); refPrices(); mbar(); }
 })();
 
 </script>
