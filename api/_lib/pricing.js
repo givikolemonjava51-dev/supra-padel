@@ -6,17 +6,17 @@ export default {
   "weekend": {
    "price": 1283,
    "nights": 4,
-   "label": "Five-Day Camp"
+   "label": "The Essential · 5 days"
   },
   "week": {
    "price": 2302,
    "nights": 6,
-   "label": "Seven-Day Camp"
+   "label": "The Signature · 7 days"
   },
   "block": {
    "price": 3236,
    "nights": 9,
-   "label": "Ten-Day Performance Camp"
+   "label": "The Performance · 10 days"
   },
   "custom": {
    "label": "Private / company group"
